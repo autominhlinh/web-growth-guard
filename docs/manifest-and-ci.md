@@ -1,9 +1,9 @@
 # Draft a manifest and summarize a gate
 
-These CLI options are available in the development source after v0.6.0. Use Linux
-and Python 3.11+ in a virtual environment. From the repository root, install the
-current checkout with `python -m pip install .`. The published 0.6.0 packages
-predate both options.
+Both options are available in Web Growth Guard 0.7.0. Use Linux with
+Python 3.11+ in a virtual environment. Install the package with
+`python -m pip install web-growth-guard==0.7.0`. Run the examples below
+from the root of the [v0.7.0 source tree](https://github.com/autominhlinh/web-growth-guard/tree/v0.7.0).
 
 ## Prepare an offline draft
 

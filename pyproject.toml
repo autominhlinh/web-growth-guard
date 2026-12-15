@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "web-growth-guard"
-version = "0.6.0"
+version = "0.7.0"
 description = "Evidence-based SEO and public discovery regression checks for website maintainers"
 readme = "docs/pypi.md"
 requires-python = ">=3.11"
@@ -23,10 +23,10 @@ classifiers = [
 [project.urls]
 Homepage = "https://github.com/autominhlinh/web-growth-guard"
 Repository = "https://github.com/autominhlinh/web-growth-guard"
-Documentation = "https://github.com/autominhlinh/web-growth-guard/tree/v0.6.0/docs"
+Documentation = "https://github.com/autominhlinh/web-growth-guard/tree/v0.7.0/docs"
 Issues = "https://github.com/autominhlinh/web-growth-guard/issues"
-Changelog = "https://github.com/autominhlinh/web-growth-guard/blob/v0.6.0/CHANGELOG.md"
-MCP-Registry = "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.autominhlinh%2Fweb-growth-guard/versions/0.6.0"
+Changelog = "https://github.com/autominhlinh/web-growth-guard/blob/v0.7.0/CHANGELOG.md"
+MCP-Registry = "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.autominhlinh%2Fweb-growth-guard/versions/0.7.0"
 
 [project.scripts]
 web-growth-guard = "web_growth_guard.cli:main"

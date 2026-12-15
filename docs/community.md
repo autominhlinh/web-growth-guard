@@ -11,7 +11,7 @@ The release evidence is in the README. We welcome reports of installation proble
 - Reproduce reported defects; add a minimal regression test before fixing them.
 - Verify additional operating systems and actual MCP hosts separately from SDK compatibility. Record exact versions and the level actually exercised.
 - Improve documentation from real onboarding questions. Prefer independent, reproducible evidence over a new feature for every request.
-- Check release metadata for the [Linux MCP bundle](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.autominhlinh%2Fweb-growth-guard/versions/0.6.0) and [Python package](https://pypi.org/project/web-growth-guard/0.6.0/). Report the exact version and platform with any issue.
+- Check release metadata for the [Linux MCP bundle](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.autominhlinh%2Fweb-growth-guard/versions/0.7.0) and [Python package](https://pypi.org/project/web-growth-guard/0.7.0/). Report the exact version and platform with any issue.
 
 ## Measuring usefulness responsibly
 

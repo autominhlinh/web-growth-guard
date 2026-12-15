@@ -59,6 +59,34 @@ class GrowthTests(unittest.TestCase):
         self.assertIn(old, text)
         self.page.write_text(text.replace(old, new))
 
+    def test_cluster_scope_diagnostics(self):
+        original = self.page.read_text()
+        baseline = self.report()
+        tag = '<link rel="alternate" hreflang="en" href="https://example.invalid/en/">'
+        extra = '<link rel="alternate" hreflang="fr" href="https://example.invalid/fr/">'
+        for replacement, expected in [(tag + extra, "additional languages"),
+                                      ("", "missing languages"),
+                                      (tag.replace("/en/", "/vi/"), "wrong targets"),
+                                      (tag + tag, "ambiguous"), (extra, "multiple differences")]:
+            with self.subTest(expected=expected):
+                self.page.write_text(original)
+                self.edit(tag, replacement)
+                diff = growth_compare(baseline, self.report())
+                self.assertEqual(diff["decision"], "BLOCK")
+                finding, = [f for f in diff["current_errors"] if f["code"] == "CLUSTER_MEMBERSHIP_DRIFT"]
+                self.assertIn(expected, finding["detail"])
+                self.assertNotIn("example.invalid", finding["detail"])
+
+    def test_sample_required_links_still_block_when_missing(self):
+        self.policy["clusters"] = []
+        self.edit("</head>", '<link rel="alternate" hreflang="fr" href="https://example.invalid/fr/"></head>')
+        baseline = self.report()
+        self.assertEqual(growth_compare(baseline, baseline)["decision"], "CLEAR")
+        self.edit('hreflang="en"', 'hreflang="de"')
+        diff = growth_compare(baseline, self.report())
+        self.assertEqual(diff["decision"], "BLOCK")
+        self.assertIn("HREFLANG_EXPECTED_MISMATCH", {f["code"] for f in diff["current_errors"]})
+
     def report(self):
         return growth_audit(self.root, self.policy)
 

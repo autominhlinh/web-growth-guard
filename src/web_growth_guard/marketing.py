@@ -159,6 +159,23 @@ def read_growth_policy(root, name='growth.json'):
     return validate_growth(json.loads(Snapshot(root).read(name)))
 
 
+def cluster_detail(actual, expected, ambiguous):
+    """An exhaustive cluster rejects extra declarations even for a sampled site."""
+    if ambiguous:
+        return 'Cluster declarations are ambiguous. Check duplicate languages, hrefs and base.'
+    missing = expected.keys() - actual.keys()
+    extra = actual.keys() - expected.keys()
+    changed = any(actual[k] != expected[k] for k in actual.keys() & expected.keys())
+    if sum(map(bool, (missing, extra, changed))) > 1:
+        return 'Cluster has multiple differences. Review missing, extra and changed alternates.'
+    if extra:
+        return ('Cluster has additional languages or x-default. Check whether the declared '
+                'cluster is complete or only a sample.')
+    if missing:
+        return 'Cluster has missing languages or x-default. Restore the required alternates.'
+    return 'Cluster has wrong targets. Compare the alternate URLs with the policy.'
+
+
 def growth_audit(root, obj):
     config = validate_growth(obj)
     snap = Snapshot(root)
@@ -226,7 +243,7 @@ def growth_audit(root, obj):
                 except ValueError:
                     ambiguous = True
             if ambiguous or actual != expected:
-                add(url, 'CLUSTER_MEMBERSHIP_DRIFT', 'error', 'Observed alternate set differs from complete declared cluster')
+                add(url, 'CLUSTER_MEMBERSHIP_DRIFT', 'error', cluster_detail(actual, expected, ambiguous))
             if h.lang.lower() != pages[url]['language'].lower():
                 add(url, 'CLUSTER_LANGUAGE_DRIFT', 'error', 'HTML language differs from declared cluster member')
         # Existing core checks every declared member's noindex and canonical, including x-default.

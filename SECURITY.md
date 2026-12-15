@@ -1,6 +1,6 @@
 # Security and privacy
 
-This is a development preview for trusted operators, not a hardened browser, security scanner or multi-tenant web crawler. Offline audit, gate and portfolio commands do not access the network. The optional public discovery/live-gate command makes bounded HTTPS GET requests only, for an explicitly declared origin and paths. There are no deployment, database, shell execution, login, POST, cookie, credential, form submission, JavaScript rendering or telemetry features. A remote server may still log a GET or implement side effects; inspect only intentionally public, read-only paths you are authorized to request.
+Run this tool in a trusted, single-operator environment. Use separate controls for browser isolation and multi-tenant workloads. Offline audit, gate and portfolio commands do not access the network. The optional public discovery/live-gate command makes bounded HTTPS GET requests only, for an explicitly declared origin and paths. There are no deployment, database, shell execution, login, POST, cookie, credential, form submission, JavaScript rendering or telemetry features. A remote server may still log a GET or implement side effects; inspect only intentionally public, read-only paths you are authorized to request.
 
 ## Collection boundary
 

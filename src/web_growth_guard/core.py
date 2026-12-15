@@ -181,6 +181,26 @@ def safe_join(url, target):
         return None
 
 
+def canonical_detail(url, hrefs, base_seen):
+    """Describe duplicate declarations without returning untrusted HTML values."""
+    if len(hrefs) < 2:
+        return "Expected exactly one matching canonical URL"
+    unknown = "Multiple canonical declarations with unverified targets. Check hrefs and base."
+    if base_seen:
+        return unknown
+    targets = set()
+    for href in hrefs:
+        if not href or not href.strip():
+            return unknown
+        try:
+            targets.add(checked_url(safe_join(url, href)))
+        except ValueError:
+            return unknown
+    if len(targets) == 1:
+        return "Multiple canonical declarations resolve to the same target. Keep one matching the policy."
+    return "Canonical declarations resolve to different targets. Confirm the intended URL and keep one."
+
+
 def robots_tokens(values):
     return set(re.findall(r"[a-z][a-z0-9_-]*", " ".join(values).lower()))
 
@@ -253,7 +273,7 @@ def audit_snapshot(snap, manifest):
             add(url, "SITEMAP_NONINDEXABLE_PAGE", "warning", "Nonindexable page present in sitemap")
         canonicals = [x.get("href", "") for x in h.links if "canonical" in x.get("rel", "").lower().split()]
         if len(canonicals) != 1 or not canonicals[0] or h.base_seen or safe_join(url, canonicals[0]) != row["canonical"]:
-            add(url, "CANONICAL_MISMATCH", "error", "Expected exactly one matching canonical URL")
+            add(url, "CANONICAL_MISMATCH", "error", canonical_detail(url, canonicals, h.base_seen))
         if h.lang.lower() != row["language"].lower():
             add(url, "HTML_LANGUAGE_MISMATCH", "warning", "HTML language differs from manifest")
         alternate = {}

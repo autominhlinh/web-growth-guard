@@ -2,15 +2,15 @@
 
 **Discover. Optimize. Verify.**
 
-An evidence-based SEO regression gate for developers, web maintainers and AI coding agents. Public release candidate [v0.6.0rc1](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0rc1), built using Python's standard library. Static checks remain offline; the optional discovery command performs bounded public HTTPS GET requests against an operator-declared origin. No accounts, API keys, telemetry or runtime dependencies for the CLI and limited MCP server. No deployment, advertising API or website editing.
+An evidence-based SEO regression gate for developers, web maintainers and AI coding agents. Linux release [v0.6.0](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0), built using Python's standard library. Static checks remain offline; the optional discovery command performs bounded public HTTPS GET requests against an operator-declared origin. No accounts, API keys, telemetry or runtime dependencies for the CLI and limited MCP server. No deployment, advertising API or website editing.
 
 [MIT license](LICENSE) | [![Linux CI](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml/badge.svg)](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml)
 
-[Quickstart](docs/quickstart.md) | [Hướng dẫn tiếng Việt](docs/quickstart-vi.md) | [Try the prerelease](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0rc1) | [Feedback](https://github.com/autominhlinh/web-growth-guard/issues/1) | [Multilingual pilot](docs/multilingual-pilot.md)
+[Quickstart](docs/quickstart.md) | [Hướng dẫn tiếng Việt](docs/quickstart-vi.md) | [Release files](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0) | [Feedback](https://github.com/autominhlinh/web-growth-guard/issues/1) | [Multilingual pilot](docs/multilingual-pilot.md)
 
 ## Package distribution and MCPB
 
-The current source checkout may be a packaging prerelease candidate. The existing public MCPB remains the six-tool Linux preview for [0.6.0-rc.1](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.autominhlinh%2Fweb-growth-guard/versions/0.6.0-rc.1). Its published artifact was tested with manual extraction and stdio on Ubuntu 26.04 under WSL2, Python 3.14.4. Native Windows, macOS, graphical MCPB installation and model-driven client use are not established by that test. See the [package guide](docs/pypi.md) for installation and exact version selection. The package CLI and configurable stdio adapter are distinct from the six-tool MCPB.
+Install [0.6.0 from PyPI](https://pypi.org/project/web-growth-guard/0.6.0/) in a Linux virtual environment with `python -m pip install web-growth-guard==0.6.0`. The [Linux MCP bundle](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.autominhlinh%2Fweb-growth-guard/versions/0.6.0) includes six offline tools and requires reviewed snapshot, policy and baseline paths. The Python package also provides the CLI and optional tools. See the [package guide](docs/pypi.md).
 
 ## See the regression in two minutes
 
@@ -27,7 +27,7 @@ NOINDEX https://example.invalid/vi/
 
 ## Verified release evidence
 
-The public prerelease targets `51d2101b0f30c0ac36339fe4e899f03912444fc4` (2026-11-25). [Tests and SDK CI](https://github.com/autominhlinh/web-growth-guard/actions/runs/45538595499): 88 tests passed on each Linux/Python 3.11 and 3.13 environment; official MCP Python SDK 1.30.0 exercised nine tools and the CLEAR-to-BLOCK regression. [Public HTTPS smoke](https://github.com/autominhlinh/web-growth-guard/actions/runs/45550313355): one real HTML page at example.com, HTTP 200, robots.txt 404, no redirect. These are scoped verification results for the tagged code, not adoption statistics, production-site audits, or host-specific model tests. See [release checklist](docs/release-checklist.md).
+See the [versioned release](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0) for artifacts and checksums, [Linux CI](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml) for tests and SDK interoperability, and the [release checklist](docs/release-checklist.md) for verification scope. Check the exact commit before using a CI result.
 
 ## Why
 
@@ -35,7 +35,7 @@ A redesign or AI-assisted code update can accidentally add `noindex`, point a ca
 
 ## Quickstart
 
-Requires Python 3.11+ on Linux or another POSIX filesystem with directory descriptor and no-follow support. Linux has been tested locally and in CI. Native Windows and macOS are not yet verified; Windows users can try a Linux/WSL filesystem, but WSL is not independently tested.
+Use Linux and Python 3.11+ on a filesystem with directory descriptors and no-follow support. CI targets CPython 3.11–3.14. Use the Linux filesystem inside WSL2. Native Windows, macOS, graphical MCPB installation and specific model-driven hosts are unverified.
 
 ```sh
 python3 -m venv .venv
@@ -98,6 +98,12 @@ python examples/demo_portfolio.py --output /absolute/new/demo-directory
 ```
 
 The example creates CLEAR, REVIEW and BLOCK scenarios with synthetic HTTP responses and no website requests. Open `dashboard.html` locally. The dashboard has no network listener, scripts, remote assets, or write controls. It summarizes coverage, findings, bot policy and baseline differences; it is not live monitoring or actual traffic analytics. Actual site reports may be sensitive and must not be published by default. The demo requires a new directory and never overwrites an existing directory.
+
+### Interpreting canonical and language findings
+
+`CANONICAL_MISMATCH` blocks multiple declarations even if relative and absolute URLs resolve to the same target. Keep one matching the reviewed policy. For conflicting targets, confirm the intended URL first. Missing or unsupported targets may be unverified.
+
+`CLUSTER_MEMBERSHIP_DRIFT` checks an exhaustive language set, including x-default. For a partial snapshot, list required alternate links per page and omit that cluster from `clusters`. This checks required links but can miss extra languages. A changed policy requires a new reviewed baseline. See the [worked example](docs/multilingual-pilot.md).
 
 ## Growth Marketing Toolkit
 

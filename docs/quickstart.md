@@ -1,13 +1,13 @@
 # Try Web Growth Guard
 
-Public prerelease: [v0.6.0rc1](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0rc1). MIT, no runtime dependencies, no account or API key required. Python 3.11+ and POSIX filesystem required. Linux is tested. On Windows, try Linux inside WSL using its Linux filesystem (not a mounted Windows drive); The rc1 MCPB was exercised via manual extraction and stdio on Ubuntu 26.04 WSL2 / Python 3.14.4; native Windows, macOS, graphical installation and model-driven hosts are not verified. This is not an HTTP server, SEO rank tracker, or advertising automation product.
+[Web Growth Guard 0.6.0](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0) targets Linux with Python 3.11+. Use the Linux filesystem inside WSL2. Native Windows, macOS, graphical MCPB installation and model-driven hosts are unverified.
 
 ## 1. Install the package or run the verified tag
 
-See the [package guide](pypi.md) for exact-version installation from PyPI only once listed, or the checksum-verified GitHub wheel. Wheel installation contains runtime modules, not the demo fixtures; use the matching source checkout for these examples.
+In a clean Linux virtual environment, run `python -m pip install web-growth-guard==0.6.0`. For the following demos use the [matching source](pypi.md) instead.
 
 ```sh
-git clone --branch v0.6.0rc1 --single-branch https://github.com/autominhlinh/web-growth-guard.git
+git clone --branch v0.6.0 --single-branch https://github.com/autominhlinh/web-growth-guard.git
 cd web-growth-guard
 python3 -m venv .venv
 . .venv/bin/activate
@@ -54,5 +54,3 @@ This tests nine tools with explicitly configured policies, fresh gate results an
 ## 5. Give feedback
 
 [Maintainer feedback thread](https://github.com/autominhlinh/web-growth-guard/issues/1). Report exact version, OS, commands and minimal synthetic reproduction. Avoid real reports, credentials, private data and personal information. Security findings belong in a private report; see [SECURITY.md](../SECURITY.md).
-
-[Verified tagged CI](https://github.com/autominhlinh/web-growth-guard/actions/runs/45538595499) | [Public HTTPS transport test](https://github.com/autominhlinh/web-growth-guard/actions/runs/45550313355). Neither establishes adoption or SEO improvement.

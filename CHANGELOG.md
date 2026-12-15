@@ -1,6 +1,13 @@
 # Changelog
 
-## 0.6.0rc2 (packaging prerelease candidate)
+## 0.6.0
+
+- Distinguish duplicate canonical declarations resolving to the same target, different targets or unverifiable targets. The exactly-one rule still blocks duplicates.
+- Explain missing, extra, ambiguous and misdirected language alternates in complete clusters. See the [multilingual pilot](docs/multilingual-pilot.md) for sampled checks.
+- Preserve finding codes, severity, gate decisions and the offline stdio boundary. No new dependencies.
+- Test the Linux CLI on Python 3.11 through 3.14. The six-tool Linux bundle uses the matching Python modules.
+
+## 0.6.0rc2 (packaging prerelease)
 
 - Modernize MIT SPDX license metadata and add project, documentation and issue URLs.
 - Provide package-index documentation and explicit Linux support limits.

@@ -1,9 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.7.0
 
-- Add `init-manifest` to print a reviewable draft from local HTML exports (#7).
-- Add `--format markdown` to the three CLI gates for CI summaries (#8). Preserve JSON defaults and exit codes.
+- Add `init-manifest` to print a reviewable draft from local HTML exports ([#7](https://github.com/autominhlinh/web-growth-guard/issues/7)).
+- Add `--format markdown` to the three CLI gates for CI summaries ([#8](https://github.com/autominhlinh/web-growth-guard/issues/8)). Preserve JSON defaults and exit codes.
 
 ## 0.6.0
 

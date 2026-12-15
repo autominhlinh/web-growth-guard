@@ -2,15 +2,15 @@
 
 **Discover. Optimize. Verify.**
 
-An evidence-based SEO regression gate for developers, web maintainers and AI coding agents. Linux release [v0.6.0](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0), built using Python's standard library. Static checks remain offline; the optional discovery command performs bounded public HTTPS GET requests against an operator-declared origin. No accounts, API keys, telemetry or runtime dependencies for the CLI and limited MCP server. No deployment, advertising API or website editing.
+An evidence-based SEO regression gate for developers, web maintainers and AI coding agents. Linux release [v0.7.0](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.7.0), built using Python's standard library. Static checks remain offline; the optional discovery command performs bounded public HTTPS GET requests against an operator-declared origin. No accounts, API keys, telemetry or runtime dependencies for the CLI and limited MCP server. No deployment, advertising API or website editing.
 
 [MIT license](LICENSE) | [![Linux CI](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml/badge.svg)](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml)
 
-[Quickstart](docs/quickstart.md) | [Hướng dẫn tiếng Việt](docs/quickstart-vi.md) | [Release files](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0) | [Feedback](https://github.com/autominhlinh/web-growth-guard/issues/1) | [Multilingual pilot](docs/multilingual-pilot.md)
+[Quickstart](docs/quickstart.md) | [Hướng dẫn tiếng Việt](docs/quickstart-vi.md) | [Release files](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.7.0) | [Feedback](https://github.com/autominhlinh/web-growth-guard/issues/1) | [Multilingual pilot](docs/multilingual-pilot.md)
 
 ## Package distribution and MCPB
 
-Install [0.6.0 from PyPI](https://pypi.org/project/web-growth-guard/0.6.0/) in a Linux virtual environment with `python -m pip install web-growth-guard==0.6.0`. The [Linux MCP bundle](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.autominhlinh%2Fweb-growth-guard/versions/0.6.0) includes six offline tools and requires reviewed snapshot, policy and baseline paths. The Python package also provides the CLI and optional tools. See the [package guide](docs/pypi.md).
+Install [0.7.0 from PyPI](https://pypi.org/project/web-growth-guard/0.7.0/) in a Linux virtual environment with `python -m pip install web-growth-guard==0.7.0`. The [Linux MCP bundle](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.autominhlinh%2Fweb-growth-guard/versions/0.7.0) includes six offline tools and requires reviewed snapshot, policy and baseline paths. The Python package also provides the CLI and optional tools. See the [package guide](docs/pypi.md).
 
 ## See the regression in two minutes
 
@@ -27,7 +27,7 @@ NOINDEX https://example.invalid/vi/
 
 ## Verified release evidence
 
-See the [versioned release](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0) for artifacts and checksums, [Linux CI](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml) for tests and SDK interoperability, and the [release checklist](docs/release-checklist.md) for verification scope. Check the exact commit before using a CI result.
+See the [versioned release](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.7.0) for artifacts and checksums, [Linux CI](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml) for tests and SDK interoperability, and the [release checklist](docs/release-checklist.md) for verification scope. The release notes link to the checks for v0.7.0. Earlier results below are labeled by version.
 
 ## Why
 
@@ -48,9 +48,9 @@ web-growth-guard gate --root examples/demo --baseline baseline.json
 
 The demo intentionally mutates **temporary synthetic files**, never the original fixture directory. The gate reads actual candidate files and compares against an operator-reviewed baseline. The example demonstrates `NOINDEX` and `CANONICAL_MISMATCH`; no actual site is tested.
 
-### Draft a manifest or print a CI summary (development source)
+### Draft a manifest or print a CI summary
 
-The checkout after v0.6.0 adds two CLI options. Run `web-growth-guard init-manifest --root examples/demo/pages --origin https://example.invalid` to print a draft. Review inferred routes and expectations before creating a baseline. Add `--format markdown` to `gate`, `growth-gate` or `live-gate` for a compact summary with the same exit status. JSON remains the default. See [examples and limits](docs/manifest-and-ci.md), including GitHub Actions output.
+Version 0.7.0 adds two CLI options. Run `web-growth-guard init-manifest --root examples/demo/pages --origin https://example.invalid` to print a draft. Review inferred routes and expectations before creating a baseline. Add `--format markdown` to `gate`, `growth-gate` or `live-gate` for a compact summary with the same exit status. JSON remains the default. See [examples and limits](docs/manifest-and-ci.md), including GitHub Actions output.
 
 ### Snapshot contract
 

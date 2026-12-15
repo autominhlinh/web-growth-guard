@@ -1,15 +1,15 @@
 # Try Web Growth Guard
 
-[Web Growth Guard 0.6.0](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0) targets Linux with Python 3.11+. Use the Linux filesystem inside WSL2. Native Windows, macOS, graphical MCPB installation and model-driven hosts are unverified.
+[Web Growth Guard 0.7.0](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.7.0) targets Linux with Python 3.11+. Use the Linux filesystem inside WSL2. Native Windows, macOS, graphical MCPB installation and model-driven hosts are unverified.
 
-For the development source after v0.6.0, see [draft manifest and Markdown gate examples](manifest-and-ci.md).
+For the new CLI options in v0.7.0, see [draft manifest and Markdown gate examples](manifest-and-ci.md).
 
 ## 1. Install the package or run the verified tag
 
-In a clean Linux virtual environment, run `python -m pip install web-growth-guard==0.6.0`. For the following demos use the [matching source](pypi.md) instead.
+In a clean Linux virtual environment, run `python -m pip install web-growth-guard==0.7.0`. For the following demos use the [matching source](pypi.md) instead.
 
 ```sh
-git clone --branch v0.6.0 --single-branch https://github.com/autominhlinh/web-growth-guard.git
+git clone --branch v0.7.0 --single-branch https://github.com/autominhlinh/web-growth-guard.git
 cd web-growth-guard
 python3 -m venv .venv
 . .venv/bin/activate

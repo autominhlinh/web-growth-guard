@@ -119,6 +119,13 @@ def wheel_check(path, files, version):
         metadata = BytesParser().parsebytes(actual[dist+'METADATA'])
         if metadata['Name'] != 'web-growth-guard' or metadata['Version'] != version or metadata.get_all('Requires-Dist'):
             raise ValueError('Wheel metadata mismatch or unexpected dependency')
+        if metadata['Requires-Python'] != '>=3.11' or metadata['License-Expression'] != 'MIT':
+            raise ValueError('Python requirement or SPDX license mismatch')
+        urls = metadata.get_all('Project-URL', [])
+        if not any(u.startswith('Repository, https://github.com/autominhlinh/web-growth-guard') for u in urls):
+            raise ValueError('Repository URL missing from package metadata')
+        if metadata['Description-Content-Type'] != 'text/markdown':
+            raise ValueError('Package description is not Markdown')
         if actual.get(dist+'licenses/LICENSE', actual.get(dist+'LICENSE')) != files['LICENSE']:
             raise ValueError('Wheel license mismatch')
         rows = list(csv.reader(io.StringIO(actual[dist+'RECORD'].decode('utf-8'))))

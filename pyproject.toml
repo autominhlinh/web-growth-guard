@@ -1,15 +1,32 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "web-growth-guard"
-version = "0.6.0rc1"
+version = "0.6.0rc2"
 description = "Evidence-based SEO and public discovery regression checks for website maintainers"
-readme = "README.md"
+readme = "docs/pypi.md"
 requires-python = ">=3.11"
-license = {text = "MIT"}
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = []
+keywords = ["seo", "mcp", "regression-testing", "web-development"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Testing",
+]
+
+[project.urls]
+Homepage = "https://github.com/autominhlinh/web-growth-guard"
+Repository = "https://github.com/autominhlinh/web-growth-guard"
+Documentation = "https://github.com/autominhlinh/web-growth-guard/tree/main/docs"
+Issues = "https://github.com/autominhlinh/web-growth-guard/issues"
+Changelog = "https://github.com/autominhlinh/web-growth-guard/blob/main/CHANGELOG.md"
+MCP-Registry = "https://registry.modelcontextprotocol.io/v0.1/servers/io.github.autominhlinh%2Fweb-growth-guard/versions/0.6.0-rc.1"
 
 [project.scripts]
 web-growth-guard = "web_growth_guard.cli:main"

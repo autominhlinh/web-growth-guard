@@ -1,6 +1,14 @@
 # Changelog
 
-## 0.6.0rc1 (local candidate; not published)
+## 0.6.0rc2 (packaging prerelease candidate)
+
+- Modernize MIT SPDX license metadata and add project, documentation and issue URLs.
+- Provide package-index documentation and explicit Linux support limits.
+- Add distribution metadata checks and clean wheel installation to CI.
+- Update quickstarts with the published rc1 MCPB and WSL2 evidence.
+- No new runtime dependencies or SEO feature changes.
+
+## 0.6.0rc1 (public GitHub prerelease)
 
 - Add explicit source allowlist, source/wheel digest manifest and wheel code/RECORD checks.
 - Synchronize CLI and MCP versions and HTTP product version; reject nonfinite JSON-RPC numbers including exponent overflow.

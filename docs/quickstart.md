@@ -1,8 +1,10 @@
 # Try Web Growth Guard
 
-Public prerelease: [v0.6.0rc1](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0rc1). MIT, no runtime dependencies, no account or API key required. Python 3.11+ and POSIX filesystem required. Linux is tested. On Windows, try Linux inside WSL using its Linux filesystem (not a mounted Windows drive); WSL/native Windows and macOS are not verified. This is not an HTTP server, SEO rank tracker, or advertising automation product.
+Public prerelease: [v0.6.0rc1](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0rc1). MIT, no runtime dependencies, no account or API key required. Python 3.11+ and POSIX filesystem required. Linux is tested. On Windows, try Linux inside WSL using its Linux filesystem (not a mounted Windows drive); The rc1 MCPB was exercised via manual extraction and stdio on Ubuntu 26.04 WSL2 / Python 3.14.4; native Windows, macOS, graphical installation and model-driven hosts are not verified. This is not an HTTP server, SEO rank tracker, or advertising automation product.
 
-## 1. Run the verified tag
+## 1. Install the package or run the verified tag
+
+See the [package guide](pypi.md) for exact-version installation from PyPI only once listed, or the checksum-verified GitHub wheel. Wheel installation contains runtime modules, not the demo fixtures; use the matching source checkout for these examples.
 
 ```sh
 git clone --branch v0.6.0rc1 --single-branch https://github.com/autominhlinh/web-growth-guard.git

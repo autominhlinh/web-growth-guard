@@ -12,6 +12,7 @@ README.md
 SECURITY.md
 docs/analytics.md
 docs/community.md
+docs/pypi.md
 docs/quickstart-vi.md
 docs/quickstart.md
 docs/release-checklist.md

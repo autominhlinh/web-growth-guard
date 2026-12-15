@@ -43,6 +43,30 @@ class AuditTests(unittest.TestCase):
         self.change("</head>", '<meta name="googlebot" content="none"><meta name="OAI-SearchBot" content="noindex"></head>')
         self.assertTrue({"GOOGLEBOT_NOINDEX", "OAI_SEARCHBOT_NOINDEX"} <= self.codes())
 
+    def test_relative_and_duplicate_canonicals(self):
+        self.change('rel="canonical" href="https://example.invalid/vi/"',
+                    'rel="canonical" href="/vi/"')
+        baseline = audit(self.root)
+        self.assertNotIn("CANONICAL_MISMATCH", self.codes())
+        original = self.page.read_text()
+        for href, expected in (("https://example.invalid/vi/", "same target"),
+                               ("/en/", "different targets"), ("", "unverified"),
+                               ("https://[invalid", "unverified")):
+            with self.subTest(href=href):
+                self.page.write_text(original)
+                self.change("</head>", f'<link rel="canonical" href="{href}"></head>')
+                diff = compare(baseline, audit(self.root))
+                self.assertEqual(diff["decision"], "BLOCK")
+                finding, = [f for f in diff["added"] if f["code"] == "CANONICAL_MISMATCH"]
+                self.assertIn(expected, finding["detail"])
+                self.assertNotIn("example.invalid", finding["detail"])
+
+    def test_duplicate_canonical_with_base_is_unverified(self):
+        self.change("</head>", '<base href="https://example.invalid/en/">'
+                    '<link rel="canonical" href="/vi/"></head>')
+        item, = [f for f in audit(self.root)["findings"] if f["code"] == "CANONICAL_MISMATCH"]
+        self.assertIn("unverified", item["detail"])
+
     def test_canonical_and_base(self):
         self.change('rel="canonical" href="https://example.invalid/vi/"', 'rel="canonical" href="https://example.invalid/en/"')
         self.assertIn("CANONICAL_MISMATCH", self.codes())

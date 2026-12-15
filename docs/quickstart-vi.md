@@ -1,15 +1,15 @@
 # Hướng dẫn thử Web Growth Guard
 
-Bản thử nghiệm công khai [v0.6.0rc1](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0rc1) dùng giấy phép MIT. Công cụ kiểm tra lỗi SEO phát sinh khi cập nhật web, không yêu cầu tài khoản hay API key. Python 3.11+ và filesystem POSIX; đã kiểm thử Linux, gói MCPB rc1 đã chạy stdio bằng giải nén thủ công trên Ubuntu 26.04 WSL2 / Python 3.14.4; chưa xác minh macOS, Windows native, trình cài MCPB đồ họa hoặc host chạy model. Dùng filesystem Linux trong WSL.
+[Web Growth Guard 0.6.0](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0) dùng giấy phép MIT, hỗ trợ Linux với Python 3.11 trở lên. Trong WSL2, dùng hệ thống tệp Linux. Chưa xác minh Windows native, macOS, trình cài MCPB đồ họa hoặc ứng dụng điều khiển bằng mô hình.
 
 ## Cài package
 
-Xem [hướng dẫn package](pypi.md). Chỉ dùng phiên bản PyPI đã công bố hoặc wheel đã kiểm tra checksum từ [GitHub Release](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0rc1). Wheel không chứa demo; để chạy demo lấy mã nguồn đúng tag như bên dưới.
+Trong môi trường ảo Linux sạch, chạy `python -m pip install web-growth-guard==0.6.0`. Để chạy ví dụ, dùng mã nguồn đúng phiên bản theo hướng dẫn bên dưới. Xem [hướng dẫn cài đặt](pypi.md).
 
 ## Chạy demo trong môi trường riêng
 
 ```sh
-git clone --branch v0.6.0rc1 --single-branch https://github.com/autominhlinh/web-growth-guard.git
+git clone --branch v0.6.0 --single-branch https://github.com/autominhlinh/web-growth-guard.git
 cd web-growth-guard
 python3 -m venv .venv
 . .venv/bin/activate

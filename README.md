@@ -6,7 +6,7 @@ An evidence-based SEO regression gate for developers, web maintainers and AI cod
 
 [MIT license](LICENSE) | [![Linux CI](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml/badge.svg)](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml)
 
-[Quickstart](docs/quickstart.md) | [Hướng dẫn tiếng Việt](docs/quickstart-vi.md) | [Try the prerelease](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0rc1) | [Feedback](https://github.com/autominhlinh/web-growth-guard/issues/1)
+[Quickstart](docs/quickstart.md) | [Hướng dẫn tiếng Việt](docs/quickstart-vi.md) | [Try the prerelease](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0rc1) | [Feedback](https://github.com/autominhlinh/web-growth-guard/issues/1) | [Multilingual pilot](docs/multilingual-pilot.md)
 
 ## Package distribution and MCPB
 

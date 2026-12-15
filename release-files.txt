@@ -13,6 +13,7 @@ README.md
 SECURITY.md
 docs/analytics.md
 docs/community.md
+docs/multilingual-pilot.md
 docs/pypi.md
 docs/quickstart-vi.md
 docs/quickstart.md

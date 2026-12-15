@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add `init-manifest` to print a reviewable draft from local HTML exports (#7).
+- Add `--format markdown` to the three CLI gates for CI summaries (#8). Preserve JSON defaults and exit codes.
+
 ## 0.6.0
 
 - Distinguish duplicate canonical declarations resolving to the same target, different targets or unverifiable targets. The exactly-one rule still blocks duplicates.

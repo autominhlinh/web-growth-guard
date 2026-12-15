@@ -48,6 +48,10 @@ web-growth-guard gate --root examples/demo --baseline baseline.json
 
 The demo intentionally mutates **temporary synthetic files**, never the original fixture directory. The gate reads actual candidate files and compares against an operator-reviewed baseline. The example demonstrates `NOINDEX` and `CANONICAL_MISMATCH`; no actual site is tested.
 
+### Draft a manifest or print a CI summary (development source)
+
+The checkout after v0.6.0 adds two CLI options. Run `web-growth-guard init-manifest --root examples/demo/pages --origin https://example.invalid` to print a draft. Review inferred routes and expectations before creating a baseline. Add `--format markdown` to `gate`, `growth-gate` or `live-gate` for a compact summary with the same exit status. JSON remains the default. See [examples and limits](docs/manifest-and-ci.md), including GitHub Actions output.
+
 ### Snapshot contract
 
 Copy public, intentionally shareable HTML exports of your own site into a dedicated local snapshot directory. Put a `manifest.json` in that directory. See `examples/demo/manifest.json` for a complete two-language example. Declare the HTTPS origin, each exact page URL, its relative HTML file, expected indexability, expected canonical, language and explicit alternate-language mapping (use `{}` when none is expected). Optionally declare one simple namespaced sitemap `urlset` XML file. Index files, live sitemap downloads, and arbitrary URLs are not supported. Limit 100 pages, 1 MiB per file and 16 MiB total. No symlink traversal, hardlinked file or nonregular file reads.

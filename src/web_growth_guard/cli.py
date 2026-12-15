@@ -1,17 +1,18 @@
-"""Read-only CLI: output evidence JSON to stdout, never edit pages."""
+"""Read-only CLI: output JSON or a Markdown gate summary to stdout, never edit pages."""
 import argparse
 import json
 import sys
 from pathlib import Path
 from . import __version__
-from .core import audit, compare
+from .core import Snapshot, audit, compare
+from .manifest import draft_manifest
+from .summary import render_summary
 from .discovery import discover, compare_live
 from .portfolio import read_portfolio, render
 from .intelligence import analyze, plan, portfolio as intelligence_portfolio
 from .intelligence_view import render as render_intelligence
 from .analytics import analyze as analytics_analyze, portfolio as analytics_portfolio
 from .analytics_view import render as render_analytics
-from .core import Snapshot
 from .marketing import (campaign_url, campaign_batch, read_growth_policy, growth_audit,
                         growth_compare, preview, UTM_REQUIRED, UTM_OPTIONAL)
 
@@ -28,6 +29,9 @@ def main(argv=None):
     p = argparse.ArgumentParser(description="Evidence-based website growth regression checks")
     p.add_argument("--version", action="version", version="%(prog)s " + __version__)
     sub = p.add_subparsers(dest="command", required=True)
+    init = sub.add_parser("init-manifest", help="Print a draft for review without writing files")
+    init.add_argument("--root", required=True, help="Dedicated local HTML snapshot")
+    init.add_argument("--origin", required=True, help="HTTPS origin without a trailing slash")
     a = sub.add_parser("audit")
     a.add_argument("--root", required=True)
     a.add_argument("--manifest", default="manifest.json")
@@ -64,6 +68,9 @@ def main(argv=None):
         parser.add_argument("--root", required=True)
         parser.add_argument("--policy", default="growth.json")
     gg.add_argument("--baseline", required=True)
+    for parser in (g, gg, lg):
+        parser.add_argument("--format", choices=("json", "markdown"), default="json",
+                            help="Gate output on stdout (default: json)")
     gc.add_argument("--baseline", required=True)
     gc.add_argument("--current", required=True)
     sp.add_argument("--url", required=True)
@@ -80,7 +87,12 @@ def main(argv=None):
         ap.add_argument("--html", action="store_true")
     args = p.parse_args(argv)
     try:
-        if args.command in ("analytics-audit", "analytics-portfolio"):
+        if args.command == "init-manifest":
+            result = draft_manifest(args.root, args.origin)
+            print("Draft only. Review all routes, language, canonical, indexability, "
+                  "alternates and sitemap before use.", file=sys.stderr)
+            status = 0
+        elif args.command in ("analytics-audit", "analytics-portfolio"):
             cfg = json.loads(Snapshot(args.root).read(args.policy))
             result = analytics_portfolio(args.root, cfg) if args.command == "analytics-portfolio" else analytics_analyze(args.root, cfg)
             if args.html:
@@ -115,7 +127,8 @@ def main(argv=None):
                 else:
                     result = growth_audit(args.root, config)
                     if args.command == "growth-gate":
-                        result = growth_compare(read_report(args.baseline), result)
+                        current = result
+                        result = growth_compare(read_report(args.baseline), current)
             if "decision" in result:
                 status = {"BLOCK": 2, "REVIEW": 3, "CLEAR": 0}[result["decision"]]
             elif args.command == "growth-audit":
@@ -145,7 +158,10 @@ def main(argv=None):
             current = audit(args.root, args.manifest) if args.command == "gate" else read_report(args.current)
             result = compare(read_report(args.baseline), current)
             status = {"BLOCK": 2, "REVIEW": 3, "CLEAR": 0}[result["decision"]]
-        print(json.dumps(result, ensure_ascii=True, indent=2, sort_keys=True))
+        if getattr(args, "format", "json") == "markdown":
+            print(render_summary(args.command, current, result))
+        else:
+            print(json.dumps(result, ensure_ascii=True, indent=2, sort_keys=True))
         return status
     except (ValueError, KeyError, TypeError, OSError) as exc:
         print("Check rejected: " + str(exc), file=sys.stderr)

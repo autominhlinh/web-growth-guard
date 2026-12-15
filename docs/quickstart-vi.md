@@ -2,6 +2,10 @@
 
 [Web Growth Guard 0.6.0](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0) dùng giấy phép MIT, hỗ trợ Linux với Python 3.11 trở lên. Trong WSL2, dùng hệ thống tệp Linux. Chưa xác minh Windows native, macOS, trình cài MCPB đồ họa hoặc ứng dụng điều khiển bằng mô hình.
 
+## Tùy chọn mới trong mã nguồn sau 0.6.0
+
+Lệnh `init-manifest` in bản nháp từ thư mục HTML cục bộ. Kiểm tra lại đường dẫn, ngôn ngữ, canonical và chính sách trước khi tạo baseline. Thêm `--format markdown` cho `gate`, `growth-gate` hoặc `live-gate` để xem tóm tắt trong CI. Mặc định vẫn là JSON và mã thoát giữ nguyên. [Xem ví dụ chạy từ mã nguồn](manifest-and-ci.md). Bản 0.6.0 trên PyPI chưa có hai tùy chọn này.
+
 ## Cài package
 
 Trong môi trường ảo Linux sạch, chạy `python -m pip install web-growth-guard==0.6.0`. Để chạy ví dụ, dùng mã nguồn đúng phiên bản theo hướng dẫn bên dưới. Xem [hướng dẫn cài đặt](pypi.md).

@@ -8,6 +8,10 @@ An evidence-based SEO regression gate for developers, web maintainers and AI cod
 
 [Quickstart](docs/quickstart.md) | [Hướng dẫn tiếng Việt](docs/quickstart-vi.md) | [Try the prerelease](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0rc1) | [Feedback](https://github.com/autominhlinh/web-growth-guard/issues/1)
 
+## Package distribution and MCPB
+
+The current source checkout may be a packaging prerelease candidate. The existing public MCPB remains the six-tool Linux preview for [0.6.0-rc.1](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.autominhlinh%2Fweb-growth-guard/versions/0.6.0-rc.1). Its published artifact was tested with manual extraction and stdio on Ubuntu 26.04 under WSL2, Python 3.14.4. Native Windows, macOS, graphical MCPB installation and model-driven client use are not established by that test. See the [package guide](docs/pypi.md) for installation and exact version selection. The package CLI and configurable stdio adapter are distinct from the six-tool MCPB.
+
 ## See the regression in two minutes
 
 A synthetic baseline has two indexable language pages. A candidate edit introduces `noindex` and an incorrect canonical. The gate reads actual candidate HTML, compares it against the reviewed baseline, and returns `BLOCK` with named findings. No model call, Google account, or real website is needed.

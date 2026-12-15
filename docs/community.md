@@ -11,7 +11,7 @@ The release evidence is in the README. We welcome reports of installation proble
 - Reproduce reported defects; add a minimal regression test before fixing them.
 - Verify additional operating systems and actual MCP hosts separately from SDK compatibility. Record exact versions and the level actually exercised.
 - Improve documentation from real onboarding questions. Prefer independent, reproducible evidence over a new feature for every request.
-- Investigate package distribution and the official MCP Registry only after verifying package-name availability, namespace ownership and current registry requirements. No package or registry listing is claimed yet.
+- The rc1 Linux MCPB is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.autominhlinh%2Fweb-growth-guard/versions/0.6.0-rc.1). Package-index distribution is separate; verify name ownership, version and artifacts before publishing. No PyPI publication is claimed by this source candidate.
 
 ## Measuring usefulness responsibly
 

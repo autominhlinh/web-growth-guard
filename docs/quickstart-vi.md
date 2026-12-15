@@ -1,6 +1,10 @@
 # Hướng dẫn thử Web Growth Guard
 
-Bản thử nghiệm công khai [v0.6.0rc1](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0rc1) dùng giấy phép MIT. Công cụ kiểm tra lỗi SEO phát sinh khi cập nhật web, không yêu cầu tài khoản hay API key. Python 3.11+ và filesystem POSIX; đã kiểm thử Linux, chưa xác minh macOS, Windows native hoặc WSL. Trên Windows có thể thử trong môi trường Linux/WSL với filesystem Linux.
+Bản thử nghiệm công khai [v0.6.0rc1](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0rc1) dùng giấy phép MIT. Công cụ kiểm tra lỗi SEO phát sinh khi cập nhật web, không yêu cầu tài khoản hay API key. Python 3.11+ và filesystem POSIX; đã kiểm thử Linux, gói MCPB rc1 đã chạy stdio bằng giải nén thủ công trên Ubuntu 26.04 WSL2 / Python 3.14.4; chưa xác minh macOS, Windows native, trình cài MCPB đồ họa hoặc host chạy model. Dùng filesystem Linux trong WSL.
+
+## Cài package
+
+Xem [hướng dẫn package](pypi.md). Chỉ dùng phiên bản PyPI đã công bố hoặc wheel đã kiểm tra checksum từ [GitHub Release](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.6.0rc1). Wheel không chứa demo; để chạy demo lấy mã nguồn đúng tag như bên dưới.
 
 ## Chạy demo trong môi trường riêng
 

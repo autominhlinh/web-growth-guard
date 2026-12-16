@@ -88,3 +88,24 @@ private URLs out of public logs and comments.
 
 Use the JSON audit or discovery report as the baseline. A Markdown summary
 is for human review only.
+
+## Try both outcomes in GitHub Actions
+
+The [released CLI example](../.github/workflows/gate-example.yml) installs
+the 0.7.0 wheel by SHA-256 on a Linux runner. The
+[example script](../examples/verify_gate.py) creates a temporary HTML page
+and saves its first audit as a baseline. It checks the unchanged page, then
+adds `noindex` to that same page and runs the gate again.
+
+Run it from a checkout containing the example with the released package
+installed in your virtual environment.
+
+```sh
+python -I examples/verify_gate.py
+```
+
+A successful run prints `CLEAR CLI 0` and `BLOCK CLI 2` with a `NOINDEX`
+finding. The workflow succeeds only when both outcomes match. For your own
+site, keep the reviewed baseline separate from candidate edits and let the
+gate's exit code reach CI directly, as shown above. The example uses synthetic
+HTML and needs no site credentials.

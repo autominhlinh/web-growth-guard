@@ -1,0 +1,34 @@
+name: Released CLI example
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/gate-example.yml'
+      - 'examples/verify_gate.py'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/gate-example.yml'
+      - 'examples/verify_gate.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gate-example:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Install the released wheel by SHA-256
+        run: |
+          echo 'web-growth-guard==0.7.0 --hash=sha256:0a5dcd5ba9dbaed71da0e15ff5e82aa0b595017095881eac148d7e9fde1ba74e' > "$RUNNER_TEMP/wgg-pinned.txt"
+          python -m pip install --only-binary=:all: --no-deps --require-hashes -r "$RUNNER_TEMP/wgg-pinned.txt"
+      - name: Verify CLEAR and an intentional noindex regression
+        run: python -I examples/verify_gate.py

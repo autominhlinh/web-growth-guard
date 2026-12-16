@@ -1,6 +1,7 @@
 .github/ISSUE_TEMPLATE/bug.yml
 .github/ISSUE_TEMPLATE/compatibility.yml
 .github/PULL_REQUEST_TEMPLATE.md
+.github/workflows/gate-example.yml
 .github/workflows/public-https-smoke.yml
 .github/workflows/publish-pypi.yml
 .github/workflows/tests.yml
@@ -43,6 +44,7 @@ examples/growth/sitemap.xml
 examples/live-policy.json
 examples/public_https_smoke.py
 examples/sdk_smoke.py
+examples/verify_gate.py
 pyproject.toml
 release-files.txt
 src/web_growth_guard/__init__.py

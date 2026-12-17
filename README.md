@@ -16,13 +16,13 @@ The CLI runs on Linux with Python 3.11+ and the standard library. Snapshot check
 
 [MIT license](LICENSE) | [![Linux CI](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml/badge.svg)](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml)
 
-[Quickstart](docs/quickstart.md) | [Hướng dẫn tiếng Việt](docs/quickstart-vi.md) | [Release files](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.7.0) | [Feedback](https://github.com/autominhlinh/web-growth-guard/issues/1) | [Multilingual pilot](docs/multilingual-pilot.md)
+[Quickstart](docs/quickstart.md) | [Hướng dẫn tiếng Việt](docs/quickstart-vi.md) | [Release files](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.7.1) | [Feedback](https://github.com/autominhlinh/web-growth-guard/issues/1) | [Multilingual pilot](docs/multilingual-pilot.md)
 
 [Try an isolated MCP container](docs/container.md) · [Reproduce a missing hreflang return link over MCP](docs/mcp-return-link.md) · [Optional maintainer review](#optional-maintainer-review)
 
 ## Package distribution and MCPB
 
-Install [0.7.0 from PyPI](https://pypi.org/project/web-growth-guard/0.7.0/) in a Linux virtual environment with `python -m pip install web-growth-guard==0.7.0`. The [Linux MCP bundle](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.autominhlinh%2Fweb-growth-guard/versions/0.7.0) includes six offline tools and requires reviewed snapshot, policy and baseline paths. The Python package also provides the CLI and optional tools. See the [package guide](docs/pypi.md).
+Install [0.7.1 from PyPI](https://pypi.org/project/web-growth-guard/0.7.1/) in a Linux virtual environment with `python -m pip install web-growth-guard==0.7.1`. The [Linux MCP bundle](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.autominhlinh%2Fweb-growth-guard/versions/0.7.1) includes six offline tools and requires reviewed snapshot, policy and baseline paths. The Python package also provides the CLI and optional tools. See the [package guide](docs/pypi.md).
 
 ## See the regression in two minutes
 
@@ -39,7 +39,7 @@ NOINDEX https://example.invalid/vi/
 
 ## Verified release evidence
 
-See the [versioned release](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.7.0) for artifacts and checksums, [Linux CI](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml) for tests and SDK interoperability, and the [release checklist](docs/release-checklist.md) for verification scope. The release notes link to the checks for v0.7.0. Earlier results below are labeled by version.
+See the [versioned release](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.7.1) for artifacts and checksums, [Linux CI](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml) for tests and SDK interoperability, and the [release checklist](docs/release-checklist.md) for verification scope. The release notes link to the checks for v0.7.1. Earlier results below are labeled by version.
 
 ## Why
 

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.7.1rc1 (candidate)
+## 0.7.1
 
 - Explain campaign arguments, all-or-nothing batch errors and coverage of offline growth audits in the MCP tool catalog. Preserve tool names, inputs and runtime permissions.
 - Include the Glama maintainer manifest and a regression test for ordered campaign links and rejected batches.

@@ -1,0 +1,27 @@
+name: Isolated MCP example
+on:
+  pull_request:
+    paths:
+      - 'examples/container/**'
+      - 'examples/growth/**'
+      - '.github/workflows/mcp-example.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'examples/container/**'
+      - 'examples/growth/**'
+      - '.github/workflows/mcp-example.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-mcp:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Build the synthetic example only
+        run: python3 -I examples/container/build.py
+      - name: List tools and check a baseline without network access
+        run: python3 -I examples/container/verify.py

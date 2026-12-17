@@ -8,6 +8,8 @@ on:
       - 'examples/recheck.py'
       - 'examples/verify_replay.py'
       - 'examples/repair-demo.html'
+      - 'examples/mcp_return_link.py'
+      - 'examples/growth/**'
   push:
     branches: [main]
     paths:
@@ -16,6 +18,8 @@ on:
       - 'examples/recheck.py'
       - 'examples/verify_replay.py'
       - 'examples/repair-demo.html'
+      - 'examples/mcp_return_link.py'
+      - 'examples/growth/**'
   workflow_dispatch:
 
 permissions:
@@ -40,3 +44,5 @@ jobs:
         run: python -I examples/verify_gate.py
       - name: Verify six cases against the interactive replay
         run: python -I examples/verify_replay.py
+      - name: Check a missing hreflang return link over MCP stdio
+        run: python -I examples/mcp_return_link.py

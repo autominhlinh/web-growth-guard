@@ -16,6 +16,7 @@ docs/agent-workflows.md
 docs/analytics.md
 docs/community.md
 docs/manifest-and-ci.md
+docs/mcp-return-link.md
 docs/multilingual-pilot.md
 docs/pypi.md
 docs/quickstart-vi.md
@@ -43,6 +44,7 @@ examples/growth/pages/en.html
 examples/growth/pages/vi.html
 examples/growth/sitemap.xml
 examples/live-policy.json
+examples/mcp_return_link.py
 examples/public_https_smoke.py
 examples/recheck.py
 examples/repair-demo.html

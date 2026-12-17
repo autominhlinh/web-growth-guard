@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-dCGOzm/l6kzna2S6uJxVntL4VEg+HCPgE1DPNZ6HGkw='; base-uri 'none'; form-action 'none'">
+<title>Offline UTM campaign URL builder | Web Growth Guard</title>
+<meta name="description" content="Build a tagged HTTPS link and matching campaign_url arguments locally. Preview the exact query string before you share it.">
+<link rel="canonical" href="https://autominhlinh.github.io/web-growth-guard/campaign/">
+<style>
+*{box-sizing:border-box}
+:root{color:#102d48;background:#f2f6fa;font:17px/1.6 "Segoe UI",system-ui,sans-serif;--blue:#2053b3;--line:#c4d3e2;--muted:#435e77}
+body,h1,h2,p,figure,fieldset,pre{margin:0}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header,footer,nav,.brand,.actions{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+header,footer{padding:24px 0;justify-content:space-between;font-size:15px}
+header{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);margin-top:54px}
+a{color:var(--blue);font-weight:650;text-underline-offset:4px}
+.brand{font-size:20px;color:#102d48;gap:10px;text-decoration:none;letter-spacing:-.6px}
+h1,h2,h3{line-height:1.1;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(37px,5vw,62px);margin:46px 0 15px}
+h2{font-size:clamp(25px,3vw,34px);margin:36px 0 16px}
+p{max-width:68ch;color:var(--muted);margin-bottom:1em}
+.intro{font-size:19px;max-width:68ch;margin-bottom:28px}
+.tool,article{border:1px solid var(--line);background:white;border-radius:16px;box-shadow:0 9px 0 -4px #dde6f1;overflow:hidden}
+.grid{display:grid;grid-template-columns:1fr 1fr}
+fieldset,.pad{min-width:0;padding:clamp(16px,3vw,32px);border:none}
+fieldset+fieldset{border-left:1px solid var(--line)}
+fieldset h2,.pad h2{margin:0 0 16px;font-size:24px}
+label{display:block;font-size:15px;font-weight:650}
+input,textarea{display:block;width:100%;margin:6px 0 14px;background:white;border:1px solid #879eb5;border-radius:6px;color:#102d48;font:15px/1.55 Consolas,monospace;padding:10px}
+textarea{resize:vertical;min-height:150px}
+button,.button{background:var(--blue);color:white;font:650 16px/1.4 "Segoe UI",system-ui,sans-serif;cursor:pointer;border:1px solid transparent;padding:11px 18px;border-radius:8px;text-decoration:none;display:inline-block}
+button:hover,.button:hover{background:#123d8d}
+button.secondary{background:white;color:var(--blue);border-color:#98b1cf}
+:focus-visible{outline:3px solid #0c6785;outline-offset:3px}
+.actions{padding:18px 28px;border-top:1px solid var(--line);gap:12px}
+.rail{background:#10365d;color:white;padding:22px 28px;overflow-wrap:anywhere}
+.rail p,.rail h2{margin:0;color:white}
+.rail h2{font-size:23px}
+.rail ul{padding-left:22px;margin-bottom:2px}
+.rail.ok{background:#075b50}
+.rail.issue{background:#882844}
+.rail pre{margin-top:14px;color:white;white-space:pre-wrap}
+.note,small{font-size:15px;color:var(--muted)}
+.note{margin-top:20px}
+.ink{background:#10365d;color:white}
+.ink p{color:#d5e9ff}
+code,pre{font: .94em/1.55 Consolas,monospace;overflow-wrap:anywhere}
+pre{padding:18px;background:#0d2945;color:#c8f8ee;border-radius:8px;white-space:pre-wrap}
+#out{min-height:105px}
+.story{max-width:790px}
+.story pre{margin-bottom:18px}
+.story h1{max-width:23ch}
+.price{display:grid;grid-template-columns:1fr 1.7fr auto;gap:24px;border-top:1px solid var(--line);padding:22px 0}
+.price strong{font-size:20px;line-height:1.3}
+.price b{color:#075b50;font-size:21px}
+.price p{margin:0}
+.flow{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;text-align:center;color:#10365d;font-weight:700;background:#e0ecff;padding:28px;border-radius:12px}
+.flow strong{padding:15px;background:white;border:1px solid #a8bbd4;border-radius:6px}
+.flow span{display:block;border-bottom:2px solid #2366b7;padding:5px}
+.flow .missing{color:#93223d;border-bottom:2px dashed #ac3552}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#sample{scroll-margin-top:18px}
+@media(max-width:800px){.grid,.price{grid-template-columns:1fr}.price{gap:8px}fieldset+fieldset{border:0;border-top:1px solid var(--line)}nav{column-gap:15px}h1{margin-top:29px}.actions,.rail{padding:16px}.flow{gap:6px;padding:14px;font-size:14px}.flow strong{padding:6px}.cols{grid-template-columns:1fr;gap:0}}
+@media print{header,footer,.button,.actions{display:none}.tool,article{box-shadow:none}article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../"><svg width="34" height="36" viewBox="0 0 36 38" aria-hidden="true"><path d="M18 1 34 7v10q0 13-16 20Q2 30 2 17V7Z" fill="#123e72"/><path d="m8 21 7-7 5 5 8-9" fill="none" stroke="#73efd1" stroke-width="4"/></svg>Web Growth Guard</a>
+<nav><a href="../check/">HTML diff</a><a href="../pair/">Hreflang</a><a href="../campaign/">UTM builder</a><a href="../review/">Review services</a></nav></header>
+<main><h1>UTM campaign URL builder</h1>
+<p class="intro">Turn one destination into a tagged link and a matching set of MCP arguments. The example uses a fictional newsletter.</p>
+<div class="tool">
+<div class="grid"><fieldset><h2>Where the visit starts</h2>
+<label>Destination (required)<input id="dest" maxlength="2048" autocomplete="off" spellcheck="false"></label><label>Source (required)<input id="source" autocomplete="off" spellcheck="false" maxlength="80"></label>
+<label>Medium (required)<input id="medium" autocomplete="off" spellcheck="false" maxlength="80"></label>
+<label>Campaign (required)<input id="campaign" autocomplete="off" spellcheck="false" maxlength="80"></label></fieldset>
+<fieldset><h2>Optional labels</h2><label>ID<input id="id" autocomplete="off" spellcheck="false" maxlength="80"></label>
+<label>Source platform<input id="source_platform" autocomplete="off" spellcheck="false" maxlength="80"></label>
+<label>Content<input id="content" autocomplete="off" spellcheck="false" maxlength="80"></label>
+<label>Term<input id="term" autocomplete="off" spellcheck="false" maxlength="80"></label></fieldset></div>
+<div class="actions"><button id="run">Build URL</button><button id="demo" class="secondary">Load example</button><button id="reset" class="secondary">Clear</button></div>
+<div id="out" role="status" aria-live="polite" class="rail"></div></div>
+<noscript>Enable JavaScript to build the link.</noscript>
+<p class="note">Everything stays in this tab. The tool never visits the URL. People who receive your link can read its labels. Exclude private paths, personal data and identifiers.</p>
+<h2>Keep the labels consistent</h2>
+<p>Use a lowercase host with a plain HTTPS path, no query or fragment. For each label, use 1–80 lowercase ASCII letters, digits, hyphens or underscores. Begin with a letter or digit. These are Web Growth Guard conventions.</p>
+<p>For two versions of a newsletter, keep source, medium and campaign the same. Change content to <code>header</code> or <code>footer</code> to distinguish placements. Your own analytics setup determines what gets recorded.</p>
+<p>If using MCP, choose the exact destination from <code>list_landings</code>. This builder has no access to your approved list. See <a href="https://support.google.com/analytics/answer/10917952?hl=en">Google’s campaign URL guidance</a>.</p></main>
+<footer><a href="../field-note/">Reproduce a missing return link</a><a href="https://github.com/autominhlinh/web-growth-guard/issues/1">Give feedback with fictional data</a><a href="https://github.com/autominhlinh/web-growth-guard">GitHub</a></footer>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const fields=Array.from(document.querySelectorAll('input,textarea'));
+const out=by('out');
+function show(state,heading,lines=[],code=''){
+  out.className='rail '+state;
+  const h=document.createElement('h2');
+  h.textContent=heading;
+  out.replaceChildren(h);
+  if(lines.length){
+    const ul=document.createElement('ul');
+    for(const text of lines){
+      const li=document.createElement('li');
+      li.textContent=text;
+      ul.append(li);
+    }
+    out.append(ul);
+  }
+  if(code){
+    const pre=document.createElement('pre');
+    pre.textContent=code;
+    out.append(pre);
+  }
+}
+function clear(){
+  for(const el of fields)el.value='';
+  show('','Ready for new input');
+}
+function run(){
+  try{inspect();}
+  catch(e){show('issue','Check your input',[e.message]);}
+}
+function address(value){
+  if(!/^https:\/\/[a-z0-9.-]+\/[A-Za-z0-9._~/-]*$/.test(value))return false;
+  const host=value.split('/')[2];
+  if(host.length>253||!/\.[a-z]{2,63}$/.test(host)||host.split('.').some(k=>!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(k)))return false;
+  if(/\.(local|localhost|internal|home\.arpa)$/.test(host)||value.length>2048)return false;
+  try{return new URL(value).href===value;}catch{return false;}
+}
+for(const el of fields)el.addEventListener('input',()=>show('','Edited. Run again to refresh.'));
+by('run').onclick=run;
+by('reset').onclick=()=>{clear();fields[0].focus();};
+by('demo').onclick=()=>{demo();run();};
+window.addEventListener('pagehide',clear);
+
+const keys=['source','medium','campaign','id','source_platform','content','term'];
+function demo(){
+  clear();
+  by('dest').value='https://example.invalid/en/';
+  by('source').value='newsletter';
+  by('medium').value='email';
+  by('campaign').value='sample_launch';
+  by('content').value='en';
+}
+function inspect(){
+  const url=by('dest').value.trim();
+  if(!address(url))throw Error('Use a full HTTPS destination with a lowercase host, a slash and a plain path. Remove credentials, query strings and fragments.');
+  const params=new URLSearchParams();
+  const tags={};
+  for(const key of keys){
+    const value=by(key).value;
+    if(!value&&keys.indexOf(key)>2)continue;
+    if(!/^[a-z0-9][a-z0-9_-]{0,79}$/.test(value))throw Error('Check '+key+'. Use 1–80 lowercase letters, digits, underscores or hyphens. Start with a letter or digit.');
+    tags[key]=value;
+    params.set('utm_'+key,value);
+  }
+  show('ok','Your campaign URL',[],url+'?'+params.toString());
+  const det=document.createElement('details');
+  const sum=document.createElement('summary');
+  sum.textContent='Show campaign_url arguments for MCP';
+  const pre=document.createElement('pre');
+  pre.textContent=JSON.stringify({destination:url,tags},null,2);
+  det.append(sum,pre);
+  out.append(det);
+}
+demo();
+run();
+</script>
+</body>
+</html>

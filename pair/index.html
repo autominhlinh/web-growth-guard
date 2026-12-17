@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-8lu3kI2mCJ4LWV8NS/8Q06USY3KaL1kPbY64u5vAYEk='; base-uri 'none'; form-action 'none'">
+<title>Hreflang return link checker for two pages | Web Growth Guard</title>
+<meta name="description" content="Compare two sets of HTML link tags offline. Find missing self links, duplicate language tags and broken return links, then copy the expected pair.">
+<link rel="canonical" href="https://autominhlinh.github.io/web-growth-guard/pair/">
+<style>
+*{box-sizing:border-box}
+:root{color:#102d48;background:#f2f6fa;font:17px/1.6 "Segoe UI",system-ui,sans-serif;--blue:#2053b3;--line:#c4d3e2;--muted:#435e77}
+body,h1,h2,p,figure,fieldset,pre{margin:0}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header,footer,nav,.brand,.actions{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+header,footer{padding:24px 0;justify-content:space-between;font-size:15px}
+header{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);margin-top:54px}
+a{color:var(--blue);font-weight:650;text-underline-offset:4px}
+.brand{font-size:20px;color:#102d48;gap:10px;text-decoration:none;letter-spacing:-.6px}
+h1,h2,h3{line-height:1.1;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(37px,5vw,62px);margin:46px 0 15px}
+h2{font-size:clamp(25px,3vw,34px);margin:36px 0 16px}
+p{max-width:68ch;color:var(--muted);margin-bottom:1em}
+.intro{font-size:19px;max-width:68ch;margin-bottom:28px}
+.tool,article{border:1px solid var(--line);background:white;border-radius:16px;box-shadow:0 9px 0 -4px #dde6f1;overflow:hidden}
+.grid{display:grid;grid-template-columns:1fr 1fr}
+fieldset,.pad{min-width:0;padding:clamp(16px,3vw,32px);border:none}
+fieldset+fieldset{border-left:1px solid var(--line)}
+fieldset h2,.pad h2{margin:0 0 16px;font-size:24px}
+label{display:block;font-size:15px;font-weight:650}
+input,textarea{display:block;width:100%;margin:6px 0 14px;background:white;border:1px solid #879eb5;border-radius:6px;color:#102d48;font:15px/1.55 Consolas,monospace;padding:10px}
+textarea{resize:vertical;min-height:150px}
+button,.button{background:var(--blue);color:white;font:650 16px/1.4 "Segoe UI",system-ui,sans-serif;cursor:pointer;border:1px solid transparent;padding:11px 18px;border-radius:8px;text-decoration:none;display:inline-block}
+button:hover,.button:hover{background:#123d8d}
+button.secondary{background:white;color:var(--blue);border-color:#98b1cf}
+:focus-visible{outline:3px solid #0c6785;outline-offset:3px}
+.actions{padding:18px 28px;border-top:1px solid var(--line);gap:12px}
+.rail{background:#10365d;color:white;padding:22px 28px;overflow-wrap:anywhere}
+.rail p,.rail h2{margin:0;color:white}
+.rail h2{font-size:23px}
+.rail ul{padding-left:22px;margin-bottom:2px}
+.rail.ok{background:#075b50}
+.rail.issue{background:#882844}
+.rail pre{margin-top:14px;color:white;white-space:pre-wrap}
+.note,small{font-size:15px;color:var(--muted)}
+.note{margin-top:20px}
+.ink{background:#10365d;color:white}
+.ink p{color:#d5e9ff}
+code,pre{font: .94em/1.55 Consolas,monospace;overflow-wrap:anywhere}
+pre{padding:18px;background:#0d2945;color:#c8f8ee;border-radius:8px;white-space:pre-wrap}
+#out{min-height:105px}
+.story{max-width:790px}
+.story pre{margin-bottom:18px}
+.story h1{max-width:23ch}
+.price{display:grid;grid-template-columns:1fr 1.7fr auto;gap:24px;border-top:1px solid var(--line);padding:22px 0}
+.price strong{font-size:20px;line-height:1.3}
+.price b{color:#075b50;font-size:21px}
+.price p{margin:0}
+.flow{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;text-align:center;color:#10365d;font-weight:700;background:#e0ecff;padding:28px;border-radius:12px}
+.flow strong{padding:15px;background:white;border:1px solid #a8bbd4;border-radius:6px}
+.flow span{display:block;border-bottom:2px solid #2366b7;padding:5px}
+.flow .missing{color:#93223d;border-bottom:2px dashed #ac3552}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#sample{scroll-margin-top:18px}
+@media(max-width:800px){.grid,.price{grid-template-columns:1fr}.price{gap:8px}fieldset+fieldset{border:0;border-top:1px solid var(--line)}nav{column-gap:15px}h1{margin-top:29px}.actions,.rail{padding:16px}.flow{gap:6px;padding:14px;font-size:14px}.flow strong{padding:6px}.cols{grid-template-columns:1fr;gap:0}}
+@media print{header,footer,.button,.actions{display:none}.tool,article{box-shadow:none}article{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><a class="brand" href="../"><svg width="34" height="36" viewBox="0 0 36 38" aria-hidden="true"><path d="M18 1 34 7v10q0 13-16 20Q2 30 2 17V7Z" fill="#123e72"/><path d="m8 21 7-7 5 5 8-9" fill="none" stroke="#73efd1" stroke-width="4"/></svg>Web Growth Guard</a>
+<nav><a href="../check/">HTML diff</a><a href="../pair/">Hreflang</a><a href="../campaign/">UTM builder</a><a href="../review/">Review services</a></nav></header>
+<main><h1>Hreflang return link checker</h1>
+<p class="intro">Does each translation point back? The example drops one English link from the Vietnamese page. Try adding it back, then check both directions again.</p>
+<div class="tool">
+<div class="grid"><fieldset><h2>Page 1</h2>
+<label>Language <input id="lang0" maxlength="12" autocomplete="off" spellcheck="false"></label>
+<label>Expected page URL <input id="url0" maxlength="2048" autocomplete="off" spellcheck="false"></label>
+<label>Link tags from the HTML head<textarea id="head0" rows="6" maxlength="65536" autocomplete="off" spellcheck="false"></textarea></label></fieldset>
+<fieldset><h2>Page 2</h2>
+<label>Language <input id="lang1" maxlength="12" autocomplete="off" spellcheck="false"></label>
+<label>Expected page URL <input id="url1" maxlength="2048" autocomplete="off" spellcheck="false"></label>
+<label>Link tags from the HTML head<textarea id="head1" rows="6" maxlength="65536" autocomplete="off" spellcheck="false"></textarea></label></fieldset></div>
+<div class="actions"><button id="run">Check both pages</button><button class="secondary" id="demo">Load example</button><button class="secondary" id="reset">Clear</button></div>
+<div id="out" role="status" aria-live="polite" class="rail"></div></div>
+<noscript>Enable JavaScript to compare the tags.</noscript>
+<p class="note">Runs in this tab. No URL is fetched. Paste sanitized link tags only. Exclude private URLs and tokens. Use lowercase hosts and plain HTTPS paths with no query or fragment.</p>
+<h2>What this checks</h2><p>We expect each head to include one exact URL per selected language, including itself. Other languages and x-default are outside this check. Language codes get a basic shape check only. This cannot validate live pages, redirects, canonicals, headers or indexing.</p>
+<p>Read the <a href="../field-note/">two-page experiment</a> or check the <a href="https://developers.google.com/search/docs/specialty/international/localized-versions">Google guide to localized pages</a>.</p></main>
+<footer><a href="../field-note/">Reproduce a missing return link</a><a href="https://github.com/autominhlinh/web-growth-guard/issues/1">Give feedback with fictional data</a><a href="https://github.com/autominhlinh/web-growth-guard">GitHub</a></footer>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const fields=Array.from(document.querySelectorAll('input,textarea'));
+const out=by('out');
+function show(state,heading,lines=[],code=''){
+  out.className='rail '+state;
+  const h=document.createElement('h2');
+  h.textContent=heading;
+  out.replaceChildren(h);
+  if(lines.length){
+    const ul=document.createElement('ul');
+    for(const text of lines){
+      const li=document.createElement('li');
+      li.textContent=text;
+      ul.append(li);
+    }
+    out.append(ul);
+  }
+  if(code){
+    const pre=document.createElement('pre');
+    pre.textContent=code;
+    out.append(pre);
+  }
+}
+function clear(){
+  for(const el of fields)el.value='';
+  show('','Ready for new input');
+}
+function run(){
+  try{inspect();}
+  catch(e){show('issue','Check your input',[e.message]);}
+}
+function address(value){
+  if(!/^https:\/\/[a-z0-9.-]+\/[A-Za-z0-9._~/-]*$/.test(value))return false;
+  const host=value.split('/')[2];
+  if(host.length>253||!/\.[a-z]{2,63}$/.test(host)||host.split('.').some(k=>!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(k)))return false;
+  if(/\.(local|localhost|internal|home\.arpa)$/.test(host)||value.length>2048)return false;
+  try{return new URL(value).href===value;}catch{return false;}
+}
+for(const el of fields)el.addEventListener('input',()=>show('','Edited. Run again to refresh.'));
+by('run').onclick=run;
+by('reset').onclick=()=>{clear();fields[0].focus();};
+by('demo').onclick=()=>{demo();run();};
+window.addEventListener('pagehide',clear);
+
+function demo(){
+  const en='https://example.invalid/en/', vi='https://example.invalid/vi/';
+  const tag=(k,v)=>'<link rel="alternate" hreflang="'+k+'" href="'+v+'">';
+  by('url0').value=en;
+  by('url1').value=vi;
+  by('lang0').value='en';
+  by('lang1').value='vi';
+  by('head0').value=tag('en',en)+'\n'+tag('vi',vi);
+  by('head1').value=tag('vi',vi);
+}
+function inspect(){
+  const rows=[0,1].map(i=>{
+    const url=by('url'+i).value.trim();
+    const lang=by('lang'+i).value.trim().toLowerCase();
+    const head=by('head'+i).value.trim();
+    if(!address(url)||!/^[a-z]{2,3}(?:-[a-z]{4})?(?:-[a-z]{2}|-\d{3})?$/.test(lang)||!head||head.length>65536)
+      throw Error('Page '+(i+1)+' needs a plain HTTPS URL, a language tag and up to 65,536 characters of link tags.');
+    const tpl=document.createElement('template');
+    tpl.innerHTML=head;
+    const links=Array.from(tpl.content.childNodes).filter(n=>n.nodeType!==3||n.textContent.trim());
+    if(!links.length||links.some(n=>n.nodeName!=='LINK'||n.namespaceURI!=='http://www.w3.org/1999/xhtml'))
+      throw Error('Paste just the link tags from each head, with no comments, scripts or other elements.');
+    const groups=new Map();
+    for(const tag of links){
+      if(!tag.rel.toLowerCase().split(/\s+/).includes('alternate')||!tag.hasAttribute('hreflang'))continue;
+      const key=tag.getAttribute('hreflang').trim().toLowerCase();
+      if(!key)throw Error('An alternate has an empty language code.');
+      if(!groups.has(key))groups.set(key,[]);
+      groups.get(key).push((tag.getAttribute('href')||'').trim());
+    }
+    return {lang,url,groups};
+  });
+  if(rows[0].url===rows[1].url||rows[0].lang===rows[1].lang)throw Error('Use two different URLs and two different language tags.');
+  const notes=[];
+  for(const page of rows)for(const target of rows){
+    const matches=page.groups.get(target.lang)||[];
+    const side=page.lang+' → '+target.lang;
+    if(!matches.length) notes.push(side+' is missing. Add the '+target.lang+' tag to the '+page.lang+' head.');
+    else if(matches.length>1)notes.push(side+' appears more than once. Keep a single matching link.');
+    else if(matches[0]!==target.url)notes.push(side+' points elsewhere. Check the absolute URL and trailing slash.');
+  }
+  const result=rows.map(r=>'<link rel="alternate" hreflang="'+r.lang+'" href="'+r.url+'">').join('\n');
+  show(notes.length?'issue':'ok',notes.length?'Review the highlighted directions':'All four links match this pair',notes.concat('Expected tags on both pages. Preserve other translations.'),result);
+}
+demo();
+run();
+</script>
+</body>
+</html>

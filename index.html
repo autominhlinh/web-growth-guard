@@ -9,6 +9,7 @@
 <link rel="canonical" href="https://autominhlinh.github.io/web-growth-guard/">
 <title>Web Growth Guard · Catch SEO regressions before you merge</title>
 <style>
+header,nav{flex-wrap:wrap}
 *{box-sizing:border-box}
 :root{--ink:#102d48;--muted:#465e77;--blue:#2355ba;--bad:#a12a42;--good:#006551;--line:#c5d3e1}
 body{margin:0;color:var(--ink);background:#f2f6fa;font:17px/1.55 "Segoe UI",system-ui,sans-serif}
@@ -119,7 +120,7 @@ section .demo{padding:14px 22px;display:flex;align-items:center;gap:14px}
 <path d="m207 360 88-152q10-17 20 0l31 54-38 45-4-8-43 74Z" fill="#ecffff"/>
 <path d="m270 359 48 49 116-148" fill="none" stroke="#64f3cf" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
-Web Growth Guard</div><nav><a href="./check/">HTML checker</a><a href="./#guides">Guides</a><a href="https://github.com/autominhlinh/web-growth-guard">GitHub</a></nav></header>
+Web Growth Guard</div><nav><a href="./check/">HTML checker</a><a href="./pair/">Hreflang</a><a href="./campaign/">UTM builder</a><a href="./#guides">Guides</a><a href="https://github.com/autominhlinh/web-growth-guard">GitHub</a></nav></header>
 <main>
 <div class="lead">
 <h1>Catch SEO regressions before you merge.</h1>
@@ -150,9 +151,13 @@ Web Growth Guard</div><nav><a href="./check/">HTML checker</a><a href="./#guides
 </section>
 </main><div class="band"><div class="panel"><h2>From one edit to a release check</h2><div><p>The demo replays six fictional cases. For a site you maintain, compare an export with your approved baseline. Run the same checks on Linux, in a pull request or through a local MCP client.</p>
 <div class="choices"><a href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/agent-workflows.md">Run all six cases</a><a href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/manifest-and-ci.md">GitHub Actions</a><a href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/container.md">MCP container</a></div></div></div></div>
-<div class="panel" id="guides"><h2>What broke in the template?</h2><div class="guides"><div><a href="./hreflang/">Fix a missing hreflang return link</a><p>Your English page points to Vietnamese. The translated page no longer points back.</p></div><div><a href="./canonical/">Resolve conflicting canonical tags</a><p>A CMS plugin and a theme can each add a different preferred URL to the same page.</p></div><div><a href="./noindex/">Trace an unexpected noindex</a><p>A staging directive can follow a template into a production build. Check the intended audience first.</p></div></div></div>
+<div class="panel"><h2>Try a check in this tab</h2><div class="guides">
+<div><a href="./pair/">Check a translation pair</a><p>Compare the link tags in two HTML heads and see which direction is missing.</p></div>
+<div><a href="./campaign/">Build a UTM link</a><p>Preview a campaign URL and the matching arguments for your local MCP client.</p></div>
+<div><a href="./field-note/">Try a one-line regression</a><p>Find the change that an English-only review missed, then reproduce it in Linux.</p></div>
+</div></div><div class="panel" id="guides"><h2>What broke in the template?</h2><div class="guides"><div><a href="./hreflang/">Fix a missing hreflang return link</a><p>Your English page points to Vietnamese. The translated page no longer points back.</p></div><div><a href="./canonical/">Resolve conflicting canonical tags</a><p>A CMS plugin and a theme can each add a different preferred URL to the same page.</p></div><div><a href="./noindex/">Trace an unexpected noindex</a><p>A staging directive can follow a template into a production build. Check the intended audience first.</p></div></div></div>
 <div class="panel" style="border-top:1px solid var(--line)"><h2>Reviewing a multilingual release?</h2><p>See how the checks worked on a site we maintain, or look at a sample report before you ask for help.</p>
-<div class="choices"><a href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/multilingual-pilot.md">Read the internal pilot</a><a href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/template-review.md">Optional maintainer review</a><a lang="vi" href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/quickstart-vi.md">Hướng dẫn tiếng Việt</a></div></div>
+<div class="choices"><a href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/multilingual-pilot.md">Read the internal pilot</a><a href="./review/">Optional maintainer review</a><a lang="vi" href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/quickstart-vi.md">Hướng dẫn tiếng Việt</a></div></div>
 <noscript>Enable JavaScript to replay the fictional example.</noscript><footer><a href="https://glama.ai/mcp/servers/autominhlinh/web-growth-guard">Glama MCP listing</a><span>Offline checks for HTML snapshots · MIT license</span><a href="https://github.com/autominhlinh/web-growth-guard/issues/1">Share a test result</a></footer>
 <script>
 const cases = [

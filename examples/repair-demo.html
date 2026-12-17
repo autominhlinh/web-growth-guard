@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Explore how a template edit can break canonical tags, hreflang or indexing. Replay six offline Web Growth Guard checks for two language pages.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Web Growth Guard · SEO regression demo</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102d48;--muted:#465e77;--blue:#2355ba;--bad:#a12a42;--good:#006551;--line:#c5d3e1}
+body{margin:0;color:var(--ink);background:#f2f6fa;font:17px/1.55 "Segoe UI",system-ui,sans-serif}
+header,main,footer{width:min(1160px,92%);margin:auto}
+header,nav,footer,.result,.brand{display:flex;align-items:center;gap:24px}
+header,footer{justify-content:space-between;padding:24px 0;font-size:15px}
+header{border-bottom:1px solid var(--line)}
+.brand{font-size:20px;letter-spacing:-.6px;gap:10px;font-weight:750}
+a{color:var(--blue);text-underline-offset:4px;font-weight:600}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #1749af;outline-offset:4px}
+main{display:grid;grid-template-columns: .84fr 1.16fr;gap:6%;align-items:center;padding:clamp(36px,6vw,90px) 0}
+h1{font-size:clamp(48px,5.4vw,78px);letter-spacing:-.058em;line-height:1.02;margin:0 0 22px;max-width:11ch}
+p{margin:0 0 20px;color:var(--muted)}
+label{font-size:15px;font-weight:700;display:block;margin-bottom:7px}
+select,button{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;padding:12px 15px}
+select{color:var(--ink);background:white;border:1px solid #849bb3;width:100%}
+button{background:var(--blue);color:white;border:0}
+button:hover{background:#163f91}
+aside{margin-top:24px;font-size:15px;color:var(--muted)}
+section,.lead{min-width:0}
+section{border:1px solid #b1c5dc;border-radius:18px;background:white;box-shadow:0 16px 0 -8px #dce6f3;overflow:hidden}
+.diagram{display:flex;align-items:center;justify-content:center;background-color:#e7efff;background-image:radial-gradient(#b0c4ed 1px,transparent 1px);background-size:16px 16px;padding:32px 12px}
+.file{width:31%;background:white;border:1.5px solid var(--blue);border-radius:9px;overflow:hidden;box-shadow:4px 5px #c4d7f9}
+.file strong{display:block;border-bottom:1px solid #c8d7ef;padding:5px 10px;font:600 14px/1.6 Consolas,monospace}
+.file strong:before{content:"";display:inline-block;background:#88a8ed;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.file span{padding:12px;display:block;font-size:20px;font-weight:650;letter-spacing:-.03em}
+.file span:after{display:block;content:"";width:62%;height:5px;border-radius:3px;background:#cfddf9;margin:8px 0 6px;box-shadow:0 9px #e3eaf8}
+.vi{border-color:var(--state)}
+.vi strong:before{background:var(--state)}
+svg.paths{width:28%;color:var(--blue)}
+.lost #back{stroke-dasharray:6 7;stroke:var(--bad)}
+.lost #tip{visibility:hidden}
+section{--state:var(--bad)}
+section.clear{--state:var(--good)}
+.sample,.verdict{padding:20px 26px}
+.sample{background:#102d48;color:#e1ebff;font-size:14px}
+.sample small{display:block;color:#b5cee7;font-size:14px;margin-bottom:10px}
+code{font:inherit;font-family:Consolas,"Liberation Mono",monospace;overflow-wrap:anywhere}
+.sample code{white-space:pre-wrap;display:block;min-height:4.65em}
+.result{gap:12px;align-items:baseline;flex-wrap:wrap}
+h2{color:var(--state);font-size:26px;letter-spacing:-.04em;margin:0}
+#codes{font-size:14px;white-space:pre-line}
+.verdict p{margin:9px 0 18px;font-size:16px}
+footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
+@media(max-width:850px){
+header,main,footer{width:min(92%,620px)}
+main{grid-template-columns:1fr;gap:24px;padding:30px 0}
+header,footer,nav{gap:14px;flex-wrap:wrap;padding:16px 0}
+nav{padding:0}.brand{font-size:18px}
+h1{font-size:clamp(36px,7.5vw,48px);max-width:none;margin-bottom:12px}
+aside{margin-top:12px}
+.diagram{padding:20px 6px}.file{width:34%}.file span{font-size:16px;padding:9px}
+.file strong{font-size:12px;padding:4px 6px}
+.sample,.verdict{padding:16px}.sample code,#codes{font-size:13px}
+body{font-size:16px}select{padding:10px 6px}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true"><path fill="#2355ba" d="M16 0 31 6v11q0 11-15 19Q1 28 1 17V6Z"/><path fill="none" stroke="white" stroke-width="3" d="m6 14 5 9 5-12 5 12 5-9"/></svg>Web Growth Guard</div>
+<nav><a href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/agent-workflows.md">Setup guide</a><a href="https://github.com/autominhlinh/web-growth-guard">GitHub</a></nav>
+</header>
+<main>
+<div class="lead">
+<h1>Would you ship this edit?</h1>
+<p>An AI assistant edited a bilingual template. Both pages still look fine. Check what changed in the HTML before you merge.</p>
+<label for="scenario">Choose a template change</label>
+<select id="scenario">
+<option value="missing-return">Missing hreflang return link</option>
+<option value="duplicate">Duplicate canonical</option>
+<option value="conflict">Conflicting canonicals</option>
+<option value="noindex">Accidental noindex</option>
+<option value="clean">Original pages</option>
+<option value="repaired">Repaired pages</option>
+</select>
+<aside>Replay of six synthetic results from version 0.7.0.<br><a href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/agent-workflows.md#run-the-six-cases">Run the Python checks on Linux</a></aside>
+</div>
+<section aria-label="Release check">
+<div class="diagram" aria-hidden="true">
+<div class="file"><strong>/en/</strong><span>English</span></div>
+<svg class="paths" viewBox="0 0 150 70" fill="none" stroke="currentColor" stroke-width="3"><path d="M1 21h141m-10-9 10 9-10 9"/><path id="back" d="M149 49H8"/><path id="tip" d="m18 40-10 9 10 9"/></svg>
+<div class="file vi"><strong>/vi/</strong><span>Tiếng Việt</span></div>
+</div>
+<div class="sample"><small id="caption"></small><code id="html"></code></div>
+<div class="verdict">
+<div role="status" aria-live="polite" aria-atomic="true"><div class="result"><h2 id="decision"></h2><code id="codes"></code></div><p id="reason"></p></div>
+<button type="button" id="toggle">Apply the fix</button>
+</div>
+</section>
+</main>
+<noscript>Enable JavaScript to switch cases or use the Linux setup guide.</noscript>
+<footer><span>Offline checks for HTML snapshots · MIT license</span><a href="https://github.com/autominhlinh/web-growth-guard/issues/1">Share a test result</a></footer>
+<script>
+const cases = [
+  {
+    "case": "clean",
+    "decision": "CLEAR",
+    "codes": []
+  },
+  {
+    "case": "duplicate",
+    "decision": "BLOCK",
+    "codes": [
+      "CANONICAL_MISMATCH"
+    ]
+  },
+  {
+    "case": "conflict",
+    "decision": "BLOCK",
+    "codes": [
+      "CANONICAL_MISMATCH"
+    ]
+  },
+  {
+    "case": "missing-return",
+    "decision": "BLOCK",
+    "codes": [
+      "HREFLANG_EXPECTED_MISMATCH",
+      "HREFLANG_RECIPROCITY"
+    ]
+  },
+  {
+    "case": "noindex",
+    "decision": "BLOCK",
+    "codes": [
+      "NOINDEX"
+    ]
+  },
+  {
+    "case": "repaired",
+    "decision": "CLEAR",
+    "codes": []
+  }
+];
+const canonical = '<link rel="canonical" href="https://example.invalid/vi/">';
+const alternate = '<link rel="alternate" hreflang="en" href="https://example.invalid/en/">';
+const sample = {
+  clean: [canonical + '\n' + alternate, 'Both pages point to each other. Each canonical matches its own page.'],
+  duplicate: [canonical + '\n' + canonical, 'Two tags point to the same page. Keep one canonical in the template.'],
+  conflict: [canonical + '\n' + canonical.replace('/vi/', '/en/'), 'The two tags disagree. The reviewed policy expects /vi/ here. Remove the extra /en/ canonical.'],
+  'missing-return': ['− ' + alternate, 'English links to Vietnamese, but the return link is gone. Restore the English alternate on /vi/.'],
+  noindex: ['<meta name="robots" content="noindex">', 'The policy expects an indexable page. Remove the accidental robots directive.'],
+  repaired: ['<title>Example vi 2</title>\n' + canonical + '\n' + alternate, 'The updated title stays. Both pages now match the reviewed indexing and language rules.']
+};
+const get = id => document.getElementById(id);
+const menu = get('scenario');
+const panel = document.querySelector('section');
+let lastError = 'missing-return';
+function show() {
+  const key = menu.value;
+  const item = cases.find(row => row.case === key);
+  const clear = item.decision === 'CLEAR';
+  if (!clear) lastError = key;
+  panel.classList.toggle('clear', clear);
+  panel.classList.toggle('lost', key === 'missing-return');
+  get('caption').textContent = key === 'missing-return' ? 'vi.html · removed line' : 'vi.html · selected head tags';
+  get('html').textContent = sample[key][0];
+  get('decision').textContent = item.decision;
+  get('codes').textContent = item.codes.join('\n') || '2 pages verified';
+  get('reason').textContent = sample[key][1];
+  get('toggle').textContent = clear ? 'Replay the edit' : 'Apply the fix';
+}
+menu.addEventListener('change', show);
+get('toggle').addEventListener('click', () => {
+  menu.value = panel.classList.contains('clear') ? lastError : 'repaired';
+  show();
+});
+show();
+</script>
+</body>
+</html>

@@ -1,8 +1,16 @@
 # Web Growth Guard
 
-**Discover. Optimize. Verify.**
+Catch SEO regressions before merging a template change. Compare exported HTML with a reviewed baseline and see which page lost a canonical, a language link or permission to be indexed.
 
-An evidence-based SEO regression gate for developers, web maintainers and AI coding agents. Linux release [v0.7.0](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.7.0), built using Python's standard library. Static checks remain offline; the optional discovery command performs bounded public HTTPS GET requests against an operator-declared origin. No accounts, API keys, telemetry or runtime dependencies for the CLI and limited MCP server. No deployment, advertising API or website editing.
+**[Try the interactive demo](https://autominhlinh.github.io/web-growth-guard/)** · [Run six checks on Linux](docs/agent-workflows.md#run-the-six-cases) · [Codex and Claude Code](docs/agent-workflows.md#codex-and-claude-code) · [GitHub Actions](docs/agent-workflows.md#github-actions)
+
+| A template change | What the check reports |
+| --- | --- |
+| A second canonical points to another language | `BLOCK` · `CANONICAL_MISMATCH` |
+| One translation loses its return link | `BLOCK` · `HREFLANG_RECIPROCITY` |
+| The required tags are restored and the new title stays | `CLEAR` |
+
+The CLI runs on Linux with Python 3.11+ and the standard library. Snapshot checks work offline without keys or telemetry. Optional discovery makes bounded public HTTPS requests to an operator-declared origin. The local MCP adapter is a limited compatibility preview. No deployment or website editing.
 
 [MIT license](LICENSE) | [![Linux CI](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml/badge.svg)](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml)
 

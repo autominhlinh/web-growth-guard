@@ -5,11 +5,17 @@ on:
     paths:
       - '.github/workflows/gate-example.yml'
       - 'examples/verify_gate.py'
+      - 'examples/recheck.py'
+      - 'examples/verify_replay.py'
+      - 'examples/repair-demo.html'
   push:
     branches: [main]
     paths:
       - '.github/workflows/gate-example.yml'
       - 'examples/verify_gate.py'
+      - 'examples/recheck.py'
+      - 'examples/verify_replay.py'
+      - 'examples/repair-demo.html'
   workflow_dispatch:
 
 permissions:
@@ -32,3 +38,5 @@ jobs:
           python -m pip install --only-binary=:all: --no-deps --require-hashes -r "$RUNNER_TEMP/wgg-pinned.txt"
       - name: Verify CLEAR and an intentional noindex regression
         run: python -I examples/verify_gate.py
+      - name: Verify six cases against the interactive replay
+        run: python -I examples/verify_replay.py

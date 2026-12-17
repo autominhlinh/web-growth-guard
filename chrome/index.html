@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4ltgkXOPUx7EO9RV/W2qvWFDbXFRZexXq7TSdz7pSm8='; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Page Check for Chrome | Local SEO reports</title><meta name="description" content="Try a fictional agency report, watch a 25-second walkthrough and see ten on-page checks in a local PDF."><link rel="canonical" href="https://autominhlinh.github.io/web-growth-guard/chrome/">
+<link rel="alternate" hreflang="en" href="https://autominhlinh.github.io/web-growth-guard/chrome/"><link rel="alternate" hreflang="vi" href="https://autominhlinh.github.io/web-growth-guard/vi/chrome/">
+<meta property="og:title" content="Page Check for Chrome | Local SEO reports"><meta property="og:type" content="website"><meta property="og:description" content="Try a fictional agency report, watch a 25-second walkthrough and see ten on-page checks in a local PDF."><meta property="og:url" content="https://autominhlinh.github.io/web-growth-guard/chrome/"><meta property="og:image" content="https://autominhlinh.github.io/web-growth-guard/chrome/share.png">
+<link rel="stylesheet" href="/web-growth-guard/chrome/ui.css"><link rel="icon" href="/web-growth-guard/chrome/mark.png"></head>
+<body><header><a class="identity" href="/web-growth-guard/"><img src="/web-growth-guard/chrome/mark.png" alt="" width="38" height="38">Web Growth Guard</a>
+<nav><a href="/web-growth-guard/report/#samples">Sample reports</a><a href="/web-growth-guard/vi/chrome/" lang="vi">Tiếng Việt</a></nav></header><main><div class="hero"><div><h1>Turn a page check into a client PDF.</h1>
+<p>Page Check for Chrome checks ten signals on the open page. Review the flags, add your notes and save a branded PDF on your computer.</p>
+<div class="buttons"><a class="button" href="agency-en.pdf">View sample PDF</a><a href="#demo">Watch 25-second demo</a></div>
+<small>Local preview 0.2.0. Not listed on the Chrome Web Store. The sample PDF is fixed. The preview uses fictional data.</small></div>
+<div class="desk"><div class="paper" id="card"><div class="bar"><b id="brand">Fern &amp; Fold</b><span>Sample</span></div>
+<div class="tag"><strong>French storefront</strong><b>2 / 10</b></div>
+<div class="item"><strong>Indexing</strong><span>noindex</span><b>Review</b></div>
+<div class="item"><strong>Hreflang</strong><span>Relative URL</span><b>Review</b></div>
+<div class="item good"><strong>Canonical</strong><span>Absolute URL</span><b>Clear</b></div>
+<p>Keep noindex if this translation is a draft. Confirm the release date before changing it.</p></div>
+<div class="fields"><label>Try a fictional name<input id="name" placeholder="Fern &amp; Fold" maxlength="32" autocomplete="off" spellcheck="false"></label><label>Report color<select id="color"><option value="#0c5145">Forest</option><option value="#103452">Navy</option><option value="#5a294b">Plum</option></select></label></div></div></div>
+<div class="learn" id="demo"><video controls playsinline preload="none" width="1280" height="720" poster="preview.webp" aria-label="Silent Page Check tutorial" src="page-check-en.mp4"></video>
+<div><h2>From the open tab to a report</h2><ol>
+<li>With the extension installed, open an approved HTTPS page and click the shield.</li>
+<li>Check whether the flags are intentional. Choose Personalize to add your name, color and next step.</li>
+<li>Print to PDF with headers and footers off. Review the file before sharing.</li></ol>
+<details><summary>What does it check?</summary><p>Robots meta, title, description, canonical, main heading, image alt, Open Graph, JSON-LD syntax, language and hreflang. The extension checks the rendered HTML of one page. Verify HTTP headers, return links and actual indexing separately.</p></details></div></div>
+<section id="agency"><div><h2>Changed a shared template?</h2><p>A manual review can compare up to ten pages in two languages. Ask about availability before sharing any material.</p><a href="../review/">See the review scope</a></div>
+<div><p>GitHub issues and usernames are public. Give only page counts, languages, the type of change and timing. Omit names, URLs, screenshots, files and customer data.</p><a class="button" href="https://github.com/autominhlinh/web-growth-guard/issues/new?title=%5BReview+inquiry%5D+Page+Check+%C2%B7+EN&amp;body=Public+inquiry.+No+URLs%2C+names%2C+files%2C+credentials%2C+personal+details+or+customer+data.%0A%0APage+count+%28up+to+10%29%0ALanguages+%28up+to+2%29%0AType+of+template+change%0AApproximate+timing">Draft a public inquiry</a><small>You decide whether to post. No purchase or payment.</small></div></section>
+</main><script>const q=id=>document.getElementById(id);
+function preview(){
+ q('brand').textContent=q('name').value.trim() || 'Fern & Fold';
+ q('card').style.setProperty('--tone',q('color').value);
+}
+q('name').addEventListener('input',preview);
+q('color').addEventListener('change',preview);
+window.addEventListener('pageshow',()=>{q('name').value='';q('color').selectedIndex=0;preview()});</script><footer><a href="/web-growth-guard/chrome/">Page Check</a><a href="/web-growth-guard/chrome/privacy/">Privacy</a><a href="https://github.com/autominhlinh/web-growth-guard/issues/1">Public feedback with fictional examples</a></footer></body></html>

@@ -2,6 +2,10 @@
 
 Read-only SEO and landing-page regression checks for web developers and MCP agents. MIT. Linux with Python 3.11+ and no third-party runtime dependencies.
 
+## Candidate 0.7.1rc1
+
+This preview clarifies campaign arguments and snapshot coverage in the MCP catalog. Test the candidate wheel in a separate Linux environment. The installation and registry links below refer to the existing stable release.
+
 ## New in 0.7.0
 
 Use `web-growth-guard init-manifest` to draft a static manifest from local HTML.
@@ -9,7 +13,7 @@ Review the suggested routes and metadata before creating a baseline.
 Add `--format markdown` to `gate`, `growth-gate` or `live-gate` for a CI summary.
 JSON remains the default. See [examples and limits](https://github.com/autominhlinh/web-growth-guard/blob/v0.7.0/docs/manifest-and-ci.md).
 
-## Install an exact version
+## Install the stable 0.7.0 release
 
 Use a clean Linux virtual environment.
 

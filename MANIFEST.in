@@ -1,4 +1,4 @@
-include LICENSE README.md SECURITY.md CHANGELOG.md CONTRIBUTING.md release-files.txt
+include LICENSE README.md SECURITY.md CHANGELOG.md CONTRIBUTING.md release-files.txt glama.json
 recursive-include examples *.py *.json *.html *.xml *.csv
 recursive-include tests *.py
 recursive-include tools *.py

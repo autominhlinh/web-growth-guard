@@ -6,7 +6,7 @@ A product title changes in English. The Vietnamese page still renders, but a sha
 
 1. Open the [browser checker](https://autominhlinh.github.io/web-growth-guard/check/). Try the example first. The comparison shows each changed value alongside the original.
 2. Paste two sanitized HTML heads from the same page. Use absolute URLs. For a single export choose Canonical, Hreflang or Noindex. AI edit review uses the same local comparison and asks you to reconcile changes with your instructions. It never calls a model.
-3. If a translation lost an alternate, check the other page too. For the complete language map use the [CLI with a trusted baseline](manifest-and-ci.md). The browser checks a single page at a time. It cannot verify return links, HTTP headers, live rendering or indexing.
+3. If a translation lost an alternate, check the other page too. For the complete language map use the [CLI with a trusted baseline](manifest-and-ci.md). The original HTML checker reviews one page at a time. The [pair checker](https://autominhlinh.github.io/web-growth-guard/pair/) checks reciprocal link tags for two declared translations. Neither checks HTTP headers, live rendering or indexing.
 
 The browser tool processes inputs locally. Remove secrets first. Use Clear when finished. The [source is on the Pages branch](https://github.com/autominhlinh/web-growth-guard/blob/gh-pages/check/index.html).
 

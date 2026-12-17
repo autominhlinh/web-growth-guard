@@ -56,6 +56,7 @@ examples/repair-demo.html
 examples/sdk_smoke.py
 examples/verify_gate.py
 examples/verify_replay.py
+glama.json
 pyproject.toml
 release-files.txt
 src/web_growth_guard/__init__.py

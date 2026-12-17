@@ -12,6 +12,7 @@ LICENSE
 MANIFEST.in
 README.md
 SECURITY.md
+docs/agent-workflows.md
 docs/analytics.md
 docs/community.md
 docs/manifest-and-ci.md
@@ -43,8 +44,11 @@ examples/growth/pages/vi.html
 examples/growth/sitemap.xml
 examples/live-policy.json
 examples/public_https_smoke.py
+examples/recheck.py
+examples/repair-demo.html
 examples/sdk_smoke.py
 examples/verify_gate.py
+examples/verify_replay.py
 pyproject.toml
 release-files.txt
 src/web_growth_guard/__init__.py

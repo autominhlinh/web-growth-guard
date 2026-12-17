@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A CMS plugin and a theme can each add a different preferred URL to the same page.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<link rel="canonical" href="https://autominhlinh.github.io/web-growth-guard/canonical/">
+<title>Resolve conflicting canonical tags · Web Growth Guard</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102d48;--muted:#465e77;--blue:#2355ba;--bad:#a12a42;--good:#006551;--line:#c5d3e1}
+body{margin:0;color:var(--ink);background:#f2f6fa;font:17px/1.55 "Segoe UI",system-ui,sans-serif}
+header,main,footer{width:min(1160px,92%);margin:auto}
+header,nav,footer,.result,.brand{display:flex;align-items:center;gap:24px}
+footer{flex-wrap:wrap}
+header,footer{justify-content:space-between;padding:24px 0;font-size:15px}
+header{border-bottom:1px solid var(--line)}
+.brand{font-size:20px;letter-spacing:-.6px;gap:10px;font-weight:750}
+a{color:var(--blue);text-underline-offset:4px;font-weight:600}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #1749af;outline-offset:4px}
+main{display:grid;grid-template-columns: .84fr 1.16fr;gap:6%;align-items:center;padding:clamp(36px,6vw,90px) 0}
+h1{font-size:clamp(48px,5.4vw,78px);letter-spacing:-.058em;line-height:1.02;margin:0 0 22px;max-width:11ch}
+p{margin:0 0 20px;color:var(--muted)}
+label{font-size:15px;font-weight:700;display:block;margin-bottom:7px}
+select,button{font:inherit;font-weight:600;cursor:pointer;border-radius:8px;padding:12px 15px}
+select{color:var(--ink);background:white;border:1px solid #849bb3;width:100%}
+button{background:var(--blue);color:white;border:0}
+button:hover{background:#163f91}
+aside{margin-top:24px;font-size:15px;color:var(--muted)}
+section,.lead{min-width:0}
+section{border:1px solid #b1c5dc;border-radius:18px;background:white;box-shadow:0 16px 0 -8px #dce6f3;overflow:hidden}
+.diagram{display:flex;align-items:center;justify-content:center;background-color:#e7efff;background-image:radial-gradient(#b0c4ed 1px,transparent 1px);background-size:16px 16px;padding:32px 12px}
+.file{width:31%;background:white;border:1.5px solid var(--blue);border-radius:9px;overflow:hidden;box-shadow:4px 5px #c4d7f9}
+.file strong{display:block;border-bottom:1px solid #c8d7ef;padding:5px 10px;font:600 14px/1.6 Consolas,monospace}
+.file strong:before{content:"";display:inline-block;background:#88a8ed;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.file span{padding:12px;display:block;font-size:20px;font-weight:650;letter-spacing:-.03em}
+.file span:after{display:block;content:"";width:62%;height:5px;border-radius:3px;background:#cfddf9;margin:8px 0 6px;box-shadow:0 9px #e3eaf8}
+.vi{border-color:var(--state)}
+.vi strong:before{background:var(--state)}
+svg.paths{width:28%;color:var(--blue)}
+.lost #back{stroke-dasharray:6 7;stroke:var(--bad)}
+.lost #tip{visibility:hidden}
+section{--state:var(--bad)}
+section.clear{--state:var(--good)}
+.sample,.verdict{padding:20px 26px}
+.sample{background:#102d48;color:#e1ebff;font-size:14px}
+.sample small{display:block;color:#b5cee7;font-size:14px;margin-bottom:10px}
+code{font:inherit;font-family:Consolas,"Liberation Mono",monospace;overflow-wrap:anywhere}
+.sample code{white-space:pre-wrap;display:block;min-height:4.65em}
+.result{gap:12px;align-items:baseline;flex-wrap:wrap}
+h2{color:var(--state);font-size:26px;letter-spacing:-.04em;margin:0}
+#codes{font-size:14px;white-space:pre-line}
+.verdict p{margin:9px 0 18px;font-size:16px}
+footer{border-top:1px solid var(--line);color:var(--muted);flex-wrap:wrap}
+@media(max-width:850px){
+header,main,footer{width:min(92%,620px)}
+main{grid-template-columns:1fr;gap:24px;padding:30px 0}
+header,footer,nav{gap:14px;flex-wrap:wrap;padding:16px 0}
+nav{padding:0}.brand{font-size:18px}
+h1{font-size:clamp(36px,7.5vw,48px);max-width:none;margin-bottom:12px}
+aside{margin-top:12px}
+.diagram{padding:20px 6px}.file{width:34%}.file span{font-size:16px;padding:9px}
+.file strong{font-size:12px;padding:4px 6px}
+.sample,.verdict{padding:16px}.sample code,#codes{font-size:13px}
+body{font-size:16px}select{padding:10px 6px}
+}
+body{background:#f8fbfd}
+header{padding:19px 0}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{text-decoration:underline}
+.brand svg{border-radius:50%;width:39px;height:39px}
+.lead h1{font-size:clamp(45px,5vw,72px);max-width:12ch;line-height:1.01}
+.lead p{font-size:19px;max-width:39ch}
+.primary{background:#0c4563;border-radius:9px;color:white;text-decoration:none;padding:14px 22px;display:inline-block}
+.primary:hover{background:#092a45}
+.choices{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.lead aside{margin-top:14px}
+main{grid-template-columns: .92fr 1.08fr;gap:5%;padding:56px 0}
+section{box-shadow:0 18px 36px -22px #20476855;border-color:#b7c8d8}
+section .demo{padding:14px 22px;display:flex;align-items:center;gap:14px}
+.demo label{margin:0;white-space:nowrap}
+.demo select{font-size:15px;padding:8px 10px;min-width:0}
+.diagram{background-color:#dff6f1;background-image:radial-gradient(#9ccfc7 1px,transparent 1px);padding:22px 8px}
+.file{box-shadow:4px 5px #b6ded7}
+.file span{font-size:17px;padding:9px}
+.verdict{padding:18px 22px}
+.verdict button{background:#116455;padding:10px 18px}
+.verdict button:hover{background:#0c473d}
+.sample{padding:14px 22px}
+.sample code{min-height:3.3em}
+.panel{width:min(1160px,92%);margin:auto;padding:44px 0}
+.panel h2{color:var(--ink);font-size:clamp(30px,3vw,44px);line-height:1.15;margin-bottom:20px}
+.band{background:#10324e;color:#f7fcff}
+.band a{color:#7ef3d9}
+.band .panel{display:grid;grid-template-columns:auto 1fr;gap:8%;align-items:center}
+.band h2{color:inherit;max-width:14ch;margin:0}
+.band p{color:#d4e4ef;max-width:55ch;margin:0 0 12px}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.guides a{font-size:21px;line-height:1.25;color:#135679}
+.guides p{margin:10px 0 0}
+.doc{max-width:780px;display:block}
+.doc h1{max-width:none;font-size:clamp(38px,5vw,58px)}
+.doc h2{margin:32px 0 9px;color:var(--ink)}
+.doc pre{background:#102d48;color:#dcf9ff;padding:22px;border-radius:12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.doc li{margin:8px 0}
+.doc .choices{margin-top:36px}
+@media(max-width:900px){main,.band .panel,.guides{grid-template-columns:1fr;gap:26px}header,nav{flex-wrap:wrap;gap:16px}main,.panel{padding:32px 0;width:min(620px,92%)}.lead h1{max-width:15ch}.band h2{max-width:23ch}.panel{width:min(620px,92%)}}
+@media(max-width:520px){.demo label{white-space:normal}section .demo{display:block;padding:14px}.demo select{margin-top:7px}.lead h1{font-size:40px}.lead p{font-size:17px}.choices{gap:14px}.sample,.verdict{padding:15px}.file span{font-size:15px}.demo select{font-size:14px}nav{font-size:14px}header,main,footer{width:92%}}
+</style>
+</head>
+<body><header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="39" height="39" role="img" aria-hidden="true">
+<defs><linearGradient id="o" x2=".75" y2="1"><stop stop-color="#174868"/><stop offset="1" stop-color="#071e36"/></linearGradient><linearGradient id="t" x2="0" y2="1"><stop stop-color="#90ffe4"/><stop offset="1" stop-color="#2ec9ab"/></linearGradient></defs>
+<path fill="url(#o)" d="M0 0H640V640H0Z"/>
+<path d="M320 88 520 161V289C520 402 452 489 320 554 188 489 120 402 120 289V161Z" fill="url(#t)"/>
+<path d="M320 143 469 197V287C469 376 417 445 320 496 223 445 171 376 171 287V197Z" fill="#10324e"/>
+<path d="m207 360 88-152q10-17 20 0l31 54-38 45-4-8-43 74Z" fill="#ecffff"/>
+<path d="m270 359 48 49 116-148" fill="none" stroke="#64f3cf" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+Web Growth Guard</div><nav><a href="../check/">HTML checker</a><a href="../#guides">Guides</a><a href="https://github.com/autominhlinh/web-growth-guard">GitHub</a></nav></header>
+<main class="doc"><p><a href="../#guides">All guides</a></p><h1>Resolve conflicting canonical tags</h1><p>A CMS plugin and a theme can each add a different preferred URL to the same page.</p>
+<h2>Read the source</h2><p>Suppose a translated product should stay at its Vietnamese URL. One template emits the correct tag. Another adds an English URL. The order of the two tags cannot establish what the editor intended.</p><pre><code>&lt;link rel=&quot;canonical&quot; href=&quot;https://example.org/vi/item/&quot;&gt;
+&lt;link rel=&quot;canonical&quot; href=&quot;https://example.org/en/item/&quot;&gt;</code></pre>
+<h2>Check the repair</h2><ol><li>Compare the two URLs character by character. If they match, remove the redundant declaration at its source. If they differ, check which URL the content owner intends to keep.</li><li>Check whether the theme, plugin or HTTP Link header supplies a second declaration. Keep a single consistent signal. Use an absolute URL.</li><li>Rebuild the affected page. Confirm the head has the intended URL and that the alternate links still refer to the right translations.</li></ol>
+<p>See Google Search Central on <a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls">canonical URLs</a>.</p>
+<div class="choices"><a class="primary" href="../check/">Check your HTML</a><a href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/manifest-and-ci.md">Add a CI check</a></div></main><footer><a href="https://glama.ai/mcp/servers/autominhlinh/web-growth-guard">Glama MCP listing</a><span>Offline checks for HTML snapshots · MIT license</span><a href="https://github.com/autominhlinh/web-growth-guard/issues/1">Share a test result</a></footer></body></html>

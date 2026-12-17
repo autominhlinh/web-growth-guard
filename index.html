@@ -7,7 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://autominhlinh.github.io/web-growth-guard/">
-<title>Web Growth Guard · SEO regression demo</title>
+<title>Web Growth Guard · Catch SEO regressions before you merge</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#102d48;--muted:#465e77;--blue:#2355ba;--bad:#a12a42;--good:#006551;--line:#c5d3e1}
@@ -67,18 +67,68 @@ aside{margin-top:12px}
 .sample,.verdict{padding:16px}.sample code,#codes{font-size:13px}
 body{font-size:16px}select{padding:10px 6px}
 }
+body{background:#f8fbfd}
+header{padding:19px 0}
+nav a{text-decoration:none;color:var(--ink)}
+nav a:hover{text-decoration:underline}
+.brand svg{border-radius:50%;width:39px;height:39px}
+.lead h1{font-size:clamp(45px,5vw,72px);max-width:12ch;line-height:1.01}
+.lead p{font-size:19px;max-width:39ch}
+.primary{background:#0c4563;border-radius:9px;color:white;text-decoration:none;padding:14px 22px;display:inline-block}
+.primary:hover{background:#092a45}
+.choices{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.lead aside{margin-top:14px}
+main{grid-template-columns: .92fr 1.08fr;gap:5%;padding:56px 0}
+section{box-shadow:0 18px 36px -22px #20476855;border-color:#b7c8d8}
+section .demo{padding:14px 22px;display:flex;align-items:center;gap:14px}
+.demo label{margin:0;white-space:nowrap}
+.demo select{font-size:15px;padding:8px 10px;min-width:0}
+.diagram{background-color:#dff6f1;background-image:radial-gradient(#9ccfc7 1px,transparent 1px);padding:22px 8px}
+.file{box-shadow:4px 5px #b6ded7}
+.file span{font-size:17px;padding:9px}
+.verdict{padding:18px 22px}
+.verdict button{background:#116455;padding:10px 18px}
+.verdict button:hover{background:#0c473d}
+.sample{padding:14px 22px}
+.sample code{min-height:3.3em}
+.panel{width:min(1160px,92%);margin:auto;padding:44px 0}
+.panel h2{color:var(--ink);font-size:clamp(30px,3vw,44px);line-height:1.15;margin-bottom:20px}
+.band{background:#10324e;color:#f7fcff}
+.band a{color:#7ef3d9}
+.band .panel{display:grid;grid-template-columns:auto 1fr;gap:8%;align-items:center}
+.band h2{color:inherit;max-width:14ch;margin:0}
+.band p{color:#d4e4ef;max-width:55ch;margin:0 0 12px}
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
+.guides a{font-size:21px;line-height:1.25;color:#135679}
+.guides p{margin:10px 0 0}
+.doc{max-width:780px;display:block}
+.doc h1{max-width:none;font-size:clamp(38px,5vw,58px)}
+.doc h2{margin:32px 0 9px;color:var(--ink)}
+.doc pre{background:#102d48;color:#dcf9ff;padding:22px;border-radius:12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.doc li{margin:8px 0}
+.doc .choices{margin-top:36px}
+@media(max-width:900px){main,.band .panel,.guides{grid-template-columns:1fr;gap:26px}header,nav{flex-wrap:wrap;gap:16px}main,.panel{padding:32px 0;width:min(620px,92%)}.lead h1{max-width:15ch}.band h2{max-width:23ch}.panel{width:min(620px,92%)}}
+@media(max-width:520px){.demo label{white-space:normal}section .demo{display:block;padding:14px}.demo select{margin-top:7px}.lead h1{font-size:40px}.lead p{font-size:17px}.choices{gap:14px}.sample,.verdict{padding:15px}.file span{font-size:15px}.demo select{font-size:14px}nav{font-size:14px}header,main,footer{width:92%}}
 </style>
 </head>
-<body>
-<header>
-<div class="brand"><svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true"><path fill="#2355ba" d="M16 0 31 6v11q0 11-15 19Q1 28 1 17V6Z"/><path fill="none" stroke="white" stroke-width="3" d="m6 14 5 9 5-12 5 12 5-9"/></svg>Web Growth Guard</div>
-<nav><a href="./check/">HTML checker</a><a href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/agent-workflows.md">Setup guide</a><a href="https://github.com/autominhlinh/web-growth-guard">GitHub</a></nav>
-</header>
+<body><header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="39" height="39" role="img" aria-hidden="true">
+<defs><linearGradient id="o" x2=".75" y2="1"><stop stop-color="#174868"/><stop offset="1" stop-color="#071e36"/></linearGradient><linearGradient id="t" x2="0" y2="1"><stop stop-color="#90ffe4"/><stop offset="1" stop-color="#2ec9ab"/></linearGradient></defs>
+<path fill="url(#o)" d="M0 0H640V640H0Z"/>
+<path d="M320 88 520 161V289C520 402 452 489 320 554 188 489 120 402 120 289V161Z" fill="url(#t)"/>
+<path d="M320 143 469 197V287C469 376 417 445 320 496 223 445 171 376 171 287V197Z" fill="#10324e"/>
+<path d="m207 360 88-152q10-17 20 0l31 54-38 45-4-8-43 74Z" fill="#ecffff"/>
+<path d="m270 359 48 49 116-148" fill="none" stroke="#64f3cf" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+Web Growth Guard</div><nav><a href="./check/">HTML checker</a><a href="./#guides">Guides</a><a href="https://github.com/autominhlinh/web-growth-guard">GitHub</a></nav></header>
 <main>
 <div class="lead">
-<h1>Would you ship this edit?</h1>
-<p>An AI assistant edited a bilingual template. Both pages still look fine. Check what changed in the HTML before you merge.</p>
-<label for="scenario">Choose a template change</label>
+<h1>Catch SEO regressions before you merge.</h1>
+<p>A template edit can break a language link without changing a single pixel. Compare the HTML and see exactly what needs fixing.</p>
+<div class="choices"><a class="primary" href="./check/">Compare your HTML</a><a href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/quickstart.md">Linux quickstart</a></div>
+<aside>Free and open source. Your pasted HTML stays in your browser.</aside>
+</div>
+<section aria-label="Interactive replay with fictional pages">
+<div class="demo"><label for="scenario">Try an edit</label>
 <select id="scenario">
 <option value="missing-return">Missing hreflang return link</option>
 <option value="duplicate">Duplicate canonical</option>
@@ -86,10 +136,7 @@ body{font-size:16px}select{padding:10px 6px}
 <option value="noindex">Accidental noindex</option>
 <option value="clean">Original pages</option>
 <option value="repaired">Repaired pages</option>
-</select>
-<aside>Replay of six synthetic results from version 0.7.0.<br><a href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/agent-workflows.md#run-the-six-cases">Run the Python checks on Linux</a></aside>
-</div>
-<section aria-label="Release check">
+</select></div>
 <div class="diagram" aria-hidden="true">
 <div class="file"><strong>/en/</strong><span>English</span></div>
 <svg class="paths" viewBox="0 0 150 70" fill="none" stroke="currentColor" stroke-width="3"><path d="M1 21h141m-10-9 10 9-10 9"/><path id="back" d="M149 49H8"/><path id="tip" d="m18 40-10 9 10 9"/></svg>
@@ -101,9 +148,12 @@ body{font-size:16px}select{padding:10px 6px}
 <button type="button" id="toggle">Apply the fix</button>
 </div>
 </section>
-</main>
-<noscript>Enable JavaScript to switch cases or use the Linux setup guide.</noscript>
-<footer><a href="https://glama.ai/mcp/servers/autominhlinh/web-growth-guard">Glama MCP listing</a><span>Offline checks for HTML snapshots · MIT license</span><a href="https://github.com/autominhlinh/web-growth-guard/issues/1">Share a test result</a></footer>
+</main><div class="band"><div class="panel"><h2>From one edit to a release check</h2><div><p>The demo replays six fictional cases. For a site you maintain, compare an export with your approved baseline. Run the same checks on Linux, in a pull request or through a local MCP client.</p>
+<div class="choices"><a href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/agent-workflows.md">Run all six cases</a><a href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/manifest-and-ci.md">GitHub Actions</a><a href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/container.md">MCP container</a></div></div></div></div>
+<div class="panel" id="guides"><h2>What broke in the template?</h2><div class="guides"><div><a href="./hreflang/">Fix a missing hreflang return link</a><p>Your English page points to Vietnamese. The translated page no longer points back.</p></div><div><a href="./canonical/">Resolve conflicting canonical tags</a><p>A CMS plugin and a theme can each add a different preferred URL to the same page.</p></div><div><a href="./noindex/">Trace an unexpected noindex</a><p>A staging directive can follow a template into a production build. Check the intended audience first.</p></div></div></div>
+<div class="panel" style="border-top:1px solid var(--line)"><h2>Reviewing a multilingual release?</h2><p>See how the checks worked on a site we maintain, or look at a sample report before you ask for help.</p>
+<div class="choices"><a href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/multilingual-pilot.md">Read the internal pilot</a><a href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/template-review.md">Optional maintainer review</a><a lang="vi" href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/quickstart-vi.md">Hướng dẫn tiếng Việt</a></div></div>
+<noscript>Enable JavaScript to replay the fictional example.</noscript><footer><a href="https://glama.ai/mcp/servers/autominhlinh/web-growth-guard">Glama MCP listing</a><span>Offline checks for HTML snapshots · MIT license</span><a href="https://github.com/autominhlinh/web-growth-guard/issues/1">Share a test result</a></footer>
 <script>
 const cases = [
   {

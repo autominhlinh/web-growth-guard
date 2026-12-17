@@ -70,6 +70,32 @@ class WireTests(unittest.TestCase):
         self.assertEqual(out[5]['result']['structuredContent']['text_trust'], 'untrusted')
         self.assertTrue(out[6]['result']['structuredContent']['url'].startswith(VI+'?utm_source='))
 
+    def test_campaign_contract_and_all_or_nothing_errors(self):
+        first = {'destination': VI, 'tags': TAGS}
+        second = {'destination': VI, 'tags': dict(TAGS, content='footer')}
+        out = self.run_wire(self.start() + [
+            self.req(2, 'tools/list'),
+            self.call(3, 'campaign_batch', rows=[second, first]),
+            self.call(4, 'campaign_batch', rows=[first, first]),
+            self.call(5, 'campaign_batch', rows=[first, dict(second, tags={})]),
+            self.call(6, 'campaign_batch', rows=[first, dict(second, destination=ORIGIN + '/other/')]),
+            self.call(7, 'campaign_url', **second)])
+        catalog = {t['name']: t for t in out[1]['result']['tools']}
+        rows = catalog['campaign_batch']['inputSchema']['properties']['rows']
+        self.assertEqual(rows['items']['properties'], catalog['campaign_url']['inputSchema']['properties'])
+        for field in (rows, rows['items'], *rows['items']['properties'].values(),
+                      *rows['items']['properties']['tags']['properties'].values()):
+            self.assertTrue(field['description'].strip())
+        links = out[2]['result']['structuredContent']['campaigns']
+        self.assertEqual(len(links), 2)
+        self.assertEqual(links[0], out[6]['result']['structuredContent'])
+        self.assertEqual(links[0]['tags']['utm_content'], 'footer')
+        self.assertNotIn('utm_content', links[1]['tags'])
+        for row in out[3:6]:
+            self.assertTrue(row['result']['isError'])
+            self.assertNotIn('structuredContent', row['result'])
+            self.assertNotIn(VI, json.dumps(row['result']))
+
     def test_restart_fresh_audit_detects_cta_regression(self):
         start = self.start() + [self.call(2, 'growth_gate')]
         self.assertEqual(self.run_wire(start)[1]['result']['structuredContent']['decision'], 'CLEAR')

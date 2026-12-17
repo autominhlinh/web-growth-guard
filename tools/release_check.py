@@ -19,7 +19,7 @@ from pathlib import Path, PurePosixPath
 MAX_FILE = 1024 * 1024
 MAX_TOTAL = 16 * 1024 * 1024
 TOP = {'README.md', 'LICENSE', 'SECURITY.md', 'CHANGELOG.md', 'CONTRIBUTING.md',
-       'MANIFEST.in', 'pyproject.toml', 'release-files.txt', '.gitignore'}
+       'glama.json', 'MANIFEST.in', 'pyproject.toml', 'release-files.txt', '.gitignore'}
 RULES = [
     re.compile(r'-----BEGIN (?:[A-Z ]+ )?PRIVATE KEY-----'),
     re.compile(r'(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}|sk-(?:proj-)?[A-Za-z0-9_-]{24,}|AKIA[A-Z0-9]{16})'),

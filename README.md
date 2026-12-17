@@ -4,6 +4,8 @@ Catch SEO regressions before merging a template change. Compare exported HTML wi
 
 **[Compare HTML in your browser](https://autominhlinh.github.io/web-growth-guard/check/)** · **[Try the interactive demo](https://autominhlinh.github.io/web-growth-guard/)** · [Run six checks on Linux](docs/agent-workflows.md#run-the-six-cases) · [Codex and Claude Code](docs/agent-workflows.md#codex-and-claude-code) · [GitHub Actions](docs/agent-workflows.md#github-actions)
 
+[Check two language pages](https://autominhlinh.github.io/web-growth-guard/pair/) · [Build a campaign URL](https://autominhlinh.github.io/web-growth-guard/campaign/) · [Reproduce a missing return link](https://autominhlinh.github.io/web-growth-guard/field-note/)
+
 | A template change | What the check reports |
 | --- | --- |
 | A second canonical points to another language | `BLOCK` · `CANONICAL_MISMATCH` |
@@ -195,7 +197,7 @@ Read SECURITY.md for limits. The suite includes real JSON-RPC stdio subprocess t
 
 You can run every check yourself under the [MIT license](LICENSE). For teams changing a multilingual template, the maintainer is also accepting inquiries about a **paid pre-release review** using Web Growth Guard.
 
-[See a sample report, scope and indicative pricing](docs/template-review.md#optional-maintainer-services).
+[See a sample report, scope and indicative pricing](https://autominhlinh.github.io/web-growth-guard/review/).
 
 The multilingual pilot covers one template change, up to ten exported pages across two languages and one recheck. You get a page-by-page list of findings, suggested fixes and a comparison after your team applies the changes. You can run the checks locally. No production access, deployment or ranking guarantee is included.
 

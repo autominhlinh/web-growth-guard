@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-kB7UJL4I6U/DG/q2tWT0jIIGAbIW6AISaj5BzprqPQM='; base-uri 'none'; form-action 'none'">
+<title>Compare HTML for SEO changes · Free canonical, hreflang and noindex checker</title>
+<meta name="description" content="Compare two HTML heads before merging a template or AI edit. Check canonical tags, hreflang links and robots directives locally in your browser.">
+<link rel="canonical" href="https://autominhlinh.github.io/web-growth-guard/check/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f9fb;color:#112f49;font:16px/1.55 'Segoe UI',system-ui,sans-serif}
+header,main,footer{width:min(1120px,92%);margin:auto}
+header,nav,.actions,.bar,.pair,footer{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header,footer,.bar{justify-content:space-between}
+header,footer{padding:20px 0;font-size:15px}
+header{border-bottom:1px solid #c8d6df}
+a{color:#174da4;text-underline-offset:4px;font-weight:600}
+.brand{display:flex;align-items:center;gap:9px;font-size:19px;color:#112f49;text-decoration:none}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,4.2vw,60px);letter-spacing:-.052em;line-height:1.06}
+.intro{margin:35px 0 24px}
+p,small{color:#455e73}
+.intro p{margin-top:12px;font-size:18px}
+.bar{gap:10px;margin-bottom:12px}
+select,button{font:inherit;font-weight:600;padding:10px 15px;border-radius:7px;background:white;border:1px solid #9ab3c5;color:inherit;cursor:pointer;max-width:100%}
+button:hover,select:hover{background:#e4f2ff}
+:focus-visible{outline:3px solid #008d86;outline-offset:3px}
+.primary{background:#174da4;border-color:#174da4;color:white;padding:11px 26px}
+.primary:hover{background:#123779}
+.pair{align-items:stretch;gap:2px;background:#40607a;border-radius:12px;overflow:hidden}
+.pair label{background:#102c45;color:white;flex:1;min-width:0;padding:15px 20px 8px;font-weight:600}
+.pair span:before{content:'';display:inline-block;background:#67dcc2;width:10px;height:10px;border-radius:50%;margin-right:9px}
+.pair label:last-child span:before{background:#ffb16a}
+textarea{display:block;width:100%;min-height:170px;resize:vertical;margin:9px 0 0;background:transparent;border:0;border-top:1px solid #40607a;color:#d0eaff;font:14px/1.55 Consolas,monospace;padding:10px 0;overflow-wrap:anywhere}
+textarea::placeholder{color:#a3bed3}
+.actions{margin:16px 0 25px;gap:12px}
+#report{background:white;border:1px solid #c8d6df;border-radius:12px;padding:20px 24px;scroll-margin:20px}
+h2{font-size:24px;letter-spacing:-.035em}
+.row{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;border-top:1px solid #dce5ec;padding:13px 0;margin-top:8px}
+.row strong{color:#086557}
+.warn strong,.warn h2{color:#a63119}
+.row p{grid-column:2;overflow-wrap:anywhere;white-space:pre-wrap;font:14px/1.55 Consolas,monospace}
+details{margin:22px 0;max-width:75ch}
+summary{cursor:pointer;font-weight:650}
+footer{border-top:1px solid #c8d6df}
+[hidden]{display:none}
+@media(max-width:700px){.pair{flex-direction:column}.row{display:block}.row strong{display:block}.row p{margin-top:6px}.intro{margin-top:22px}nav{gap:14px}header{gap:12px}textarea{font-size:16px}.bar select{width:100%}#report{padding:16px}.actions small{width:100%}}
+</style>
+</head>
+<body>
+<header><a href="../" class="brand"><svg width="34" height="36" viewBox="0 0 36 38" aria-hidden="true"><path d="M18 1 34 7v10q0 13-16 20Q2 30 2 17V7Z" fill="#123e72"/><path d="m8 21 7-7 5 5 8-9" fill="none" stroke="#73efd1" stroke-width="4"/></svg>Web Growth Guard</a>
+<nav><a href="../">Demo</a><a href="https://github.com/autominhlinh/web-growth-guard#optional-maintainer-review">Maintainer review</a><a href="https://github.com/autominhlinh/web-growth-guard">GitHub</a></nav></header>
+<main>
+<div class="intro"><h1>What changed in the HTML?</h1>
+<p>Compare search tags before you merge. Try the sample or paste a sanitized HTML head.</p></div>
+<div class="bar"><select id="mode" aria-label="Choose a check">
+<option value="diff">HTML SEO comparison</option><option value="ai">AI edit review</option><option value="canonical">Canonical checker</option><option value="lang">Hreflang checker</option><option value="robots">Noindex checker</option></select>
+<button id="sample">Load example</button></div>
+<div class="pair">
+<label id="left"><span>Before</span><textarea id="old" placeholder="Paste the approved head" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea></label>
+<label><span id="label">After</span><textarea id="next" placeholder="Paste the proposed head" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea></label></div>
+<div class="actions"><button class="primary" id="go">Compare HTML</button><button id="clear">Clear</button><small>Local processing · No upload or tracking · Up to 250,000 characters per input</small></div>
+<section id="report" role="status" aria-live="polite" tabindex="-1"></section>
+<details><summary>Scope and privacy</summary><p>Paste source markup with absolute HTTP(S) links. Use a head fragment or a complete document. Remove identifiers and secrets first. This page never inserts your markup into the live page. It reads selected head tags in an inert document. It does not fetch links, save inputs or call an AI service. Use Clear when finished.</p>
+<p>Review flags are prompts to check intent. This tool cannot verify HTTP headers, JavaScript rendering, full language validity, links on other pages, actual indexing or whether AI wrote the edit. For reciprocal links and release decisions use the <a href="https://github.com/autominhlinh/web-growth-guard/blob/main/docs/manifest-and-ci.md">Linux CLI and reviewed policy</a>.</p></details>
+<noscript>Enable JavaScript to run these local checks.</noscript>
+</main><footer><span>Web Growth Guard · Browser edition</span><a href="https://github.com/autominhlinh/web-growth-guard/issues/1">Share feedback with a fictional example</a></footer>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const before=el('old'), after=el('next'), mode=el('mode'), report=el('report');
+const base='<title>Field notes</title>\n<link rel="canonical" href="https://example.org/en/">\n<link rel="alternate" hreflang="en" href="https://example.org/en/">\n<link rel="alternate" hreflang="vi" href="https://example.org/vi/">';
+const demo='<title>New field notes</title>\n<link rel="canonical" href="https://example.org/vi/">\n<link rel="alternate" hreflang="en" href="https://example.org/en/">\n<meta name="robots" content="noindex">';
+function inspect(source){
+  if(!source.trim() || source.length>250000) throw Error('Provide nonempty HTML within the size limit.');
+  const doc=document.implementation.createHTMLDocument('');
+  doc.documentElement.innerHTML=source;
+  const all=s=>Array.from(doc.head.querySelectorAll(s));
+  const attr=(e,k)=>(e.getAttribute(k)||'').trim();
+  const links=all('link[rel]');
+  const rel=(e,value)=>attr(e,'rel').toLowerCase().split(/\s+/).includes(value);
+  if(!all('title,meta,link,base').length) throw Error('No head tags found. Paste title, meta or link tags from the HTML source.');
+  const canonical=links.filter(e=>rel(e,'canonical')).map(e=>attr(e,'href'));
+  const lang=links.filter(e=>rel(e,'alternate')&&e.hasAttribute('hreflang')).map(e=>[attr(e,'hreflang').toLowerCase(),attr(e,'href')]);
+  const tags=all('meta[name]').map(e=>[attr(e,'name').toLowerCase(),attr(e,'content')]);
+  const robots=tags.filter(([k])=>['robots','googlebot','bingbot','googlebot-news'].includes(k));
+  return {canonical,lang,robots,title:all('title').map(e=>e.textContent.trim()),description:tags.filter(([k])=>k==='description').map(x=>x[1])};
+}
+function valid(href){
+  try {const u=new URL(href);return /^https?:\/\/[^/\s]/i.test(href)&&!u.username&&!u.password&&!/[\s\\#]/.test(href);}
+  catch{return false;}
+}
+const labels={canonical:'Canonical',lang:'Hreflang',robots:'Robots',title:'Title',description:'Description'};
+function check(k,entries,changed){
+  if(k==='canonical'){
+    if(!entries.length)return 'Missing canonical. Confirm which URL should be preferred.';
+    if(entries.length>1)return new Set(entries).size===1?'Duplicate tags. Keep one declaration.':'Conflicting tags. Choose one preferred URL.';
+    if(!valid(entries[0]))return 'Check the URL. Use an absolute HTTP(S) target without credentials or fragments.';
+  }
+  if(k==='lang'){
+    if(!entries.length)return 'No language links. Confirm whether translations exist.';
+    if(entries.some(([l,h])=>!/^([a-z]{2,3}(-[a-z0-9]{2,8})*|x-default)$/.test(l)||!valid(h)))return 'Check language labels and absolute URLs.';
+    if(new Set(entries.map(x=>x[0])).size!==entries.length)return 'Repeated language. Verify one target per language.';
+  }
+  if(k==='robots'){
+    if(entries.some(([,v])=>/(^|[,\s])(noindex|none)(?=[,\s]|$)/i.test(v)))return 'Indexing restricted. Confirm noindex or none is intentional.';
+    if(entries.some(([,v])=>!v))return 'Empty robots directive. Check the template.';
+  }
+  if(['title','description'].includes(k)&& (entries.length!==1||!entries[0]))return 'Check for missing, empty or repeated text.';
+  if(changed)return 'Changed. Confirm this edit was intended.';
+  return '';
+}
+function add(parent,tag,value,cls=''){
+  const e=document.createElement(tag);
+  e.textContent=value;e.className=cls;parent.append(e);return e;
+}
+const compare=()=>['ai','diff'].includes(mode.value);
+function show(){
+  report.replaceChildren();report.className='';
+  try{
+    const a=compare()?inspect(before.value):null,b=inspect(after.value);
+    const keys=a?Object.keys(labels):[mode.value];
+    const title=add(report,'h2','');
+    if(mode.value==='ai')add(report,'p','Review the proposed edit against your instructions. Keep intended copy changes and restore any search settings changed by mistake.');
+    let flags=0;
+    for(const k of keys){
+      const format=arr=>arr.map(v=>Array.isArray(v)?v.join(' → '):v||'(empty)').sort();
+      const prev=a?format(a[k]):[], curr=format(b[k]);
+      const changed=!!a&&JSON.stringify(prev)!==JSON.stringify(curr);
+      const warning=check(k,b[k],changed);
+      if(warning)flags++;
+      const row=add(report,'div','',warning?'row warn':'row');
+      add(row,'strong',labels[k]);
+      add(row,'span',warning||(a?'Unchanged.':k==='robots'?'No noindex or none found in the checked meta tags.':'No format issue detected.'));
+      const line=arr=>arr.length?arr.join('  ·  '):'Not present';
+      add(row,'p',(changed?'Before   '+line(prev)+'\nAfter    ':'')+line(curr));
+    }
+    title.textContent=flags?flags+' '+(flags===1?'item':'items')+' to review':'No flags in these checks';
+    if(flags)report.className='warn';
+  }catch(e){add(report,'h2','Check your input');add(report,'p',e.message);}
+}
+function reset(){report.replaceChildren();report.hidden=true;}
+function run(){report.hidden=false;show();}
+function switchMode(){
+  el('left').hidden=!compare();el('label').textContent=compare()?'After':'HTML head';
+  el('go').textContent=compare()?'Compare HTML':'Check HTML';reset();
+  if(after.value.trim()&&(!compare()||before.value.trim()))run();
+}
+function sample(){before.value=base;after.value=demo;run();}
+mode.onchange=switchMode;
+before.oninput=after.oninput=reset;
+el('go').onclick=()=>{run();report.focus();};
+el('sample').onclick=()=>{if((!before.value&&!after.value)||(before.value===base&&after.value===demo)||confirm('Replace both inputs with the example?'))sample();};
+function clearInputs(){before.value=after.value='';reset();}
+el('clear').onclick=()=>{clearInputs();(compare()?before:after).focus();};
+window.addEventListener('pagehide',clearInputs);
+sample();
+</script>
+</body></html>

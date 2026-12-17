@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-tygv/L0gws3GjYMI7I1xkFkx1ViCA4e/tqGYzYusmcI='; base-uri 'none'; form-action 'none'">
+<title>Tạo URL chiến dịch UTM | Web Growth Guard</title>
+<meta name="description" content="Tạo liên kết có tham số UTM cho chiến dịch, xem URL và đối số cho công cụ campaign_url ngay trên máy.">
+<link rel="canonical" href="https://autominhlinh.github.io/web-growth-guard/vi/campaign/">
+<link rel="alternate" hreflang="en" href="https://autominhlinh.github.io/web-growth-guard/campaign/">
+<link rel="alternate" hreflang="vi" href="https://autominhlinh.github.io/web-growth-guard/vi/campaign/"><style>
+*{box-sizing:border-box}
+:root{color:#102d48;background:#f2f6fa;font:17px/1.6 "Segoe UI",system-ui,sans-serif;--blue:#2053b3;--line:#c4d3e2;--muted:#435e77}
+body,h1,h2,p,figure,fieldset,pre{margin:0}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header,footer,nav,.brand,.actions{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+header,footer{padding:24px 0;justify-content:space-between;font-size:15px}
+header{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);margin-top:54px}
+a{color:var(--blue);font-weight:650;text-underline-offset:4px}
+.brand{font-size:20px;color:#102d48;gap:10px;text-decoration:none;letter-spacing:-.6px}
+h1,h2,h3{line-height:1.1;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(37px,5vw,62px);margin:46px 0 15px}
+h2{font-size:clamp(25px,3vw,34px);margin:36px 0 16px}
+p{max-width:68ch;color:var(--muted);margin-bottom:1em}
+.intro{font-size:19px;max-width:68ch;margin-bottom:28px}
+.tool,article{border:1px solid var(--line);background:white;border-radius:16px;box-shadow:0 9px 0 -4px #dde6f1;overflow:hidden}
+.grid{display:grid;grid-template-columns:1fr 1fr}
+fieldset,.pad{min-width:0;padding:clamp(16px,3vw,32px);border:none}
+fieldset+fieldset{border-left:1px solid var(--line)}
+fieldset h2,.pad h2{margin:0 0 16px;font-size:24px}
+label{display:block;font-size:15px;font-weight:650}
+input,textarea{display:block;width:100%;margin:6px 0 14px;background:white;border:1px solid #879eb5;border-radius:6px;color:#102d48;font:15px/1.55 Consolas,monospace;padding:10px}
+textarea{resize:vertical;min-height:150px}
+button,.button{background:var(--blue);color:white;font:650 16px/1.4 "Segoe UI",system-ui,sans-serif;cursor:pointer;border:1px solid transparent;padding:11px 18px;border-radius:8px;text-decoration:none;display:inline-block}
+button:hover,.button:hover{background:#123d8d}
+button.secondary{background:white;color:var(--blue);border-color:#98b1cf}
+:focus-visible{outline:3px solid #0c6785;outline-offset:3px}
+.actions{padding:18px 28px;border-top:1px solid var(--line);gap:12px}
+.rail{background:#10365d;color:white;padding:22px 28px;overflow-wrap:anywhere}
+.rail p,.rail h2{margin:0;color:white}
+.rail h2{font-size:23px}
+.rail ul{padding-left:22px;margin-bottom:2px}
+.rail.ok{background:#075b50}
+.rail.issue{background:#882844}
+.rail pre{margin-top:14px;color:white;white-space:pre-wrap}
+.note,small{font-size:15px;color:var(--muted)}
+.note{margin-top:20px}
+.ink{background:#10365d;color:white}
+.ink p{color:#d5e9ff}
+code,pre{font: .94em/1.55 Consolas,monospace;overflow-wrap:anywhere}
+pre{padding:18px;background:#0d2945;color:#c8f8ee;border-radius:8px;white-space:pre-wrap}
+#out{min-height:105px}
+.story{max-width:790px}
+.story pre{margin-bottom:18px}
+.story h1{max-width:23ch}
+.price{display:grid;grid-template-columns:1fr 1.7fr auto;gap:24px;border-top:1px solid var(--line);padding:22px 0}
+.price strong{font-size:20px;line-height:1.3}
+.price b{color:#075b50;font-size:21px}
+.price p{margin:0}
+.flow{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;text-align:center;color:#10365d;font-weight:700;background:#e0ecff;padding:28px;border-radius:12px}
+.flow strong{padding:15px;background:white;border:1px solid #a8bbd4;border-radius:6px}
+.flow span{display:block;border-bottom:2px solid #2366b7;padding:5px}
+.flow .missing{color:#93223d;border-bottom:2px dashed #ac3552}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#sample{scroll-margin-top:18px}
+@media(max-width:800px){.grid,.price{grid-template-columns:1fr}.price{gap:8px}fieldset+fieldset{border:0;border-top:1px solid var(--line)}nav{column-gap:15px}h1{margin-top:29px}.actions,.rail{padding:16px}.flow{gap:6px;padding:14px;font-size:14px}.flow strong{padding:6px}.cols{grid-template-columns:1fr;gap:0}}
+@media print{header,footer,.button,.actions{display:none}.tool,article{box-shadow:none}article{break-inside:avoid}}
+
+header,nav{flex-wrap:wrap}header nav{gap:10px 17px}.intro{max-width:67ch}
+@media(max-width:540px){nav{font-size:14px}.actions{flex-wrap:wrap}h1{overflow-wrap:anywhere}}
+</style></head><body><header><a class="brand" href="../"><svg width="34" height="36" viewBox="0 0 36 38" aria-hidden="true"><path d="M18 1 34 7v10q0 13-16 20Q2 30 2 17V7Z" fill="#123e72"/><path d="m8 21 7-7 5 5 8-9" fill="none" stroke="#73efd1" stroke-width="4"/></svg>Web Growth Guard</a>
+<nav><a href="../report/">Báo cáo PDF</a><a href="../pair/">Hreflang</a><a href="../campaign/">UTM</a><a href="../review/">Dịch vụ</a><a href="../../campaign/" lang="en">English</a></nav></header>
+<main><h1>Tạo URL chiến dịch UTM</h1>
+<p class="intro">Tạo URL có gắn nhãn chiến dịch và đối số tương ứng cho MCP. Ví dụ dùng bản tin giả lập.</p>
+<div class="tool">
+<div class="grid"><fieldset><h2>Thông tin chiến dịch</h2>
+<label>Địa chỉ đích (bắt buộc)<input id="dest" maxlength="2048" autocomplete="off" spellcheck="false"></label><label>Nguồn (bắt buộc)<input id="source" autocomplete="off" spellcheck="false" maxlength="80"></label>
+<label>Phương tiện (bắt buộc)<input id="medium" autocomplete="off" spellcheck="false" maxlength="80"></label>
+<label>Chiến dịch (bắt buộc)<input id="campaign" autocomplete="off" spellcheck="false" maxlength="80"></label></fieldset>
+<fieldset><h2>Nhãn tùy chọn</h2><label>ID<input id="id" autocomplete="off" spellcheck="false" maxlength="80"></label>
+<label>Nền tảng<input id="source_platform" autocomplete="off" spellcheck="false" maxlength="80"></label>
+<label>Nội dung<input id="content" autocomplete="off" spellcheck="false" maxlength="80"></label>
+<label>Từ khóa<input id="term" autocomplete="off" spellcheck="false" maxlength="80"></label></fieldset></div>
+<div class="actions"><button id="run">Tạo URL</button><button id="demo" class="secondary">Nạp ví dụ</button><button id="reset" class="secondary">Xóa hết</button></div>
+<div id="out" role="status" aria-live="polite" class="rail"></div></div>
+<noscript>Bật JavaScript để sử dụng công cụ.</noscript><p class="note">Chỉ dùng nhãn công khai. Người nhận đọc được mọi tham số trong liên kết. Không nhập thông tin cá nhân hoặc URL bí mật. Công cụ không truy cập URL và không đo lượt nhấp.</p><p>Nếu dùng MCP, hãy chọn đúng URL do list_landings trả về. Trình duyệt không có quyền truy cập danh sách của bạn.</p></main><footer><a href="../check/">So sánh HTML</a><a href="../field-note/">Bài thực hành</a><a href="https://github.com/autominhlinh/web-growth-guard">GitHub</a></footer>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const fields=Array.from(document.querySelectorAll('input,textarea'));
+const out=by('out');
+function show(state,heading,lines=[],code=''){
+  out.className='rail '+state;
+  const h=document.createElement('h2');
+  h.textContent=heading;
+  out.replaceChildren(h);
+  if(lines.length){
+    const ul=document.createElement('ul');
+    for(const text of lines){
+      const li=document.createElement('li');
+      li.textContent=text;
+      ul.append(li);
+    }
+    out.append(ul);
+  }
+  if(code){
+    const pre=document.createElement('pre');
+    pre.textContent=code;
+    out.append(pre);
+  }
+}
+function clear(){
+  for(const el of fields)el.value='';
+  show('','Sẵn sàng nhận dữ liệu mới');
+}
+function run(){
+  try{inspect();}
+  catch(e){show('issue','Kiểm tra dữ liệu nhập',[e.message]);}
+}
+function address(value){
+  if(!/^https:\/\/[a-z0-9.-]+\/[A-Za-z0-9._~/-]*$/.test(value))return false;
+  const host=value.split('/')[2];
+  if(host.length>253||!/\.[a-z]{2,63}$/.test(host)||host.split('.').some(k=>!/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(k)))return false;
+  if(/\.(local|localhost|internal|home\.arpa)$/.test(host)||value.length>2048)return false;
+  try{return new URL(value).href===value;}catch{return false;}
+}
+for(const el of fields)el.addEventListener('input',()=>show('','Dữ liệu đã thay đổi. Hãy kiểm tra lại.'));
+by('run').onclick=run;
+by('reset').onclick=()=>{clear();fields[0].focus();};
+by('demo').onclick=()=>{demo();run();};
+window.addEventListener('pagehide',clear);
+
+const keys=['source','medium','campaign','id','source_platform','content','term'];
+function demo(){
+  clear();
+  by('dest').value='https://example.invalid/en/';
+  by('source').value='newsletter';
+  by('medium').value='email';
+  by('campaign').value='sample_launch';
+  by('content').value='en';
+}
+function inspect(){
+  const url=by('dest').value.trim();
+  if(!address(url))throw Error('Nhập URL HTTPS đầy đủ có tên miền viết thường, dấu / và đường dẫn đơn giản. Bỏ thông tin đăng nhập, truy vấn và fragment.');
+  const params=new URLSearchParams();
+  const tags={};
+  for(const key of keys){
+    const value=by(key).value;
+    if(!value&&keys.indexOf(key)>2)continue;
+    if(!/^[a-z0-9][a-z0-9_-]{0,79}$/.test(value))throw Error('Kiểm tra '+key+'. Dùng 1–80 chữ thường không dấu, chữ số, gạch dưới hoặc gạch ngang. Bắt đầu bằng chữ hoặc số.');
+    tags[key]=value;
+    params.set('utm_'+key,value);
+  }
+  show('ok','URL chiến dịch của bạn',[],url+'?'+params.toString());
+  const det=document.createElement('details');
+  const sum=document.createElement('summary');
+  sum.textContent='Xem đối số campaign_url cho MCP';
+  const pre=document.createElement('pre');
+  pre.textContent=JSON.stringify({destination:url,tags},null,2);
+  det.append(sum,pre);
+  out.append(det);
+}
+demo();
+run();
+</script></body></html>

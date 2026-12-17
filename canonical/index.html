@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="A CMS plugin and a theme can each add a different preferred URL to the same page.">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
 <link rel="canonical" href="https://autominhlinh.github.io/web-growth-guard/canonical/">
 <title>Resolve conflicting canonical tags · Web Growth Guard</title>
 <style>
@@ -110,7 +110,9 @@ section .demo{padding:14px 22px;display:flex;align-items:center;gap:14px}
 @media(max-width:900px){main,.band .panel,.guides{grid-template-columns:1fr;gap:26px}header,nav{flex-wrap:wrap;gap:16px}main,.panel{padding:32px 0;width:min(620px,92%)}.lead h1{max-width:15ch}.band h2{max-width:23ch}.panel{width:min(620px,92%)}}
 @media(max-width:520px){.demo label{white-space:normal}section .demo{display:block;padding:14px}.demo select{margin-top:7px}.lead h1{font-size:40px}.lead p{font-size:17px}.choices{gap:14px}.sample,.verdict{padding:15px}.file span{font-size:15px}.demo select{font-size:14px}nav{font-size:14px}header,main,footer{width:92%}}
 </style>
-</head>
+<link rel="alternate" hreflang="en" href="https://autominhlinh.github.io/web-growth-guard/canonical/">
+<link rel="alternate" hreflang="vi" href="https://autominhlinh.github.io/web-growth-guard/vi/canonical/">
+<style>header,nav{flex-wrap:wrap}header nav{gap:12px 17px}</style></head>
 <body><header><div class="brand"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="39" height="39" role="img" aria-hidden="true">
 <defs><linearGradient id="o" x2=".75" y2="1"><stop stop-color="#174868"/><stop offset="1" stop-color="#071e36"/></linearGradient><linearGradient id="t" x2="0" y2="1"><stop stop-color="#90ffe4"/><stop offset="1" stop-color="#2ec9ab"/></linearGradient></defs>
 <path fill="url(#o)" d="M0 0H640V640H0Z"/>
@@ -119,7 +121,7 @@ section .demo{padding:14px 22px;display:flex;align-items:center;gap:14px}
 <path d="m207 360 88-152q10-17 20 0l31 54-38 45-4-8-43 74Z" fill="#ecffff"/>
 <path d="m270 359 48 49 116-148" fill="none" stroke="#64f3cf" stroke-width="43" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>
-Web Growth Guard</div><nav><a href="../check/">HTML checker</a><a href="../#guides">Guides</a><a href="https://github.com/autominhlinh/web-growth-guard">GitHub</a></nav></header>
+Web Growth Guard</div><nav><a href="../check/">HTML checker</a><a href="../#guides">Guides</a><a href="https://github.com/autominhlinh/web-growth-guard">GitHub</a><a href="../report/">SEO report</a><a lang="vi" href="../vi/canonical/">Tiếng Việt</a></nav></header>
 <main class="doc"><p><a href="../#guides">All guides</a></p><h1>Resolve conflicting canonical tags</h1><p>A CMS plugin and a theme can each add a different preferred URL to the same page.</p>
 <h2>Read the source</h2><p>Suppose a translated product should stay at its Vietnamese URL. One template emits the correct tag. Another adds an English URL. The order of the two tags cannot establish what the editor intended.</p><pre><code>&lt;link rel=&quot;canonical&quot; href=&quot;https://example.org/vi/item/&quot;&gt;
 &lt;link rel=&quot;canonical&quot; href=&quot;https://example.org/en/item/&quot;&gt;</code></pre>

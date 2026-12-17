@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-bwndw+qAX372Z4ZKyT9iBPlXzZVBxG+JKb911n+mYH4='; base-uri 'none'; form-action 'none'">
+<title>So sánh HTML trước và sau khi sửa | Web Growth Guard</title>
+<meta name="description" content="Kiểm tra thay đổi của canonical, hreflang, noindex, tiêu đề và mô tả trước khi đưa nội dung lên website.">
+<link rel="canonical" href="https://autominhlinh.github.io/web-growth-guard/vi/check/">
+<link rel="alternate" hreflang="en" href="https://autominhlinh.github.io/web-growth-guard/check/">
+<link rel="alternate" hreflang="vi" href="https://autominhlinh.github.io/web-growth-guard/vi/check/"><style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f9fb;color:#112f49;font:16px/1.55 'Segoe UI',system-ui,sans-serif}
+header,main,footer{width:min(1120px,92%);margin:auto}
+header,nav,.actions,.bar,.pair,footer{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+header,footer,.bar{justify-content:space-between}
+header,footer{padding:20px 0;font-size:15px}
+header{border-bottom:1px solid #c8d6df}
+a{color:#174da4;text-underline-offset:4px;font-weight:600}
+.brand{display:flex;align-items:center;gap:9px;font-size:19px;color:#112f49;text-decoration:none}
+h1,h2,p{margin:0}
+h1{font-size:clamp(34px,4.2vw,60px);letter-spacing:-.052em;line-height:1.06}
+.intro{margin:35px 0 24px}
+p,small{color:#455e73}
+.intro p{margin-top:12px;font-size:18px}
+.bar{gap:10px;margin-bottom:12px}
+select,button{font:inherit;font-weight:600;padding:10px 15px;border-radius:7px;background:white;border:1px solid #9ab3c5;color:inherit;cursor:pointer;max-width:100%}
+button:hover,select:hover{background:#e4f2ff}
+:focus-visible{outline:3px solid #008d86;outline-offset:3px}
+.primary{background:#174da4;border-color:#174da4;color:white;padding:11px 26px}
+.primary:hover{background:#123779}
+.pair{align-items:stretch;gap:2px;background:#40607a;border-radius:12px;overflow:hidden}
+.pair label{background:#102c45;color:white;flex:1;min-width:0;padding:15px 20px 8px;font-weight:600}
+.pair span:before{content:'';display:inline-block;background:#67dcc2;width:10px;height:10px;border-radius:50%;margin-right:9px}
+.pair label:last-child span:before{background:#ffb16a}
+textarea{display:block;width:100%;min-height:170px;resize:vertical;margin:9px 0 0;background:transparent;border:0;border-top:1px solid #40607a;color:#d0eaff;font:14px/1.55 Consolas,monospace;padding:10px 0;overflow-wrap:anywhere}
+textarea::placeholder{color:#a3bed3}
+.actions{margin:16px 0 25px;gap:12px}
+#report{background:white;border:1px solid #c8d6df;border-radius:12px;padding:20px 24px;scroll-margin:20px}
+h2{font-size:24px;letter-spacing:-.035em}
+.row{display:grid;grid-template-columns:150px 1fr;gap:6px 16px;border-top:1px solid #dce5ec;padding:13px 0;margin-top:8px}
+.row strong{color:#086557}
+.warn strong,.warn h2{color:#a63119}
+.row p{grid-column:2;overflow-wrap:anywhere;white-space:pre-wrap;font:14px/1.55 Consolas,monospace}
+details{margin:22px 0;max-width:75ch}
+summary{cursor:pointer;font-weight:650}
+footer{border-top:1px solid #c8d6df}
+[hidden]{display:none}
+@media(max-width:700px){.pair{flex-direction:column}.row{display:block}.row strong{display:block}.row p{margin-top:6px}.intro{margin-top:22px}nav{gap:14px}header{gap:12px}textarea{font-size:16px}.bar select{width:100%}#report{padding:16px}.actions small{width:100%}}
+
+header,nav{flex-wrap:wrap}header nav{gap:10px 17px}.intro{max-width:67ch}
+@media(max-width:540px){nav{font-size:14px}.actions{flex-wrap:wrap}h1{overflow-wrap:anywhere}}
+</style></head><body><header><a class="brand" href="../"><svg width="34" height="36" viewBox="0 0 36 38" aria-hidden="true"><path d="M18 1 34 7v10q0 13-16 20Q2 30 2 17V7Z" fill="#123e72"/><path d="m8 21 7-7 5 5 8-9" fill="none" stroke="#73efd1" stroke-width="4"/></svg>Web Growth Guard</a>
+<nav><a href="../report/">Báo cáo PDF</a><a href="../pair/">Hreflang</a><a href="../campaign/">UTM</a><a href="../review/">Dịch vụ</a><a href="../../check/" lang="en">English</a></nav></header>
+<main>
+<div class="intro"><h1>So sánh HTML trước và sau khi sửa</h1>
+<p>Kiểm tra thay đổi của canonical, hreflang, noindex, tiêu đề và mô tả trước khi đưa nội dung lên website.</p></div>
+<div class="bar"><select id="mode" aria-label="Chọn phép kiểm tra">
+<option value="diff">So sánh HTML</option><option value="ai">Rà soát bản sửa của AI</option><option value="canonical">Kiểm tra canonical</option><option value="lang">Kiểm tra hreflang</option><option value="robots">Kiểm tra noindex</option></select>
+<button id="sample">Nạp ví dụ</button></div>
+<div class="pair">
+<label id="left"><span>Trước</span><textarea id="old" placeholder="Dán phần head đã duyệt" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea></label>
+<label><span id="label">Sau</span><textarea id="next" placeholder="Dán phần head vừa sửa" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off"></textarea></label></div>
+<div class="actions"><button class="primary" id="go">So sánh HTML</button><button id="clear">Xóa hết</button><small>Xử lý tại máy · Không tải lên · Tối đa 250.000 ký tự mỗi ô</small></div>
+<section id="report" role="status" aria-live="polite" tabindex="-1"></section>
+<details><summary>Phạm vi và quyền riêng tư</summary><p>Bỏ dữ liệu riêng trước khi dán HTML. Dùng URL tuyệt đối. Công cụ đọc thẻ trong head, không gọi AI, không kiểm tra HTTP, nội dung do JavaScript tạo ra hoặc tình trạng lập chỉ mục. Xóa dữ liệu khi hoàn tất.</p><a href="../pair/">Kiểm tra liên kết giữa hai bản dịch</a></details><noscript>Bật JavaScript để kiểm tra.</noscript></main><footer><a href="../check/">So sánh HTML</a><a href="../field-note/">Bài thực hành</a><a href="https://github.com/autominhlinh/web-growth-guard">GitHub</a></footer>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const before=el('old'), after=el('next'), mode=el('mode'), report=el('report');
+const base='<title>Field notes</title>\n<link rel="canonical" href="https://example.org/en/">\n<link rel="alternate" hreflang="en" href="https://example.org/en/">\n<link rel="alternate" hreflang="vi" href="https://example.org/vi/">';
+const demo='<title>New field notes</title>\n<link rel="canonical" href="https://example.org/vi/">\n<link rel="alternate" hreflang="en" href="https://example.org/en/">\n<meta name="robots" content="noindex">';
+function inspect(source){
+  if(!source.trim() || source.length>250000) throw Error('Nhập HTML trong giới hạn cho phép.');
+  const doc=document.implementation.createHTMLDocument('');
+  doc.documentElement.innerHTML=source;
+  const all=s=>Array.from(doc.head.querySelectorAll(s));
+  const attr=(e,k)=>(e.getAttribute(k)||'').trim();
+  const links=all('link[rel]');
+  const rel=(e,value)=>attr(e,'rel').toLowerCase().split(/\s+/).includes(value);
+  if(!all('title,meta,link,base').length) throw Error('Chưa có thẻ trong head. Dán thẻ title, meta hoặc link.');
+  const canonical=links.filter(e=>rel(e,'canonical')).map(e=>attr(e,'href'));
+  const lang=links.filter(e=>rel(e,'alternate')&&e.hasAttribute('hreflang')).map(e=>[attr(e,'hreflang').toLowerCase(),attr(e,'href')]);
+  const tags=all('meta[name]').map(e=>[attr(e,'name').toLowerCase(),attr(e,'content')]);
+  const robots=tags.filter(([k])=>['robots','googlebot','bingbot','googlebot-news'].includes(k));
+  return {canonical,lang,robots,title:all('title').map(e=>e.textContent.trim()),description:tags.filter(([k])=>k==='description').map(x=>x[1])};
+}
+function valid(href){
+  try {const u=new URL(href);return /^https?:\/\/[^/\s]/i.test(href)&&!u.username&&!u.password&&!/[\s\\#]/.test(href);}
+  catch{return false;}
+}
+const labels={canonical:'Canonical',lang:'Hreflang',robots:'Robots',title:'Tiêu đề',description:'Mô tả'};
+function check(k,entries,changed){
+  if(k==='canonical'){
+    if(!entries.length)return 'Thiếu canonical. Kiểm tra URL chuẩn dự kiến.';
+    if(entries.length>1)return new Set(entries).size===1?'Thẻ trùng. Chỉ giữ một khai báo.':'Các thẻ mâu thuẫn. Chọn một URL chuẩn.';
+    if(!valid(entries[0]))return 'Dùng URL HTTP(S) tuyệt đối, bỏ thông tin đăng nhập và fragment.';
+  }
+  if(k==='lang'){
+    if(!entries.length)return 'Thiếu thẻ ngôn ngữ. Kiểm tra có bản dịch hay không.';
+    if(entries.some(([l,h])=>!/^([a-z]{2,3}(-[a-z0-9]{2,8})*|x-default)$/.test(l)||!valid(h)))return 'Kiểm tra mã ngôn ngữ và URL tuyệt đối.';
+    if(new Set(entries.map(x=>x[0])).size!==entries.length)return 'Trùng mã ngôn ngữ. Kiểm tra URL đích.';
+  }
+  if(k==='robots'){
+    if(entries.some(([,v])=>/(^|[,\s])(noindex|none)(?=[,\s]|$)/i.test(v)))return 'Đang hạn chế lập chỉ mục. Kiểm tra mục đích của noindex hoặc none.';
+    if(entries.some(([,v])=>!v))return 'Chỉ thị robots trống. Kiểm tra mẫu.';
+  }
+  if(['title','description'].includes(k)&& (entries.length!==1||!entries[0]))return 'Kiểm tra nội dung thiếu, trống hoặc lặp.';
+  if(changed)return 'Đã thay đổi. Kiểm tra lại chủ đích.';
+  return '';
+}
+function add(parent,tag,value,cls=''){
+  const e=document.createElement(tag);
+  e.textContent=value;e.className=cls;parent.append(e);return e;
+}
+const compare=()=>['ai','diff'].includes(mode.value);
+function show(){
+  report.replaceChildren();report.className='';
+  try{
+    const a=compare()?inspect(before.value):null,b=inspect(after.value);
+    const keys=a?Object.keys(labels):[mode.value];
+    const title=add(report,'h2','');
+    if(mode.value==='ai')add(report,'p','Đối chiếu bản sửa với yêu cầu và khôi phục cấu hình bị thay đổi ngoài ý muốn.');
+    let flags=0;
+    for(const k of keys){
+      const format=arr=>arr.map(v=>Array.isArray(v)?v.join(' → '):v||'(trống)').sort();
+      const prev=a?format(a[k]):[], curr=format(b[k]);
+      const changed=!!a&&JSON.stringify(prev)!==JSON.stringify(curr);
+      const warning=check(k,b[k],changed);
+      if(warning)flags++;
+      const row=add(report,'div','',warning?'row warn':'row');
+      add(row,'strong',labels[k]);
+      add(row,'span',warning||(a?'Không đổi.':k==='robots'?'Không thấy noindex hoặc none trong các thẻ đã kiểm tra.':'Chưa thấy lỗi định dạng.'));
+      const line=arr=>arr.length?arr.join('  ·  '):'Không có';
+      add(row,'p',(changed?'Trước   '+line(prev)+'\nSau    ':'')+line(curr));
+    }
+    title.textContent=flags?flags+' '+'mục cần xem lại':'Chưa thấy cảnh báo trong phạm vi kiểm tra';
+    if(flags)report.className='warn';
+  }catch(e){add(report,'h2','Kiểm tra dữ liệu nhập');add(report,'p',e.message);}
+}
+function reset(){report.replaceChildren();report.hidden=true;}
+function run(){report.hidden=false;show();}
+function switchMode(){
+  el('left').hidden=!compare();el('label').textContent=compare()?'Sau':'Phần head';
+  el('go').textContent=compare()?'So sánh HTML':'Kiểm tra HTML';reset();
+  if(after.value.trim()&&(!compare()||before.value.trim()))run();
+}
+function sample(){before.value=base;after.value=demo;run();}
+mode.onchange=switchMode;
+before.oninput=after.oninput=reset;
+el('go').onclick=()=>{run();report.focus();};
+el('sample').onclick=()=>{if((!before.value&&!after.value)||(before.value===base&&after.value===demo)||confirm('Thay cả hai ô bằng dữ liệu mẫu?'))sample();};
+function clearInputs(){before.value=after.value='';reset();}
+el('clear').onclick=()=>{clearInputs();(compare()?before:after).focus();};
+window.addEventListener('pagehide',clearInputs);
+sample();
+</script></body></html>

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-VKU2L6N4x5AKnDIqhowp+fgnH4ZZVrP2sTGZa3B935A='; base-uri 'none'; form-action 'none'">
+<title>Kiểm tra SEO và tạo báo cáo PDF | Web Growth Guard</title>
+<meta name="description" content="Kiểm tra JSON-LD, Open Graph, bản xem trước tìm kiếm, sitemap XML và robots.txt trên trình duyệt. In hoặc lưu kết quả dưới dạng PDF.">
+<link rel="canonical" href="https://autominhlinh.github.io/web-growth-guard/vi/report/">
+<link rel="alternate" hreflang="en" href="https://autominhlinh.github.io/web-growth-guard/report/">
+<link rel="alternate" hreflang="vi" href="https://autominhlinh.github.io/web-growth-guard/vi/report/">
+<style>*{box-sizing:border-box}
+:root{font:16px/1.55 "Segoe UI",system-ui,sans-serif;background:#f1f6fa;color:#102d48;--blue:#184b9b;--muted:#445e72;--rule:#c7d6e2}
+body,p,h1,h2,h3,fieldset{margin:0}
+header,main,footer{width:min(1180px,92%);margin:auto}
+header,footer,nav,.toolbar,.brand,.summary{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap}
+header,footer{padding:20px 0;font-size:15px}
+header{border-bottom:1px solid var(--rule)}
+footer{border-top:1px solid var(--rule);margin-top:44px}
+a{color:var(--blue);text-underline-offset:4px;font-weight:620}
+.brand{gap:10px;color:#102d48;text-decoration:none;font-weight:740;font-size:20px}
+h1,h2,h3{letter-spacing:-.035em;line-height:1.17;text-wrap:balance}
+h1{font-size:clamp(35px,4.4vw,58px);margin:38px 0 13px}
+h2{font-size:25px}h3{font-size:19px}
+p{color:var(--muted);max-width:74ch}
+.intro{font-size:18px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+fieldset,article{border:1px solid var(--rule);border-radius:14px;background:white;min-width:0;overflow:hidden}
+.source,.pad{padding:22px 24px}
+details{border-top:1px solid var(--rule)}
+summary{cursor:pointer;font-size:18px;font-weight:660;color:var(--blue);padding:13px 24px}
+details .pad{padding-top:0}
+small,label{font-size:14px;font-weight:550;color:var(--muted)}
+textarea,input{width:100%;font:14px/1.45 Consolas,monospace;color:#133351;background:#f5f9fc;border:1px solid #9ab1c4;border-radius:7px;margin:8px 0 0;padding:10px;display:block}
+textarea{resize:vertical;min-height:106px}
+.duo{display:flex;gap:10px;margin:12px 0}
+.duo label{flex:1;min-width:0}
+button{font:inherit;font-weight:650;border-radius:8px;cursor:pointer;padding:9px 15px;background:#2053b3;color:white;border:1px solid transparent}
+button:hover{background:#174388}button:disabled{opacity:.55;cursor:default}
+button.quiet{background:white;border-color:#a2bbd4;color:var(--blue)}
+.toolbar{justify-content:flex-start;padding:16px 22px;gap:10px;border-top:1px solid var(--rule)}
+:focus-visible{outline:3px solid #3285c6;outline-offset:3px}
+.summary{color:white;background:#103452;padding:20px 23px}
+.summary p,.summary small{color:#acf3e6}
+.summary button{background:#91f0db;color:#103452}
+#status{font-weight:620;margin-top:7px}
+#results{padding:4px 22px}
+#results section{border-bottom:1px solid var(--rule);padding:15px 0 15px 29px;position:relative;overflow-wrap:anywhere}
+#results section:before{content:"✓";position:absolute;left:0;top:15px;font-weight:800;background:#cdf5e8;color:#076343;border-radius:50%;width:21px;line-height:21px;text-align:center}
+#results section.flag:before{content:"!";background:#ffe6bc;color:#873700}
+#results strong{display:block;font-size:15px;margin-top:5px;color:#455f79;font-weight:550}
+#results p{font-size:15px;margin-top:4px}
+#results .flag>p{color:#883913}
+.snippet{border-radius:9px;border:1px solid #ccdae5;margin-top:10px;padding:13px}
+.snippet small{display:block;color:#415e78}
+#results .snippet strong{font:20px/1.2 Arial,sans-serif;color:#1a3296}
+.snippet b{display:block;margin-top:4px}
+.snippet small:not(:first-child){border-top:1px solid var(--rule);margin-top:12px;padding-top:9px}
+.bounds{font-size:14px;padding:12px 23px 20px}
+.explain{margin:32px 0}
+.explain p{margin:12px 0}
+.printOnly{display:none}
+@media(max-width:850px){.grid{grid-template-columns:minmax(0,1fr)}nav{gap:9px 14px}h1{margin-top:22px}.pad,.source,.summary,.toolbar{padding:16px}summary{padding:12px 16px}#results{padding:4px 16px}}
+@page{size:A4;margin:17mm}
+@media print{
+:root{background:white;font:11pt/1.4 "Segoe UI",sans-serif}
+body,main,article{width:100%;margin:0;overflow:visible}
+header,footer,.intro,h1,fieldset,.explain,button,noscript{display:none!important}
+.grid{display:block}
+.printOnly{display:block;color:#194e73;letter-spacing:.04em;font-weight:bold;margin-bottom:5mm}
+article{border:0;border-radius:0}
+.summary{color:#103452;background:white;padding:5mm 0;border-top:3px solid #103452;border-bottom:2px solid #103452}
+.summary small,.summary p{color:#155e58}
+#results{padding:0}
+#results section,.snippet{break-inside:avoid}
+#results strong,#results p,.bounds{font-size:10.5pt}
+.bounds{padding:4mm 0}
+.snippet{padding:3mm}
+}</style></head>
+<body><header><a class="brand" href="../"><svg width="34" height="36" viewBox="0 0 36 38" aria-hidden="true"><path d="M18 1 34 7v10q0 13-16 20Q2 30 2 17V7Z" fill="#123e72"/><path d="m8 21 7-7 5 5 8-9" fill="none" stroke="#73efd1" stroke-width="4"/></svg>Web Growth Guard</a>
+<nav><a href="../pair/">Hreflang</a><a href="../campaign/">UTM</a><a href="../review/">Dịch vụ</a><a href="../../report/" lang="en">English</a></nav></header>
+<main><h1>Kiểm tra SEO và tạo báo cáo PDF</h1><p class="intro">Dùng ví dụ có sẵn hoặc xóa mẫu trước khi nhập. Chỉ điền mục cần kiểm tra. Dữ liệu ở trong thẻ trình duyệt này. Bỏ thông tin mật và URL riêng trước khi dán.</p>
+<div class="grid">
+<fieldset><div class="source"><h2>Dữ liệu đầu vào</h2><small>Tối đa 250.000 ký tự mỗi ô. Ô trống được bỏ qua.</small></div>
+<details  id="block0"><summary id="label0">Schema.org JSON-LD</summary>
+<div class="pad">
+<label>Dán JSON thuần, bỏ thẻ script.<textarea rows="6" id="src0" spellcheck="false" autocomplete="off"></textarea></label></div></details>
+<details open id="block1"><summary id="label1">Open Graph và kết quả tìm kiếm</summary>
+<div class="pad">
+<label>Dán thẻ title và meta đã làm sạch. Công cụ không tải hình.<textarea rows="8" id="src1" spellcheck="false" autocomplete="off"></textarea></label></div></details>
+<details  id="block2"><summary id="label2">Sitemap XML</summary>
+<div class="pad">
+<label>Dán urlset hoặc sitemapindex có tối đa 2.000 mục.<textarea rows="6" id="src2" spellcheck="false" autocomplete="off"></textarea></label></div></details>
+<details  id="block3"><summary id="label3">robots.txt</summary>
+<div class="pad"><div class="duo"><label>Bot<input id="bot" autocomplete="off" spellcheck="false"></label><label>Đường dẫn<input id="path" autocomplete="off" spellcheck="false"></label></div>
+<label>Thử một bot và một đường dẫn đơn giản.<textarea rows="6" id="src3" spellcheck="false" autocomplete="off"></textarea></label></div></details>
+<div class="toolbar"><button id="run">Kiểm tra</button><button id="clear" class="quiet">Xóa hết</button><button id="demo" class="quiet">Nạp mẫu</button></div></fieldset>
+<article><div class="printOnly">Web Growth Guard</div><div class="summary"><div><small id="origin"></small><h2>Báo cáo SEO</h2><p id="status" role="status" tabindex="-1"></p></div><button id="print" disabled>In / Lưu PDF</button></div><div id="results"></div>
+<p class="bounds">Chỉ kiểm tra dữ liệu tĩnh. Bản xem trước mang tính minh họa. Báo cáo không xác nhận phản hồi trực tiếp, khả năng hiển thị nâng cao hay lập chỉ mục.</p></article></div>
+<noscript>Bật JavaScript để chạy kiểm tra.</noscript>
+<div class="explain"><h2>Cách đọc báo cáo</h2>
+<p>Để lưu PDF, chọn In, chọn Lưu dưới dạng PDF và tắt đầu trang, chân trang của trình duyệt. Đọc lại trước khi chia sẻ vì báo cáo chứa tiêu đề, mô tả và loại dữ liệu đã trích.</p>
+<p>JSON-LD kiểm tra cú pháp, ngữ cảnh Schema.org thông dụng và kiểu ở cấp đầu hoặc trong @graph. Công cụ không tải ngữ cảnh ngoài hay xác minh mọi thuộc tính. Open Graph kiểm tra bốn thuộc tính cơ bản. Công cụ tìm kiếm có thể viết lại nội dung hiển thị.</p>
+<p>XML kiểm tra cấu trúc loc, địa chỉ trùng và nguồn URL. Robots chọn nhóm trùng tên bot hoặc nhóm * dự phòng. Hỗ trợ tiền tố phân biệt hoa thường và dấu $ ở cuối. Ưu tiên quy tắc dài nhất, chọn Allow nếu bằng nhau. Bỏ qua Sitemap và Crawl-delay khi xét đường dẫn. Quy tắc thu thập không quyết định việc lập chỉ mục.</p>
+<p><a href="https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data">JSON-LD</a> · <a href="https://ogp.me/">Open Graph</a> · <a href="https://developers.google.com/search/docs/appearance/snippet">Google Search</a> · <a href="https://www.sitemaps.org/protocol.html">Sitemaps</a> · <a href="https://www.rfc-editor.org/rfc/rfc9309.html">RFC 9309</a></p></div>
+</main><footer><a href="../">Tất cả công cụ</a><a href="https://github.com/autominhlinh/web-growth-guard/issues/1">Góp ý bằng ví dụ giả lập</a></footer>
+<script>
+'use strict';
+const vi=document.documentElement.lang==='vi', t=(a,b)=>vi?b:a;
+const el=id=>document.getElementById(id), all=s=>[...document.querySelectorAll(s)];
+const text=(tag,body,cls='')=>{const n=document.createElement(tag);n.textContent=body;n.className=cls;return n};
+const safe=v=>{
+  if(!/^https?:\/\/[^/?#\s]+(?:[/?]|$)/i.test(v)||/[\s\\#]/.test(v))return false;
+  try{const u=new URL(v);return !!u.hostname&&!u.username&&!u.password}catch{return false}
+};
+const fail=(en,vn)=>{throw Error(t(en,vn))};
+function checkSchema(raw){
+  let list;
+  try{list=JSON.parse(raw)}catch{fail('Invalid JSON. Check commas, quotes and closing brackets.','JSON sai cú pháp. Kiểm tra dấu phẩy, dấu nháy và ngoặc đóng.')}
+  const queue=(Array.isArray(list)?list:[list]).map(v=>[v,false]);
+  let errors=0,nodes=0,contexts=0,types=0,labels=[];
+  if(!queue.length)fail('Empty array. Add an object.','Mảng rỗng. Hãy thêm một đối tượng.');
+  for(let i=0;i<queue.length;i++){
+    if(queue.length>500)fail('Use at most 500 graph entries.','Chỉ hỗ trợ tối đa 500 mục trong đồ thị.');
+    const [v,inherited]=queue[i];
+    if(!v||typeof v!=='object'||Array.isArray(v)){errors++;continue}
+    const ok=Object.hasOwn(v,'@context')? [v['@context']].flat().some(x=>typeof x==='string'&&/^https?:\/\/schema\.org\/?$/.test(x)):inherited;
+    if(!ok)contexts++;
+    if('@graph' in v){
+      if(!Array.isArray(v['@graph'])||!v['@graph'].length||v['@graph'].length>500){errors++;continue}
+      for(const item of v['@graph'])queue.push([item,ok]);
+      if(!('@type' in v))continue;
+    }
+    nodes++;
+    const ty=Array.isArray(v['@type'])?v['@type']:[v['@type']];
+    if(!ty.length||!ty.every(k=>typeof k==='string'&&k.trim()))types++;
+    else labels.push(...ty.slice(0,3));
+  }
+  const warnings=[];
+  if(errors)warnings.push(t('Use objects and nonempty @graph arrays.','Dùng đối tượng và mảng @graph có phần tử.'));
+  if(contexts)warnings.push(t('Check the Schema.org @context or its inheritance.','Kiểm tra @context Schema.org và cách kế thừa.'));
+  if(types)warnings.push(t('Add a nonempty @type to each item being checked.','Thêm @type hợp lệ cho từng mục cần kiểm tra.'));
+  return [t('JSON-LD structure','Cấu trúc JSON-LD'),t('Objects checked','Số đối tượng đã kiểm tra')+' · '+nodes,warnings,labels.length?labels.slice(0,6).map(x=>x.slice(0,40)).join(' · '):''];
+}
+function checkPage(raw){
+  const tpl=document.createElement('template');
+  tpl.innerHTML=raw;
+  const values=k=>[...tpl.content.querySelectorAll(k)];
+  const titles=values('title').map(n=>n.textContent.trim());
+  const meta=values('meta');
+  const data=(attr,key)=>meta.filter(n=>(n.getAttribute(attr)||'').trim().toLowerCase()===key).map(n=>(n.getAttribute('content')||'').trim());
+  const desc=data('name','description'),og=k=>data('property','og:'+k);
+  const warnings=[];
+  for(const key of ['title','type','image','url']){
+    const a=og(key);
+    if(!a.length||a.some(v=>!v))warnings.push(t('Missing or empty ','Thiếu hoặc để trống ')+'og:'+key+'.');
+    else if(['url','image'].includes(key)&&a.some(v=>!safe(v)))warnings.push(t('Use an absolute HTTP(S) address for ','Dùng URL HTTP(S) tuyệt đối cho ')+'og:'+key+'.');
+    if(a.length>1&&key!=='image')warnings.push(t('Check repeated ','Kiểm tra thẻ lặp ')+'og:'+key+'.');
+  }
+  if(titles.length!==1||!titles[0])warnings.push(t('Provide one nonempty title.','Giữ một tiêu đề có nội dung.'));
+  if(desc.length!==1||!desc[0])warnings.push(t('Check the meta description.','Kiểm tra thẻ mô tả.'));
+  const title=titles[0]||'',snippet=desc[0]||'';
+  const preview=document.createElement('div');
+  preview.className='snippet';
+  preview.append(text('small',t('Search preview · illustrative','Mô phỏng kết quả tìm kiếm')),text('strong',title.slice(0,160)||'—'),text('p',snippet.slice(0,320)||'—'),text('small','Open Graph'),text('b',(og('title')[0]||'—').slice(0,160)),text('p',(og('description')[0]||'').slice(0,250)));
+  return [t('Open Graph & search','Open Graph và tìm kiếm'),t('Title / description characters','Số ký tự tiêu đề / mô tả')+' · '+[...title].length+' / '+[...snippet].length,warnings,preview];
+}
+function checkMap(raw){
+  if(/<!DOCTYPE|<!ENTITY|<\?xml-stylesheet/i.test(raw))fail('Remove DTDs, entities and stylesheets.','Bỏ DTD, khai báo thực thể và stylesheet.');
+  const doc=new DOMParser().parseFromString(raw,'application/xml'),root=doc.documentElement;
+  const ns='http://www.sitemaps.org/schemas/sitemap/0.9';
+  if(doc.querySelector('parsererror')||!['urlset','sitemapindex'].includes(root.localName)||root.namespaceURI!==ns)
+    fail('Use well-formed sitemap XML with the sitemaps.org 0.9 namespace.','Kiểm tra cú pháp XML, thẻ gốc và namespace sitemaps.org 0.9.');
+  const tag=root.localName==='urlset'?'url':'sitemap', seen=new Set(),hosts=new Set();
+  let invalid=0,dupes=0;
+  if(!root.children.length||root.children.length>2000)fail('Paste 1–2,000 entries per check.','Mỗi lần kiểm tra từ 1 đến 2.000 mục.');
+  for(const node of Array.from(root.children)){
+    const loc=Array.from(node.children).filter(x=>x.localName==='loc'&&x.namespaceURI===ns);
+    if(node.localName!==tag||node.namespaceURI!==ns||loc.length!==1||loc[0].childElementCount){invalid++;continue}
+    const v=loc[0].textContent.trim();
+    if(v.length>=2048||!safe(v)){invalid++;continue}
+    const u=new URL(v);hosts.add(u.origin);
+    if(seen.has(u.href))dupes++;
+    seen.add(u.href);
+  }
+  const alerts=[];
+  if(invalid)alerts.push(t('Invalid entries or loc elements','Mục hoặc thẻ loc không hợp lệ')+' · '+invalid);
+  if(dupes)alerts.push(t('Duplicate addresses','Địa chỉ trùng')+' · '+dupes);
+  if(hosts.size>1)alerts.push(t('Multiple origins. Verify site scope.','Có nhiều nguồn URL. Kiểm tra phạm vi website.'));
+  return [root.localName,t('Distinct valid URLs / entries','URL hợp lệ không trùng / tổng mục')+' · '+seen.size+' / '+root.children.length,alerts];
+}
+function checkRobots(raw){
+  const bot=el('bot').value.trim().toLowerCase(),path=el('path').value.trim();
+  if(!/^[a-z_-]{1,64}$/.test(bot)||!/^\/[a-zA-Z0-9/._~-]{0,511}$/.test(path))
+    fail('Use a crawler name and a plain path starting with /.','Nhập tên bot và đường dẫn đơn giản bắt đầu bằng /.');
+  let groups=[],g=null,started=false;
+  const lines=raw.split(/\r\n?|\n/);
+  if(lines.length>3000)fail('Check up to 3,000 lines.','Giới hạn 3.000 dòng.');
+  for(let i=0;i<lines.length;i++){
+    const line=lines[i].split('#')[0].trim();
+    if(!line)continue;
+    const k=line.indexOf(':'),key=line.slice(0,k).trim().toLowerCase(),val=line.slice(k+1).trim();
+    if(k<=0)fail('Missing colon in a directive.','Thiếu dấu hai chấm trong chỉ thị.');
+    if(key==='user-agent'){
+      if(!/^([a-zA-Z_-]+|\*)$/.test(val))fail('Invalid user-agent.','Tên user-agent không hợp lệ.');
+      if(!g||started){g={agents:[],rules:[]};groups.push(g);started=false}
+      g.agents.push(val.toLowerCase());
+    }else if(['allow','disallow'].includes(key)){
+      if(!g)fail('Declare a user-agent before rules.','Khai báo user-agent trước quy tắc.');
+      started=true;
+      if(!val)continue;
+      if(!/^\/[a-zA-Z0-9/._~-]*\$?$/.test(val))fail('Only plain prefixes or a final $ are supported. Review wildcards, encoded paths and queries manually.','Chỉ hỗ trợ tiền tố đơn giản hoặc $ ở cuối. Kiểm tra thủ công ký tự đại diện, đường dẫn mã hóa và truy vấn.');
+      g.rules.push({allow:key==='allow',path:val,line:i+1});
+    }else if(!['sitemap','crawl-delay'].includes(key))fail('Unsupported directive. Check the original file.','Có chỉ thị chưa hỗ trợ. Kiểm tra tệp gốc.');
+  }
+  if(!groups.length)fail('No user-agent group.','Không thấy nhóm user-agent.');
+  let chosen=groups.filter(x=>x.agents.includes(bot));
+  if(!chosen.length)chosen=groups.filter(x=>x.agents.includes('*'));
+  const matches=chosen.flatMap(x=>x.rules).filter(x=>x.path.endsWith('$')?path===x.path.slice(0,-1):path.startsWith(x.path));
+  matches.sort((a,b)=>b.path.replace(/\$$/,'').length-a.path.replace(/\$$/,'').length||Number(b.allow)-Number(a.allow));
+  const best=matches[0],denied=best&&!best.allow;
+  return ['robots.txt', (denied?t('Disallowed','Chặn thu thập'):t('Allowed','Cho phép thu thập'))+' · '+(best?t('line ','dòng ')+best.line:t('no matching rule','không có quy tắc khớp')),denied?[t('Confirm that this crawl restriction is intentional.','Xác nhận việc chặn thu thập là có chủ đích.')]:[]];
+}
+const samples=[
+JSON.stringify({'@context':'https://schema.org','@type':'Article',headline:t('The orchard in May','Vườn cây tháng năm')},null,2),
+'<title>'+t('The orchard in May | Field notes','Vườn cây tháng năm | Sổ tay')+'</title>\n<meta name="description" content="'+t('A short walk through an orchard in bloom.','Một vòng qua vườn cây đang vào mùa hoa.')+'">\n<meta property="og:title" content="'+t('The orchard in May','Vườn cây tháng năm')+'">\n<meta property="og:type" content="article">\n<meta property="og:url" content="https://example.invalid/may/">',
+'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://example.invalid/</loc></url>\n  <url><loc>https://example.invalid/may/</loc></url>\n</urlset>',
+'User-agent: *\nDisallow: /draft/\nAllow: /draft/public/'
+];
+const tests=[checkSchema,checkPage,checkMap,checkRobots];
+function run(){
+  const report=el('results');report.replaceChildren();
+  let n=0,review=0;
+  tests.forEach((fn,i)=>{
+    const raw=el('src'+i).value.trim();
+    if(!raw)return;
+    n++;
+    let name,stat,flags,extra;
+    try{
+      if(raw.length>250000)fail('Limit input to 250,000 characters.','Giới hạn 250.000 ký tự.');
+      [name,stat,flags,extra]=fn(raw);
+    }catch(e){
+      name=el('label'+i).textContent;
+      stat=t('Unable to check','Chưa kiểm tra được');
+      flags=[e.message];
+    }
+    if(flags.length)review++;
+    const box=text('section','',flags.length?'flag':'pass');
+    box.id='res'+i;
+    box.append(text('h3',name),text('strong',stat));
+    flags.forEach(v=>box.append(text('p',v)));
+    if(extra)box.append(typeof extra==='string'?text('p',extra):extra);
+    report.append(box);
+  });
+  el('print').disabled=!n;
+  el('status').textContent=n?(n+t(' checked · ',' mục đã xét · ')+review+t(' to review',' mục cần xem lại')):t('Add at least one input.','Hãy nhập ít nhất một mục.');
+  el('origin').textContent=all('textarea').every((a,i)=>a.value===samples[i])&&el('path').value==='/draft/may/'&&el('bot').value==='Googlebot'?t('Fictional example','Ví dụ giả lập'):t('Local inputs','Dữ liệu nhập tại máy');
+}
+function reset(){
+  el('results').replaceChildren();
+  el('status').textContent=t('Run checks to update the report.','Chạy kiểm tra để cập nhật báo cáo.');
+  el('print').disabled=true;
+  el('origin').textContent='';
+}
+function empty(){
+  for(const a of all('textarea,input'))a.value='';
+  reset();
+}
+function demo(){
+  all('textarea').forEach((a,i)=>a.value=samples[i]);
+  el('bot').value='Googlebot';
+  el('path').value='/draft/may/';
+  run();
+}
+el('demo').onclick=demo;
+el('clear').onclick=empty;
+el('print').onclick=()=>{if(!el('print').disabled)window.print()};
+el('run').onclick=()=>{run();el('status').focus()};
+for(const a of all('textarea,input'))a.addEventListener('input',reset);
+window.addEventListener('pagehide',empty);
+demo();
+</script></body></html>

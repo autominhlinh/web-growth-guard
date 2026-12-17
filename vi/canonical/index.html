@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Xử lý hai thẻ canonical mâu thuẫn | Web Growth Guard</title>
+<meta name="description" content="Giao diện và tiện ích SEO có thể cùng chèn URL chuẩn. Khi hai URL khác nhau, thứ tự xuất hiện chưa cho biết chủ website muốn giữ trang nào.">
+<link rel="canonical" href="https://autominhlinh.github.io/web-growth-guard/vi/canonical/">
+<link rel="alternate" hreflang="en" href="https://autominhlinh.github.io/web-growth-guard/canonical/">
+<link rel="alternate" hreflang="vi" href="https://autominhlinh.github.io/web-growth-guard/vi/canonical/"><style>
+*{box-sizing:border-box}
+:root{color:#102d48;background:#f2f6fa;font:17px/1.6 "Segoe UI",system-ui,sans-serif;--blue:#2053b3;--line:#c4d3e2;--muted:#435e77}
+body,h1,h2,p,figure,fieldset,pre{margin:0}
+header,main,footer{width:min(1080px,92%);margin:auto}
+header,footer,nav,.brand,.actions{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+header,footer{padding:24px 0;justify-content:space-between;font-size:15px}
+header{border-bottom:1px solid var(--line)}
+footer{border-top:1px solid var(--line);margin-top:54px}
+a{color:var(--blue);font-weight:650;text-underline-offset:4px}
+.brand{font-size:20px;color:#102d48;gap:10px;text-decoration:none;letter-spacing:-.6px}
+h1,h2,h3{line-height:1.1;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(37px,5vw,62px);margin:46px 0 15px}
+h2{font-size:clamp(25px,3vw,34px);margin:36px 0 16px}
+p{max-width:68ch;color:var(--muted);margin-bottom:1em}
+.intro{font-size:19px;max-width:68ch;margin-bottom:28px}
+.tool,article{border:1px solid var(--line);background:white;border-radius:16px;box-shadow:0 9px 0 -4px #dde6f1;overflow:hidden}
+.grid{display:grid;grid-template-columns:1fr 1fr}
+fieldset,.pad{min-width:0;padding:clamp(16px,3vw,32px);border:none}
+fieldset+fieldset{border-left:1px solid var(--line)}
+fieldset h2,.pad h2{margin:0 0 16px;font-size:24px}
+label{display:block;font-size:15px;font-weight:650}
+input,textarea{display:block;width:100%;margin:6px 0 14px;background:white;border:1px solid #879eb5;border-radius:6px;color:#102d48;font:15px/1.55 Consolas,monospace;padding:10px}
+textarea{resize:vertical;min-height:150px}
+button,.button{background:var(--blue);color:white;font:650 16px/1.4 "Segoe UI",system-ui,sans-serif;cursor:pointer;border:1px solid transparent;padding:11px 18px;border-radius:8px;text-decoration:none;display:inline-block}
+button:hover,.button:hover{background:#123d8d}
+button.secondary{background:white;color:var(--blue);border-color:#98b1cf}
+:focus-visible{outline:3px solid #0c6785;outline-offset:3px}
+.actions{padding:18px 28px;border-top:1px solid var(--line);gap:12px}
+.rail{background:#10365d;color:white;padding:22px 28px;overflow-wrap:anywhere}
+.rail p,.rail h2{margin:0;color:white}
+.rail h2{font-size:23px}
+.rail ul{padding-left:22px;margin-bottom:2px}
+.rail.ok{background:#075b50}
+.rail.issue{background:#882844}
+.rail pre{margin-top:14px;color:white;white-space:pre-wrap}
+.note,small{font-size:15px;color:var(--muted)}
+.note{margin-top:20px}
+.ink{background:#10365d;color:white}
+.ink p{color:#d5e9ff}
+code,pre{font: .94em/1.55 Consolas,monospace;overflow-wrap:anywhere}
+pre{padding:18px;background:#0d2945;color:#c8f8ee;border-radius:8px;white-space:pre-wrap}
+#out{min-height:105px}
+.story{max-width:790px}
+.story pre{margin-bottom:18px}
+.story h1{max-width:23ch}
+.price{display:grid;grid-template-columns:1fr 1.7fr auto;gap:24px;border-top:1px solid var(--line);padding:22px 0}
+.price strong{font-size:20px;line-height:1.3}
+.price b{color:#075b50;font-size:21px}
+.price p{margin:0}
+.flow{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;text-align:center;color:#10365d;font-weight:700;background:#e0ecff;padding:28px;border-radius:12px}
+.flow strong{padding:15px;background:white;border:1px solid #a8bbd4;border-radius:6px}
+.flow span{display:block;border-bottom:2px solid #2366b7;padding:5px}
+.flow .missing{color:#93223d;border-bottom:2px dashed #ac3552}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+#sample{scroll-margin-top:18px}
+@media(max-width:800px){.grid,.price{grid-template-columns:1fr}.price{gap:8px}fieldset+fieldset{border:0;border-top:1px solid var(--line)}nav{column-gap:15px}h1{margin-top:29px}.actions,.rail{padding:16px}.flow{gap:6px;padding:14px;font-size:14px}.flow strong{padding:6px}.cols{grid-template-columns:1fr;gap:0}}
+@media print{header,footer,.button,.actions{display:none}.tool,article{box-shadow:none}article{break-inside:avoid}}
+
+header,nav{flex-wrap:wrap}header nav{gap:10px 17px}.intro{max-width:67ch}
+@media(max-width:540px){nav{font-size:14px}.actions{flex-wrap:wrap}h1{overflow-wrap:anywhere}}
+</style></head><body><header><a class="brand" href="../"><svg width="34" height="36" viewBox="0 0 36 38" aria-hidden="true"><path d="M18 1 34 7v10q0 13-16 20Q2 30 2 17V7Z" fill="#123e72"/><path d="m8 21 7-7 5 5 8-9" fill="none" stroke="#73efd1" stroke-width="4"/></svg>Web Growth Guard</a>
+<nav><a href="../report/">Báo cáo PDF</a><a href="../pair/">Hreflang</a><a href="../campaign/">UTM</a><a href="../review/">Dịch vụ</a><a href="../../canonical/" lang="en">English</a></nav></header>
+<main><div class="story" style="margin:auto"><h1>Xử lý hai thẻ canonical mâu thuẫn</h1><p class="intro">Giao diện và tiện ích SEO có thể cùng chèn URL chuẩn. Khi hai URL khác nhau, thứ tự xuất hiện chưa cho biết chủ website muốn giữ trang nào.</p><h2>So sánh đích đến</h2>
+<pre>&lt;link rel="canonical" href="https://example.invalid/vi/"&gt;
+&lt;link rel="canonical" href="https://example.invalid/en/"&gt;</pre>
+<p>Giả sử bản tiếng Việt phải tự trỏ về chính nó. Dòng thứ hai sai đích dù cùng tên miền. Nếu hai dòng cùng trỏ đến một URL, chỉ cần bỏ khai báo dư tại nguồn.</p>
+<h2>Kiểm tra lại</h2><p>Đối chiếu phần head, tiêu đề HTTP Link và cấu hình của tiện ích. Sau khi sửa, xuất lại HTML, giữ một URL chuẩn theo chính sách và xác nhận các liên kết ngôn ngữ còn nguyên.</p>
+<p><a class="button" href="../check/">So sánh HTML</a></p><a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls">Hướng dẫn URL chuẩn của Google</a></div></main><footer><a href="../check/">So sánh HTML</a><a href="../field-note/">Bài thực hành</a><a href="https://github.com/autominhlinh/web-growth-guard">GitHub</a></footer>
+</body></html>

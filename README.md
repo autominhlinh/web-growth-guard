@@ -2,7 +2,7 @@
 
 Catch SEO regressions before merging a template change. Compare exported HTML with a reviewed baseline and see which page lost a canonical, a language link or permission to be indexed.
 
-**[Try the interactive demo](https://autominhlinh.github.io/web-growth-guard/)** · [Run six checks on Linux](docs/agent-workflows.md#run-the-six-cases) · [Codex and Claude Code](docs/agent-workflows.md#codex-and-claude-code) · [GitHub Actions](docs/agent-workflows.md#github-actions)
+**[Compare HTML in your browser](https://autominhlinh.github.io/web-growth-guard/check/)** · **[Try the interactive demo](https://autominhlinh.github.io/web-growth-guard/)** · [Run six checks on Linux](docs/agent-workflows.md#run-the-six-cases) · [Codex and Claude Code](docs/agent-workflows.md#codex-and-claude-code) · [GitHub Actions](docs/agent-workflows.md#github-actions)
 
 | A template change | What the check reports |
 | --- | --- |
@@ -195,7 +195,9 @@ Read SECURITY.md for limits. The suite includes real JSON-RPC stdio subprocess t
 
 You can run every check yourself under the [MIT license](LICENSE). For teams changing a multilingual template, the maintainer is also accepting inquiries about a **paid pre-release review** using Web Growth Guard.
 
-The proposed pilot covers one template change, up to ten exported pages across two languages and one recheck. You get a page-by-page list of findings, suggested fixes and a comparison after your team applies the changes. You can run the checks locally. No production access, deployment or ranking guarantee is included.
+[See a sample report, scope and indicative pricing](docs/template-review.md#optional-maintainer-services).
+
+The multilingual pilot covers one template change, up to ten exported pages across two languages and one recheck. You get a page-by-page list of findings, suggested fixes and a comparison after your team applies the changes. You can run the checks locally. No production access, deployment or ranking guarantee is included.
 
 [Ask about scope and availability in a public issue](https://github.com/autominhlinh/web-growth-guard/issues/new?title=%5BReview%20inquiry%5D%20Multilingual%20template&body=Public%20inquiry.%20Omit%20names%2C%20contact%20details%2C%20site%20URLs%2C%20files%20and%20logs.%0A%0APage%20count%20%28up%20to%2010%29%3A%0ANumber%20of%20languages%20%28up%20to%202%29%3A%0ATemplate%20change%3A%0AApproximate%20timing%3A%0A). Include only a page count, language count, change type and approximate timing. **Everything you submit there is public.** Leave out names, contact details, site URLs, private files and logs. The initial inquiry is free. Fees, timing and a suitable private channel must be agreed separately before work begins. For free technical help, use [the feedback thread](https://github.com/autominhlinh/web-growth-guard/issues/1).
 

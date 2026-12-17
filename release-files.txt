@@ -22,6 +22,7 @@ docs/pypi.md
 docs/quickstart-vi.md
 docs/quickstart.md
 docs/release-checklist.md
+docs/template-review.md
 examples/analytics/analytics.json
 examples/analytics/ga4_landings-current.csv
 examples/analytics/ga4_landings-previous.csv

@@ -16,7 +16,7 @@ The CLI runs on Linux with Python 3.11+ and the standard library. Snapshot check
 
 [Quickstart](docs/quickstart.md) | [Hướng dẫn tiếng Việt](docs/quickstart-vi.md) | [Release files](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.7.0) | [Feedback](https://github.com/autominhlinh/web-growth-guard/issues/1) | [Multilingual pilot](docs/multilingual-pilot.md)
 
-[Reproduce a missing hreflang return link over MCP](docs/mcp-return-link.md) · [Optional maintainer review](#optional-maintainer-review)
+[Try an isolated MCP container](docs/container.md) · [Reproduce a missing hreflang return link over MCP](docs/mcp-return-link.md) · [Optional maintainer review](#optional-maintainer-review)
 
 ## Package distribution and MCPB
 

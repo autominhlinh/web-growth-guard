@@ -20,6 +20,8 @@ The CLI runs on Linux with Python 3.11+ and the standard library. Snapshot check
 
 [Try an isolated MCP container](docs/container.md) · [Reproduce a missing hreflang return link over MCP](docs/mcp-return-link.md) · [Free bilingual check](#free-bilingual-check)
 
+**Working in VS Code?** [Check HTML as you edit](https://marketplace.visualstudio.com/items?itemName=autominhlinh.web-growth-guard) or [practice with a WordPress export and two translations](https://autominhlinh.github.io/web-growth-guard-vscode/guides/wordpress-seo-checks/). Use the CLI below to compare a whole export against a baseline.
+
 ## GitHub Action
 
 [Check an HTML export in a pull request](https://github.com/autominhlinh/web-growth-guard-action) against a reviewed baseline. The job reports new warnings and blocks indexing regressions without crawling your site. Try the [WordPress, Next.js and static HTML examples](https://github.com/autominhlinh/web-growth-guard-examples) or [add a workflow badge](https://github.com/autominhlinh/web-growth-guard-examples/blob/main/BADGES.md).

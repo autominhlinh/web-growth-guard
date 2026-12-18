@@ -20,6 +20,19 @@ The CLI runs on Linux with Python 3.11+ and the standard library. Snapshot check
 
 [Try an isolated MCP container](docs/container.md) · [Reproduce a missing hreflang return link over MCP](docs/mcp-return-link.md) · [Free bilingual check](#free-bilingual-check)
 
+## Free browser tools
+
+Try the sample on each page. The checks run in your browser without an account.
+
+| Task | What to try |
+| --- | --- |
+| [Test robots.txt](https://autominhlinh.github.io/web-growth-guard/robots/) | Change the sample path from `/drafts/public/tea` to `/drafts/private` and see which rule blocks the crawler. |
+| [Build an XML sitemap](https://autominhlinh.github.io/web-growth-guard/sitemap/) | Turn four sample entries into three unique URLs. The export keeps URLs only. |
+| [Generate JSON-LD](https://autominhlinh.github.io/web-growth-guard/schema/) | Switch from Product to Article and review the author and publication date. |
+| [Preview a search snippet](https://autominhlinh.github.io/web-growth-guard/snippet/) | Edit the title and description to see how they fit together. |
+
+[All nine tools](https://autominhlinh.github.io/web-growth-guard/#tools) · [Bộ công cụ tiếng Việt](https://autominhlinh.github.io/web-growth-guard/vi/#tools)
+
 ## Package distribution and MCPB
 
 Install [0.7.1 from PyPI](https://pypi.org/project/web-growth-guard/0.7.1/) in a Linux virtual environment with `python -m pip install web-growth-guard==0.7.1`. The [Linux MCP bundle](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.autominhlinh%2Fweb-growth-guard/versions/0.7.1) includes six offline tools and requires reviewed snapshot, policy and baseline paths. The Python package also provides the CLI and optional tools. See the [package guide](docs/pypi.md).

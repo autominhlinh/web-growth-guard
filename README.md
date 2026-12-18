@@ -20,6 +20,10 @@ The CLI runs on Linux with Python 3.11+ and the standard library. Snapshot check
 
 [Try an isolated MCP container](docs/container.md) · [Reproduce a missing hreflang return link over MCP](docs/mcp-return-link.md) · [Free bilingual check](#free-bilingual-check)
 
+## GitHub Action
+
+[Check an HTML export in a pull request](https://github.com/autominhlinh/web-growth-guard-action) against a reviewed baseline. The job reports new warnings and blocks indexing regressions without crawling your site. Try the [WordPress, Next.js and static HTML examples](https://github.com/autominhlinh/web-growth-guard-examples) or [add a workflow badge](https://github.com/autominhlinh/web-growth-guard-examples/blob/main/BADGES.md).
+
 ## Free browser tools
 
 Try the sample on each page. The checks run in your browser without an account.

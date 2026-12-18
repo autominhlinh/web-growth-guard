@@ -1,0 +1,21 @@
+name: Test noindex in saved HTML
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check the saved export
+        uses: autominhlinh/web-growth-guard-action@4c742053ab3b3aa72a6c0d4a0d4575472b03f677 # v1.0.0
+        with:
+          snapshot: wordpress/snapshot
+          baseline: wordpress/baseline.json

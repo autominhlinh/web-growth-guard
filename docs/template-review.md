@@ -19,16 +19,13 @@ The following example uses fictional pages and assumes both translations should 
 | /vi/item/ | Canonical now points to /en/item/ | Restore the Vietnamese target | Matches the page |
 | /en/item/ | Title changed as requested | Keep the approved copy | Title retained |
 
-## Optional maintainer services
+## Check both translations for free
 
-The software is free under the MIT license. These are indicative prices in USD for teams that want hands-on help.
+[Read the bilingual pilot](https://autominhlinh.github.io/web-growth-guard/review/) or [open the Vietnamese guide](https://autominhlinh.github.io/web-growth-guard/vi/review/). The two saved pages linked to themselves and each other. The other fourteen language destinations were outside the sample.
 
-| Scope | Deliverable | Pilot estimate |
-| --- | --- | --- |
-| One page before and after a change | Findings, fixes to consider and one recheck | $29 |
-| One template, up to ten exported pages across two languages | A page-by-page report, language link review and one recheck | $79 |
-| GitHub Actions setup | Proposed workflow, baseline handling and handoff for your team to install | From $149 |
+1. List the intended English and Vietnamese URLs. Check that the canonical on each page matches its intended URL.
+2. Check each page's English and Vietnamese alternates against those two URLs. The pair should give four matches when both languages are required.
+3. Try the [deliberately broken example](https://autominhlinh.github.io/web-growth-guard/pair/). Restore the missing return link in your local copy and recheck.
+4. Use the [free report tool](https://autominhlinh.github.io/web-growth-guard/audit/) for individual page checks. Keep sensitive data out of exports and review PDFs before sharing.
 
-Run the checks on your machine. You retain control of deployment. No production access, hosting, subscriptions, ranking promises or automatic payments. Agree on scope, timing, a private communication channel, retention and fees before sharing data or starting work.
-
-[Ask about availability](https://github.com/autominhlinh/web-growth-guard#optional-maintainer-review) with just a page count, language count, change type and approximate timing. GitHub issues are public. Omit names, contact details, addresses, URLs, files and logs. For a technical question use [free support](https://github.com/autominhlinh/web-growth-guard/issues/1).
+[Technical feedback](https://github.com/autominhlinh/web-growth-guard/issues/1) is public, including usernames. Use a fictional example and describe the expected and actual results. Never post customer data, files, site URLs or secrets.

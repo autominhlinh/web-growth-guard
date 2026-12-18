@@ -18,7 +18,7 @@ The CLI runs on Linux with Python 3.11+ and the standard library. Snapshot check
 
 [Quickstart](docs/quickstart.md) | [Hướng dẫn tiếng Việt](docs/quickstart-vi.md) | [Release files](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.7.1) | [Feedback](https://github.com/autominhlinh/web-growth-guard/issues/1) | [Multilingual pilot](docs/multilingual-pilot.md)
 
-[Try an isolated MCP container](docs/container.md) · [Reproduce a missing hreflang return link over MCP](docs/mcp-return-link.md) · [Optional maintainer review](#optional-maintainer-review)
+[Try an isolated MCP container](docs/container.md) · [Reproduce a missing hreflang return link over MCP](docs/mcp-return-link.md) · [Free bilingual check](#free-bilingual-check)
 
 ## Package distribution and MCPB
 
@@ -193,15 +193,13 @@ PYTHONPATH=src python examples/demo_regression.py
 
 Read SECURITY.md for limits. The suite includes real JSON-RPC stdio subprocess tests, synthetic HTTP/TLS tests and marketing regression fixtures. For v0.6.0, see the [Linux tests on Python 3.11–3.14 and SDK check](https://github.com/autominhlinh/web-growth-guard/actions/runs/49592954506) and the [manual HTTPS test on the matching source tree](https://github.com/autominhlinh/web-growth-guard/actions/runs/49592714720). For v0.6.0rc1, see the [earlier CI run](https://github.com/autominhlinh/web-growth-guard/actions/runs/45538595499) and [HTTPS test](https://github.com/autominhlinh/web-growth-guard/actions/runs/45550313355). Host-specific interoperability remains unverified. For contributions, see [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Optional maintainer review
+## Free bilingual check
 
-You can run every check yourself under the [MIT license](LICENSE). For teams changing a multilingual template, the maintainer is also accepting inquiries about a **paid pre-release review** using Web Growth Guard.
+[Try two example pages](https://autominhlinh.github.io/web-growth-guard/pair/) or [check up to ten sanitized exports in your browser](https://autominhlinh.github.io/web-growth-guard/audit/). No sign-up required. The tools and the [step-by-step review](docs/template-review.md) are free.
 
-[See a sample report, scope and indicative pricing](https://autominhlinh.github.io/web-growth-guard/review/).
+[English case study and PDF](https://autominhlinh.github.io/web-growth-guard/review/) · [Hướng dẫn và báo cáo tiếng Việt](https://autominhlinh.github.io/web-growth-guard/vi/review/)
 
-The multilingual pilot covers one template change, up to ten exported pages across two languages and one recheck. You get a page-by-page list of findings, suggested fixes and a comparison after your team applies the changes. You can run the checks locally. No production access, deployment or ranking guarantee is included.
-
-[Ask about scope and availability in a public issue](https://github.com/autominhlinh/web-growth-guard/issues/new?title=%5BReview%20inquiry%5D%20Multilingual%20template&body=Public%20inquiry.%20Omit%20names%2C%20contact%20details%2C%20site%20URLs%2C%20files%20and%20logs.%0A%0APage%20count%20%28up%20to%2010%29%3A%0ANumber%20of%20languages%20%28up%20to%202%29%3A%0ATemplate%20change%3A%0AApproximate%20timing%3A%0A). Include only a page count, language count, change type and approximate timing. **Everything you submit there is public.** Leave out names, contact details, site URLs, private files and logs. The initial inquiry is free. Fees, timing and a suitable private channel must be agreed separately before work begins. For free technical help, use [the feedback thread](https://github.com/autominhlinh/web-growth-guard/issues/1).
+[Share technical feedback](https://github.com/autominhlinh/web-growth-guard/issues/1) with a fictional example. Your GitHub username and comments are public. Leave out site URLs, contact details, private HTML, credentials and logs.
 
 ## License
 

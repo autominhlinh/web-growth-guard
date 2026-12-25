@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>First Run Check · Why won't my Node.js app start?</title>
+  <meta name="description" content="Check a web project's folder, package manager and start script from package.json. Free, offline and available in English and Vietnamese.">
+  <link rel="canonical" href="https://autominhlinh.github.io/web-growth-guard/first-run/">
+  <link rel="stylesheet" href="style.css">
+  <script src="analyze.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true">↳</span><a href="../">Web Growth Guard</a></div>
+    <button type="button" id="lang" class="quiet" lang="vi">Tiếng Việt</button>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">Find the right way to start your app.</h1>
+      <p id="lede">Got a web project from an AI builder or GitHub? Check the folder, package manager and start script before running a command.</p>
+    </section>
+    <div class="layout">
+      <section class="picker" aria-labelledby="picker-title">
+        <h2 id="picker-title">Open your project folder</h2>
+        <p id="picker-description">Unzip it first if it came as a ZIP. This page reads package manifests and recognises a few setup filenames locally.</p>
+        <label id="pick-button" class="primary" for="folder"><span id="pick-text">Choose folder</span></label>
+        <input id="folder" type="file" webkitdirectory multiple tabindex="0">
+        <button type="button" id="demo" class="quiet">Try a sample</button>
+        <p class="file-fallback"><label id="manifest-button" for="manifest">Check only package.json</label></p>
+        <input id="manifest" type="file" accept=".json,application/json">
+        <p id="folder-unavailable" hidden>Folder picking is unavailable in this browser. Choose a package.json file to check the basics.</p>
+        <p id="privacy" class="privacy">Nothing is uploaded. This page never runs project scripts or reads the contents of .env files.</p>
+        <label for="candidate" id="candidate-label" hidden>Choose the app to inspect</label>
+        <select id="candidate" hidden></select>
+        <p id="selection" class="selection"></p>
+        <button type="button" id="reset" class="quiet" hidden>Clear selection</button>
+      </section>
+      <section class="report" aria-labelledby="report-title">
+        <h2 id="report-title">What to do next</h2>
+        <p id="report-default">Choose a folder or try the sample. Your setup notes will appear here.</p>
+        <p id="feedback" role="status" aria-live="polite"></p>
+        <div id="detail" hidden>
+          <dl id="meta"></dl>
+          <div id="command-box" hidden>
+            <p id="command-label">Start script declared by this project</p>
+            <code id="command"></code>
+            <p id="command-note">Run it from the indicated folder after reviewing the project and installing its dependencies.</p>
+          </div>
+          <ul id="findings"></ul>
+          <button id="save" type="button" class="quiet" hidden>Download agent report</button>
+          <p id="export-note" hidden>The JSON excludes file paths, project names, script bodies and environment values.</p>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <p id="footer">A static check for Node.js projects. Check the installed Node version and try starting the app on your machine.</p>
+      <ul class="links">
+        <li><a href="first-run-check.zip" download id="source">Download offline tool and source</a></li>
+        <li><a href="https://github.com/autominhlinh/web-growth-guard/issues/new?title=%5BFirst%20Run%20Check%5D%20&amp;body=Browser%20and%20OS%3A%0A%0AInput%20mode%20%28folder%20or%20package.json%29%3A%0A%0AExpected%3A%0A%0AObserved%3A%0A%0AFinding%20codes%20or%20redacted%20report%3A%0A%0AReproduced%20with%20a%20sample%20or%20own%20project%3A%0A%0APlease%20omit%20project%20names%2C%20secrets%2C%20and%20private%20files." id="feedback-link">Report a wrong result</a></li>
+      </ul>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'; worker-src 'none'">
+<title>AI Website Launch Checker | Web Growth Guard</title>
+<meta name="description" content="Check an exported website for broken links, indexing mistakes and accessibility issues. Create a private AI fix list and compare the next build. Free and local.">
+<link rel="canonical" href="https://autominhlinh.github.io/web-growth-guard/launch-checker/">
+<link rel="stylesheet" href="style.css">
+<script defer src="checker.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+<a class="brand" href="../"><svg width="30" height="34" viewBox="0 0 32 36" aria-hidden="true"><path fill="#165449" d="M16 1 31 6v11Q30 28 16 35 2 28 1 17V6Z"/><path stroke="#cbef83" stroke-width="3" fill="none" d="m6 19 6-6 5 5 8-9m-7 0h7v7"/></svg>Web Growth Guard</a>
+<nav><a href="#guide">How it works</a><a href="https://github.com/autominhlinh/web-growth-guard-examples/tree/main/launch-checker">Agent CLI ↗</a></nav>
+</div></header>
+<main class="wrap">
+<noscript>Enable JavaScript to run this offline checker.</noscript>
+<div id="start">
+<div class="hero">
+<div><h1>AI Website<br>Launch Checker</h1>
+<p>Built a website with AI? Catch broken links, hidden pages and missing labels before you publish.</p></div>
+<svg class="chart" viewBox="0 0 460 215" aria-hidden="true">
+<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#bcdbd5" fill="none" stroke-width=".8"/></pattern>
+<radialGradient id="fade"><stop offset=".55" stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient><mask id="soft"><rect width="460" height="215" fill="url(#fade)"/></mask></defs>
+<g mask="url(#soft)"><rect width="460" height="215" fill="url(#grid)"/>
+<path d="M0 110Q40 75 60 95T110 119Q155 138 128 161T150 216H0M303 0Q245 33 282 45T359 60Q406 42 460 85V0" fill="#d6e9db" stroke="#abd3c4"/>
+<g stroke="#99c6bc" fill="none"><path d="M0 115Q50 88 67 113T105 148Q65 165 125 215M0 127Q49 95 58 125T90 156Q67 181 105 215M300 0Q292 40 340 38T460 48M329 0Q320 22 354 20T460 26"/></g></g>
+<path d="M58 161C120 75 241 107 202 154S113 88 258 93Q313 96 333 81" stroke="#177465" fill="none" stroke-width="3" stroke-dasharray="6 7" stroke-linecap="round"/>
+<circle cx="58" cy="161" r="10" fill="#fafcfb" stroke="#165449" stroke-width="3"/><circle cx="58" cy="161" r="4" fill="#e55d30"/>
+<g stroke="#163f37" stroke-width="3" stroke-linejoin="round"><path d="M254 66 411 21 329 154 317 96Z" fill="#fff"/><path d="M411 21 317 96 302 134 289 84Z" fill="#94c8ba"/><path d="m302 134 15-38 6 28Z" fill="#153f39"/><path d="m411 21-94 75 12 58Z" fill="#d4f497"/></g>
+<path d="M220 48h18m-9-9v18m155 77h20m-10-10v20" stroke="#de693b" stroke-width="3"/>
+</svg></div>
+<section id="drop" aria-label="Choose your export">
+<div class="upload"><svg width="42" height="38" viewBox="0 0 42 38" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 30V6Q2 3 5 3H16L21 9H36Q40 9 40 13V30Q40 34 36 34H6Q2 34 2 30Z"/><path d="M21 28V15m-6 6 6-6 6 6"/></svg>
+<div><h2>Drop a folder or ZIP here</h2><p>Choose your built site, usually <code>dist</code>, <code>out</code> or <code>build</code>.</p></div></div>
+<div class="actions"><button id="folder">Choose folder</button><button id="zip" class="secondary">Open ZIP</button></div>
+</section>
+<p class="note">Files stay in this tab. No account or upload. Up to 100 HTML pages and 24 MiB per ZIP.</p>
+<section class="demo">
+<div class="island"><svg width="86" height="76" viewBox="0 0 86 76" aria-hidden="true">
+<circle fill="#f9be62" cx="53" cy="27" r="17"/><path fill="#b5d9bb" d="M6 56 35 13 64 56Z"/><path fill="#448975" d="M35 13 40 56H64Z"/><path fill="white" d="M25 28 35 13 44 28 35 24Z"/><path d="M6 57H79M15 64H50M56 64H70" stroke="#1a574c" stroke-width="3" stroke-linecap="round"/></svg></div>
+<div><h2>Can you fix Island Notes?</h2><p>Try a two-page travel site with six deliberate mistakes. No files needed.</p></div>
+<button id="challenge" class="secondary">Start challenge →</button>
+</section>
+</div>
+<input id="dirInput" type="file" webkitdirectory multiple hidden>
+<input id="zipInput" type="file" accept=".zip,application/zip" hidden>
+<div role="status" id="message"></div>
+<section id="results" hidden>
+<div class="row"><h1 id="name">Launch review</h1><button id="clear" class="link">Start over</button></div>
+<div id="summary" role="status" tabindex="-1"></div>
+<div class="actions" id="controls"><button id="compare">Compare a new build</button><button id="pack" class="secondary">Download AI Fix Pack</button><button id="json" class="secondary">JSON report ↓</button></div>
+<div id="pick" hidden><p>Choose the rebuilt export. The first scan stays as the baseline.</p><div class="actions"><button id="againDir">Choose folder</button><button id="againZip">Open ZIP</button><button class="link" id="cancel">Cancel</button></div></div>
+<p class="note" id="privacy">Downloads omit paths, URLs and page content. IDs can still match across scans. Review before sharing.</p>
+<div id="quiz" hidden><h2>Repair the sample</h2><p>Choose a change. Each choice edits the sample in memory and runs the same checks again.</p><div id="choices"></div></div>
+<div id="findings"></div>
+</section>
+<section id="guide">
+<h2>How it works</h2>
+<details><summary>Which files should I choose?</summary><p>Choose a static export with index.html at its root. Use your trusted build process first. A source repository or a client-rendered shell may have no finished HTML. Select the output folder itself or a ZIP with one optional wrapper directory.</p><p>Only UTF-8 HTML, root robots.txt and sitemap.xml are read as text. Other assets are checked by filename. Limits are 2,000 entries, 100 HTML pages, 1 MiB per text file and 8 MiB of text in total. ZIP supports stored or deflated entries. Use a current browser.</p></details>
+<details><summary>How do I ask my AI agent to fix a problem?</summary><p><a href="launch-checker.zip" download>Download the offline checker and agent CLI</a> for Node.js 22 or newer. The browser also works from the extracted folder.</p><p>Download the Markdown fix list. Give it to your coding agent in a trusted local project. Review the instructions before sharing. Preserve the original export, rebuild into a new folder, then compare the new build here. A removed page prevents verification.</p></details>
+<details><summary>What still needs a human check?</summary><p>This checks rendered static files for a root-hosted public site. It does not execute scripts, visit URLs, validate every sitemap or robots rule, test forms, check server redirects or certify accessibility. Absolute URLs, including your own domain, are outside link coverage. Preview a deployed build separately and review intentional noindex pages.</p></details>
+</section>
+</main>
+<footer class="wrap row"><span>Web Growth Guard</span><a href="../playground/">Practice individual SEO fixes</a><a href="NOTICE.txt">Open-source notices</a></footer>
+</body></html>

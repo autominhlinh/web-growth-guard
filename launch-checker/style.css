@@ -1,0 +1,68 @@
+*{box-sizing:border-box}
+:root{font:16px/1.52 "Segoe UI",system-ui,sans-serif;background:#f5f9f7;color:#123c35;--green:#165449;--line:#d7e4df}
+body,h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.wrap{width:min(1060px,91%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}
+header .wrap{min-height:74px}
+a{color:var(--green);text-underline-offset:4px}
+header a{text-decoration:none}
+header a:hover{text-decoration:underline}
+.row,.brand,.actions,.upload,nav,.demo,#drop,.finding{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.row,#drop{justify-content:space-between}
+.brand{font-weight:750;letter-spacing:-.6px;font-size:19px;gap:10px}
+nav{font-size:15px;gap:28px;font-weight:600}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;padding:50px 0 34px}
+h1{font-size:clamp(44px,5.5vw,73px);line-height:1;letter-spacing:-.06em;font-weight:730}
+.hero p{font-size:19px;margin-top:20px;max-width:490px}
+p,footer{color:#48645f}
+.chart{width:100%;height:auto}
+h2{font-size:23px;letter-spacing:-.035em;line-height:1.24}
+#drop{border:2px dashed #64a697;border-radius:17px;background:white;padding:36px 32px;gap:22px}
+#drop.active{background:#ebffd3;border-color:var(--green)}
+.upload{gap:20px}
+.upload p,.demo p{margin-top:5px}
+code{color:#155345;font-size:.93em;background:#e7f0ec;border-radius:3px;padding:1px 4px}
+button{font:inherit;line-height:1.3;font-size:15px;font-weight:650;cursor:pointer;color:white;background:var(--green);padding:14px 21px;border-radius:8px;border:1px solid var(--green)}
+button:hover{background:#0b4137}
+.secondary{color:var(--green);background:#fff;border-color:#91b5aa}
+.secondary:hover,.link:hover{background:#e6f1eb}
+.link{border-color:transparent;text-decoration:underline;text-underline-offset:4px;color:var(--green);background:none;padding:9px}
+.actions{gap:10px}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid #167bcb;outline-offset:4px}
+.note{font-size:14px;margin:12px 0 28px}
+.demo{background:#e2f0e8;border-radius:14px;padding:17px 28px;gap:20px}
+.demo div:nth-child(2){flex:1 1 300px}
+.demo h2{font-size:21px}
+.demo p{font-size:15px}
+.demo button{background:transparent;border-color:#5b9284}
+.demo button:hover{background:white}
+.island{display:grid;place-items:center}
+#guide{margin:45px 0 60px}
+#guide h2{margin-bottom:12px}
+details{border-bottom:1px solid var(--line);padding:15px 0}
+summary{cursor:pointer;font-weight:600}
+details p{max-width:78ch;margin:12px 0 6px}
+footer{border-top:1px solid var(--line);padding:22px 0;font-size:14px}
+#message:not(:empty){padding:14px 18px;border-left:4px solid #bf683c;margin-top:18px;background:#fff3e4}
+#results{margin-top:38px}
+#results h1{font-size:clamp(32px,4vw,48px)}
+#summary{background:#e1f2e8;border-radius:12px;padding:19px 22px;margin:19px 0}
+#summary.block{background:#ffeedf;color:#82390e}
+#summary h2{margin-bottom:6px}
+#summary p{color:inherit}
+#pick,#quiz{padding:18px 20px;border-left:4px solid #579584;background:white;margin:18px 0}
+#pick p,#quiz p{margin:6px 0 12px}
+#choices{display:flex;gap:10px;flex-wrap:wrap}
+#choices button{text-align:left}
+#findings h2{margin:25px 0 12px}
+.finding{padding:18px 0;border-bottom:1px solid var(--line);align-items:flex-start;gap:14px}
+.finding div{flex:1 1 360px;overflow-wrap:anywhere}
+.finding span{padding:4px 10px;background:#dfece8;border-radius:5px;color:#175345;font-size:14px;font-weight:600}
+.finding .block{background:#ffead9;color:#96370d}
+h3{font-size:18px;letter-spacing:-.02em}
+.finding small{color:#47665f;font-size:14px}
+@media(max-width:900px){#drop{padding:22px}.hero{grid-template-columns:1.3fr 1fr}.demo{padding:17px}.hero p{font-size:17px}}
+@media(max-width:660px){header .wrap{padding:12px 0;gap:8px}nav{gap:16px;font-size:14px}.hero{position:relative;display:block;padding:33px 0 24px}.chart{width:125px;position:absolute;right:-6px;top:12px}.hero h1{font-size:clamp(34px,9vw,52px)}.hero p{margin-top:14px}.upload{flex-wrap:nowrap;align-items:flex-start;gap:12px}.upload svg{flex:0 0 28px}.upload p{font-size:15px}h2{font-size:20px}#drop{padding:20px 14px;gap:15px}button{font-size:14px;padding:13px 15px}.demo{gap:12px}.demo div:nth-child(2){flex:1 1 205px}.demo .island svg{width:58px}.note{margin-bottom:21px}.demo button{width:100%}#guide{margin-top:30px}.finding{gap:6px}#results{margin-top:24px}#summary{padding:15px}#quiz{padding:12px}}
+@media(max-width:470px){.chart{display:none}.hero h1{font-size:10vw}.brand{width:100%}.actions button{flex:auto}}

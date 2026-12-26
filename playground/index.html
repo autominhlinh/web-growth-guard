@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>SEO repair playground | Web Growth Guard</title>
+<meta name="description" content="Fix noindex, canonical and other metadata problems in a free interactive HTML exercise. Edit an example in your browser and verify the repair.">
+<link rel="canonical" href="https://autominhlinh.github.io/web-growth-guard/playground/">
+<link rel="stylesheet" href="lab.css">
+<script defer src="lab.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+<a class="brand" href="../"><svg width="32" height="36" viewBox="0 0 32 36" aria-hidden="true"><path fill="#165449" d="M16 1 31 6v11Q30 28 16 35 2 28 1 17V6Z"/><path stroke="#cbef83" stroke-width="3" fill="none" d="m6 19 6-6 5 5 8-9m-7 0h7v7"/></svg>Web Growth Guard</a>
+<nav><a href="https://github.com/autominhlinh/web-growth-guard-examples/tree/main/benchmark">Benchmark</a><a href="https://github.com/autominhlinh/web-growth-guard-examples/tree/main/integrations">Agent setup ↗</a></nav>
+</div></header>
+<main class="wrap">
+<h1>SEO repair playground</h1>
+<p class="intro">Find the broken tag, edit the example and check your fix. Everything runs in this tab.</p>
+<noscript>Enable JavaScript to run these exercises.</noscript>
+<div class="bar">
+<label for="scenario">Exercise</label><select id="scenario"></select>
+<progress id="meter" max="7" value="0" aria-label="Exercises solved"></progress><span id="score"></span>
+</div>
+<div class="desk">
+<section class="editor" aria-label="HTML example">
+<div class="top"><label for="source"><span aria-hidden="true">&lt;/&gt;</span> English page</label><button id="reset">Reset example</button></div>
+<textarea id="source" rows="12" maxlength="3500" aria-describedby="format" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
+<div class="tools"><button id="check">Check fix <span aria-hidden="true">✓</span></button><button id="apply">Apply suggested fix</button></div>
+</section>
+<section class="review" aria-label="Review">
+<div class="paper">
+<div class="tab">Search preview</div>
+<div class="url">example.invalid › en</div>
+<div id="previewTitle"></div><div id="previewDesc"></div>
+</div>
+<div aria-live="polite" aria-atomic="true" id="status">
+<div id="verdict"></div><h2 id="problem"></h2><p id="hint"></p>
+</div>
+<div class="tools"><button id="next" hidden>Next exercise →</button><button id="save">Download JSON ↓</button></div>
+</section></div>
+<p id="format">Use one tag per line and double-quoted attributes. This teaching example checks seven rules on a fictional page. The preview illustrates metadata only. It cannot predict search results.</p>
+<details><summary>How does verification work?</summary>
+<p>Every exercise starts with one deliberate error. A repair passes when the error is gone and no other exercise rule fails. An edit that creates another issue needs more work. Reset restores the starting HTML. Your completed count lasts until you reload.</p>
+<p>This editor uses a small browser checker with a fixed page policy. The full Python checker also reads sitemaps, route coverage and return links across pages. Try the <a href="https://github.com/autominhlinh/web-growth-guard-examples/blob/main/route-policy/agent.md">offline CLI walkthrough</a> for a real export.</p>
+<p>Use fictional data only. No HTML is rendered, saved or sent by this tool. The downloadable report excludes your text.</p></details>
+</main></body></html>

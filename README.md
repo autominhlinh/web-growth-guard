@@ -4,6 +4,8 @@ Catch SEO regressions before merging a template change. Compare exported HTML wi
 
 **[Compare HTML in your browser](https://autominhlinh.github.io/web-growth-guard/check/)** · **[Try the interactive demo](https://autominhlinh.github.io/web-growth-guard/)** · [Run six checks on Linux](docs/agent-workflows.md#run-the-six-cases) · [Codex and Claude Code](docs/agent-workflows.md#codex-and-claude-code) · [GitHub Actions](docs/agent-workflows.md#github-actions)
 
+Working with a coding agent? **[AI Change Guard](https://github.com/autominhlinh/ai-change-guard)** can recover selected edits from a checkpoint while keeping later independent work. [Try the checkout example](https://autominhlinh.github.io/ai-change-guard/).
+
 [Check two language pages](https://autominhlinh.github.io/web-growth-guard/pair/) · [Build a campaign URL](https://autominhlinh.github.io/web-growth-guard/campaign/) · [Reproduce a missing return link](https://autominhlinh.github.io/web-growth-guard/field-note/)
 
 | A template change | What the check reports |

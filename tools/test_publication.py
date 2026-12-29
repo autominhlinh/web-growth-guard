@@ -1,5 +1,6 @@
 """Offline release policy controls. Run from the repository root."""
 import copy
+import http.client
 import json
 import tempfile
 import unittest
@@ -11,7 +12,7 @@ import publication as p
 
 class ReleaseTests(unittest.TestCase):
     def setUp(self):
-        self.lock = json.loads(p.LOCK.read_text())
+        self.lock = {"tag": "v1.2.3", "sha256": {f: "a" * 64 for f in p.names("1.2.3")}}
         self.tag = self.lock["tag"]
         self.version = p.stable(self.tag)
         self.sha = "a" * 40
@@ -78,6 +79,16 @@ class ReleaseTests(unittest.TestCase):
             with patch.dict(target, {key: value}), patch.object(p, "get", return_value=json.dumps(obj).encode()):
                 with self.assertRaises(ValueError):
                     p.mcp_status(server, self.version)
+
+    def test_readback_after_disconnect(self):
+        for error in (ConnectionResetError(), http.client.IncompleteRead(b"partial")):
+            with tempfile.TemporaryDirectory() as temp:
+                lock = Path(temp) / "sample.json"
+                lock.write_text(json.dumps(self.lock))
+                with patch.object(p, "LOCK", lock), patch.object(p.time, "sleep"), patch.object(
+                        p, "check_registry", side_effect=[error, {"mcp": True, "pypi": True}]) as readback:
+                    p.main("readback")
+                    self.assertEqual(readback.call_count, 2)
 
     def test_retry(self):
         self.assertTrue(p.newer("0.10.0", "0.9.0"))

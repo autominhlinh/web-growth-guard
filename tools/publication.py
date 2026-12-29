@@ -1,5 +1,6 @@
 """Verify stable releases before requesting any publishing identity. Python 3.11+."""
 import hashlib
+import http.client
 import json
 import os
 import re
@@ -214,7 +215,7 @@ def main(mode):
             try:
                 print(check_registry(tag, checks, final=True))
                 return
-            except (ValueError, urllib.error.URLError, TimeoutError):
+            except (ValueError, OSError, http.client.HTTPException):
                 print("Waiting for public registry readback", flush=True)
         raise RuntimeError("Readback incomplete. Inspect before retrying.")
     require(mode in ("plan", "rehearse"), "Unknown operation")

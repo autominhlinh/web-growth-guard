@@ -2,11 +2,7 @@
 
 Catch SEO regressions before merging a template change. Compare exported HTML with a reviewed baseline and see which page lost a canonical, a language link or permission to be indexed.
 
-**[Compare HTML in your browser](https://autominhlinh.github.io/web-growth-guard/check/)** · **[Try the interactive demo](https://autominhlinh.github.io/web-growth-guard/)** · [Run six checks on Linux](docs/agent-workflows.md#run-the-six-cases) · [Codex and Claude Code](docs/agent-workflows.md#codex-and-claude-code) · [GitHub Actions](docs/agent-workflows.md#github-actions)
-
-Working with a coding agent? **[AI Change Guard](https://github.com/autominhlinh/ai-change-guard)** can recover selected edits from a checkpoint while keeping later independent work. [Try the checkout example](https://autominhlinh.github.io/ai-change-guard/).
-
-[Check two language pages](https://autominhlinh.github.io/web-growth-guard/pair/) · [Build a campaign URL](https://autominhlinh.github.io/web-growth-guard/campaign/) · [Reproduce a missing return link](https://autominhlinh.github.io/web-growth-guard/field-note/)
+**[Try two sample pages in your browser](https://autominhlinh.github.io/web-growth-guard/check/)** or [run the two-minute regression](#see-the-regression-in-two-minutes). Look for the page that acquired a `noindex` tag and a canonical pointing to the wrong language.
 
 | A template change | What the check reports |
 | --- | --- |
@@ -16,13 +12,17 @@ Working with a coding agent? **[AI Change Guard](https://github.com/autominhlinh
 
 The CLI runs on Linux with Python 3.11+ and the standard library. Snapshot checks work offline without keys or telemetry. Optional discovery makes bounded public HTTPS requests to an operator-declared origin. The local MCP adapter is a limited compatibility preview. No deployment or website editing.
 
-[MIT license](LICENSE) | [![Linux CI](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml/badge.svg)](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml)
+## Choose a workflow
 
-[Quickstart](docs/quickstart.md) | [Hướng dẫn tiếng Việt](docs/quickstart-vi.md) | [Release files](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.7.1) | [Feedback](https://github.com/autominhlinh/web-growth-guard/issues/1) | [Multilingual pilot](docs/multilingual-pilot.md)
+| What you have | Start here |
+| --- | --- |
+| One translated page and its original | [Compare the language links](https://autominhlinh.github.io/web-growth-guard/pair/) · [Trace a missing return link](https://autominhlinh.github.io/web-growth-guard/field-note/) |
+| A file open in VS Code | [Install the extension](https://marketplace.visualstudio.com/items?itemName=autominhlinh.web-growth-guard) · [Follow the WordPress walkthrough](https://autominhlinh.github.io/web-growth-guard-vscode/guides/wordpress-seo-checks/) |
+| A folder of exported HTML | [Linux quickstart](docs/quickstart.md) · [Hướng dẫn tiếng Việt](docs/quickstart-vi.md) · [GitHub Action](#github-action) |
+| A coding agent | [Six local checks](docs/agent-workflows.md#run-the-six-cases) · [Codex and Claude Code](docs/agent-workflows.md#codex-and-claude-code) · [Container](docs/container.md) · [MCP example](docs/mcp-return-link.md) |
+| A release to review | [Multilingual pilot](docs/multilingual-pilot.md) · [Bilingual report](#free-bilingual-check) · [CI results](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml) |
 
-[Try an isolated MCP container](docs/container.md) · [Reproduce a missing hreflang return link over MCP](docs/mcp-return-link.md) · [Free bilingual check](#free-bilingual-check)
-
-**Working in VS Code?** [Check HTML as you edit](https://marketplace.visualstudio.com/items?itemName=autominhlinh.web-growth-guard) or [practice with a WordPress export and two translations](https://autominhlinh.github.io/web-growth-guard-vscode/guides/wordpress-seo-checks/). Use the CLI below to compare a whole export against a baseline.
+If you need to undo a code edit, [AI Change Guard](https://github.com/autominhlinh/ai-change-guard) works from checkpoints taken before the change.
 
 ## GitHub Action
 
@@ -59,6 +59,8 @@ NOINDEX https://example.invalid/vi/
 [Run the demo](docs/quickstart.md), then try the offline portfolio, marketing, intelligence and analytics dashboards. `CLEAR` means only that the declared checks found no blocking issue; it is not a ranking, security or deployment guarantee.
 
 ## Verified release evidence
+
+[Release process](docs/publishing.md) · [Security and privacy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
 
 See the [versioned release](https://github.com/autominhlinh/web-growth-guard/releases/tag/v0.7.1) for artifacts and checksums, [Linux CI](https://github.com/autominhlinh/web-growth-guard/actions/workflows/tests.yml) for tests and SDK interoperability, and the [release checklist](docs/release-checklist.md) for verification scope. The release notes link to the checks for v0.7.1. Earlier results below are labeled by version.
 

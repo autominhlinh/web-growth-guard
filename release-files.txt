@@ -20,6 +20,7 @@ docs/container.md
 docs/manifest-and-ci.md
 docs/mcp-return-link.md
 docs/multilingual-pilot.md
+docs/publishing.md
 docs/pypi.md
 docs/quickstart-vi.md
 docs/quickstart.md
@@ -86,4 +87,6 @@ tests/test_mcp_server.py
 tests/test_portfolio.py
 tests/test_release.py
 tests/test_summary.py
+tools/publication.py
 tools/release_check.py
+tools/test_publication.py

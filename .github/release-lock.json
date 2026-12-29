@@ -1,0 +1,10 @@
+{
+  "sha256": {
+    "SHA256SUMS.txt": "98ec5aaa1a1ab5e81ab88d90b1d234981d435032183b7a55e4af3dcc9b682674",
+    "web-growth-guard-0.7.1-linux.mcpb": "fa771d81f75326e805bfd1863f5fcf5f8f9adddd03b696dc4a23dbf98f80dfed",
+    "web-growth-guard-0.7.1-source.zip": "e0332283cbddba968cf0fa620a5cd80d6aaa530cb4726ca5893bb0096f6a3437",
+    "web_growth_guard-0.7.1-py3-none-any.whl": "80e35e91f5384c3608a4af547522d39d057e7d58403dc2824963c5a19ed32043",
+    "web_growth_guard-0.7.1.tar.gz": "0327eeae4c2d27f7c1d82bf29c33230686abd9f7d46619bb657a6e2c72ad5505"
+  },
+  "tag": "v0.7.1"
+}

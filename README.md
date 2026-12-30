@@ -4,6 +4,8 @@ A template update left the Vietnamese page looking fine. Its canonical link now 
 
 **[Find both changes in the browser](https://autominhlinh.github.io/web-growth-guard/check/)** using sample HTML. Then correct the tags and check again.
 
+[Try the multilingual lab](https://autominhlinh.github.io/web-growth-guard-examples/multilingual/) to spot a broken link between translations and decide which pages belong in the sitemap.
+
 ## Run the same regression locally
 
 From a source checkout on Linux with Python 3.11 or newer, run this offline example.
